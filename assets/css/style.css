@@ -134,6 +134,8 @@ main { padding: 22px 0 40px; }
 .kpi.good .badge { background: var(--good-bg); color: var(--good); }
 .kpi.bad .badge { background: var(--bad-bg); color: var(--bad); }
 .kpi .note { margin-top: auto; padding-top: 8px; font-size: 12px; color: var(--faint); }
+.kpi .note.parent { margin-top: 6px; padding-top: 0; color: var(--muted); }
+.kpi .note.parent + .note { margin-top: 4px; }
 .kpi .alert { margin-top: 8px; font-size: 12px; background: #fff7e0; border-left: 3px solid var(--yellow); padding: 6px 8px; border-radius: 6px; color: #6b5200; }
 .kpi .na { font-size: 15px; color: var(--faint); margin: 14px 0 6px; font-weight: 600; }
 

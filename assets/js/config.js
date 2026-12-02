@@ -73,24 +73,24 @@ window.INDICATORS = [
     note: { id: "Tidak termasuk pelanggan non-PLN.", en: "Excludes non-PLN customers." },
   },
   {
-    key: "saidi", table: "t16", column: "saidi_hours_per_customer",
+    key: "saidi", parentFallback: true, table: "t16", column: "saidi_hours_per_customer",
     id: "SAIDI", en: "SAIDI", unit: { id: "jam/pelanggan", en: "hours/customer" }, decimals: 2, better: "low",
     trendFrom: 2016, /* awal bawaan analisis antar tahun: cara hitung gangguan berubah pada 2016 */
     note: { id: "Rata-rata lama padam per pelanggan dalam setahun.", en: "Average outage duration per customer per year." },
   },
   {
-    key: "saifi", table: "t16", column: "saifi_times_per_customer",
+    key: "saifi", parentFallback: true, table: "t16", column: "saifi_times_per_customer",
     id: "SAIFI", en: "SAIFI", unit: { id: "kali/pelanggan", en: "times/customer" }, decimals: 2, better: "low",
     trendFrom: 2016,
     note: { id: "Rata-rata frekuensi padam per pelanggan dalam setahun.", en: "Average outage frequency per customer per year." },
   },
   {
-    key: "distribution_losses", table: "t02", column: "distribution_losses_pct",
+    key: "distribution_losses", parentFallback: true, table: "t02", column: "distribution_losses_pct",
     id: "Susut Distribusi", en: "Distribution Losses", unit: "%", decimals: 2, better: "low",
     note: { id: "Persentase energi yang hilang di jaringan distribusi.", en: "Share of energy lost in the distribution network." },
   },
   {
-    key: "energy_losses", table: "t02", column: "energy_losses_pct",
+    key: "energy_losses", parentFallback: true, table: "t02", column: "energy_losses_pct",
     id: "Susut Energi Total", en: "Total Energy Losses", unit: "%", decimals: 2, better: "low",
     note: { id: "Susut trafo, transmisi, dan distribusi.", en: "Transformer, transmission and distribution losses." },
   },

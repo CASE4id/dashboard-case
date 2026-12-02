@@ -124,6 +124,7 @@
     if (!presentCache.has(y)) {
       const set = new Set();
       for (const rows of Object.values(db.tables)) rows.forEach((r) => { if (r.year === y) set.add(r.unit_id); });
+      for (const [id, list] of ALIAS) if (list.some((c) => set.has(c))) set.add(id);
       presentCache.set(y, set);
     }
     return presentCache.get(y);
@@ -142,11 +143,14 @@
     us.closest("label").style.display = state.sector === "listrik" ? "" : "none";
     if (state.sector !== "listrik") return;
     const present = unitsPresent(state.year);
-    const units = [...db.units.values()].filter((u) => present.has(u.unit_id) || u.unit_id === state.unit);
+    const units = [...db.units.values()].filter((u) => (present.has(u.unit_id) && !u.hiddenBy) || u.unit_id === state.unit);
     // Indonesia first, then units sheet order
     units.sort((a, b) => (a.unit_id === NATIONAL ? -1 : b.unit_id === NATIONAL ? 1 : 0));
     us.innerHTML = GROUPS.map(([label, types]) => {
-      const opts = units.filter((u) => types.includes(u.row_type))
+      const code = (u) => { const m = window.PKP && window.PKP.unitCodes.get(u.unit_id); return m && m.codes.length ? Math.min(...m.codes) : 999; };
+      const list = units.filter((u) => types.includes(u.row_type));
+      if (label === "grp_province") list.sort((a, b) => code(a) - code(b));
+      const opts = list
         .map((u) => `<option value="${esc(u.unit_id)}">${esc(u.unit_name)}</option>`).join("");
       return opts ? `<optgroup label="${esc(T(label))}">${opts}</optgroup>` : "";
     }).join("");
@@ -234,9 +238,21 @@
   const empty = (msg) => `<div class="empty">${esc(msg || T("na_unit"))}</div>`;
 
   /* ---------- KPI card ---------- */
+  /* Nilai indikator; untuk provinsi yang tidak dirinci PLN pada indikator rasio (SAIDI, SAIFI, susut), dipakai nilai unit induknya. */
+  function unitOrParent(ind, unit, y) {
+    const v = indValue(ind, unit, y);
+    if (v != null || !ind.parentFallback) return { v, from: null };
+    const u = db.units.get(unit) || {};
+    let parent = u.row_type === "province" ? u.parent_unit_id : null;
+    if (u.alias) { const src = aliasSource(unit, y); parent = src && (db.units.get(src) || {}).parent_unit_id; }
+    if (!parent) return { v, from: null };
+    const pv = indValue(ind, parent, y);
+    return pv == null ? { v, from: null } : { v: pv, from: parent };
+  }
   function kpiCard(key) {
     const ind = IND[key];
-    const v = indValue(ind, state.unit, state.year);
+    const got = unitOrParent(ind, state.unit, state.year);
+    const v = got.v;
     const unit = L(ind.unit);
     const isNat = state.unit === NATIONAL;
     let cls = "", compare = "";
@@ -254,7 +270,7 @@
     }
     const py = prevYear(state.year);
     if (v != null && py) {
-      const pv = indValue(ind, state.unit, py);
+      const pv = got.from ? indValue(ind, got.from, py) : indValue(ind, state.unit, py);
       if (pv != null) {
         const d = v - pv;
         const arrow = Math.abs(d) < Math.pow(10, -ind.decimals) / 2 ? "＝" : d > 0 ? "▲" : "▼";
@@ -262,12 +278,13 @@
       }
     }
     const notes = db.notes
-      .filter((n) => n.unit_id === state.unit && n.indicator === (ind.column || ind.key) && (n.year == null || n.year === state.year))
+      .filter((n) => [state.unit, got.from, aliasSource(state.unit, state.year)].includes(n.unit_id) && n.indicator === (ind.column || ind.key) && (n.year == null || n.year === state.year))
       .map((n) => `<div class="alert">⚠ ${esc(state.lang === "en" ? n.note_en || n.note_id : n.note_id || n.note_en)}</div>`).join("");
     const valueHtml = v == null
       ? `<div class="na">${esc(T("na"))}</div>`
       : `<div class="value">${fmt(v, ind.decimals)}<span class="unit">${esc(unit)}</span></div>`;
-    return `<section class="card kpi ${cls}"><div class="label">${esc(L(ind))}</div>${valueHtml}${compare}${notes}${ind.note ? `<div class="note">${esc(L(ind.note))}</div>` : ""}</section>`;
+    const fromNote = got.from ? `<div class="note parent">ⓘ ${esc(T("parent_value").replace("{unit}", unitName(got.from)))}</div>` : "";
+    return `<section class="card kpi ${cls}"><div class="label">${esc(L(ind))}</div>${valueHtml}${compare}${fromNote}${notes}${ind.note ? `<div class="note">${esc(L(ind.note))}</div>` : ""}</section>`;
   }
 
   /* Nama unit seperti tertulis di laporan tahun itu, jika berbeda dari nama sekarang. */
@@ -303,7 +320,8 @@
     const bits = [];
     if (u.region) bits.push(`${T("region")}: ${u.region}`);
     if (u.parent_unit_id) bits.push(`${T("part_of")}: ${unitName(u.parent_unit_id)}`);
-    const rep = reportedName(state.unit, state.year);
+    if (u.alias) { const src = aliasSource(state.unit, state.year); if (src) { const pu = (db.units.get(src) || {}).parent_unit_id; bits.push(`${T("alias_source")}: ${pu ? `${unitName(pu)} (${T("prov_row")})` : unitName(src)}`); } }
+    const rep = u.alias ? "" : reportedName(state.unit, state.year);
     if (rep) bits.push(`${T("name_reported").replace("{year}", state.year)}: ${rep}`);
     const localNote = ["distribution_unit", "regional_unit", "province", "subsidiary"].includes(u.row_type) && ["summary", "generation"].includes(state.tab)
       ? `<div class="banner warn">${esc(T("local_capacity_note"))}</div>` : "";
@@ -508,6 +526,45 @@
   });
 
   /* ======================= WILAYAH PROVINSI ======================= */
+  /* Provinsi yang dilayani satu unit PLN sendiri (mis. Aceh = UID Aceh) tidak punya baris provinsi di Statistik PLN.
+     Untuk pilihan Unit PLN / Wilayah dibuat unit "alias" (area_KODE) yang membaca data unit sumbernya:
+     baris provinsi PLN bila ada pada tahun itu, selain itu unit PLN yang wilayahnya sama. Unit PLN yang mencakup
+     beberapa provinsi tanpa rincian (Kalimantan Timur + Kalimantan Utara) juga mendapat satu alias gabungan. */
+  const ALIAS = new Map();   // area_… -> [unit sumber, urut prioritas]
+  function addProvinceAliases() {
+    const P = window.PKP;
+    if (!P || !P.unitCodes.size || ALIAS.size) return;
+    const mapped = [...P.unitCodes.entries()].filter(([u, m]) => m.codes.length && db.units.has(u));
+    const hasChild = new Set([...db.units.values()].map((u) => u.parent_unit_id).filter(Boolean));
+    const isProvRow = (u) => (db.units.get(u) || {}).row_type === "province";
+    const groups = new Map();
+    for (const [u, m] of mapped) {
+      if (m.codes.length > 1 && (isProvRow(u) || hasChild.has(u))) continue;   // dirinci PLN, atau baris provinsi lama Papua
+      const key = m.codes.slice().sort((a, b) => a - b).join("-");
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(u);
+    }
+    for (const [key, list] of groups) {
+      if (list.length === 1 && isProvRow(list[0])) continue;   // baris provinsi PLN biasa, sudah ada
+      list.sort((a, b) => (isProvRow(b) ? 1 : 0) - (isProvRow(a) ? 1 : 0));
+      const codes = key.split("-").map(Number), src = db.units.get(list[list.length - 1]);
+      const id = "area_" + key;
+      ALIAS.set(id, list);
+      db.units.set(id, { unit_id: id, unit_name: codes.map((c) => P.provinces.get(c) || c).join(" + "), row_type: "province", parent_unit_id: null, region: src.region, alias: list, code: codes[0] });
+      P.unitCodes.set(id, { codes, note: "" });
+      for (const u of list) if (isProvRow(u)) db.units.get(u).hiddenBy = id;   // mis. Jawa Barat 2014–2015: diganti alias
+    }
+    const row0 = db.row;
+    db.row = (t, u, y) => {
+      const a = ALIAS.get(u);
+      if (!a) return row0(t, u, y);
+      for (const c of a) { const r = row0(t, c, y); if (r) return r; }
+      return null;
+    };
+    presentCache.clear();
+  }
+  const aliasSource = (u, y) => { const a = ALIAS.get(u); if (!a) return null; for (const c of a) if (unitsPresent(y).has(c)) return c; return null; };
+
   /* Metrik = indikator PLN (window.INDICATORS) atau indikator data per provinsi (assets/js/data-provinsi.js). */
   const PKP = () => window.PKP || { loaded: false, unitCodes: new Map(), provinces: new Map(), metric: () => null, dataset: () => null, optionsHtml: () => "", metrics: () => [] };
   const metric = (key) => IND[key] || PKP().metric(key) || null;
@@ -1097,7 +1154,10 @@
     if (sector === "listrik") {
       if (!db) db = await window.PraktikData.loadFromServer();
       const extraProblems = [];
-      if (window.PKP && !window.PKP.loaded) { try { extraProblems.push(...(await window.PKP.load())); } catch (e) { window.PKP.loaded = true; extraProblems.push(e.message); } }
+      if (window.PKP && !window.PKP.loaded) {
+        try { extraProblems.push(...(await window.PKP.load())); } catch (e) { window.PKP.loaded = true; extraProblems.push(e.message); }
+        addProvinceAliases();
+      }
       for (const x of ELEC_EXTRA) if (!x.loaded) { x.loaded = true; try { extraProblems.push(...((await x.load()) || [])); } catch (e) { extraProblems.push(e.message); } }
       return db.problems.concat(extraProblems);
     }
