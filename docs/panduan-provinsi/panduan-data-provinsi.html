@@ -87,7 +87,7 @@
   <div class="meta">
     Untuk staf yang baru pertama kali menambah data.<br>
     Waktu: ±45 menit · Tidak perlu kemampuan pemrograman<br>
-    Versi 1.0 · November 2026
+    Versi 1.1 · Desember 2026
   </div>
 </section>
 
@@ -95,7 +95,7 @@
 <section class="chapter">
   <h1>Sebelum Mulai</h1>
   <p>Panduan ini menuntun Anda menambahkan data baru per provinsi ke dashboard, dari file yang diunduh dari sumber (mis. BPS)
-  sampai tampil di tab <b>Provinsi</b>. Sebagai contoh dipakai data <b>jumlah desa menurut status penerangan listrik, 2024</b>.</p>
+  sampai tampil di dashboard (tab <b>Perbandingan</b> dan <b>Analisis</b>, Cakupan: Provinsi). Cara menyembunyikan atau menghapus data ada di bab <b>Menghapus Data</b>. Sebagai contoh dipakai data <b>jumlah desa menurut status penerangan listrik, 2024</b>.</p>
   <h2>Yang Anda perlukan</h2>
   <ul class="check">
     <li>Microsoft Excel</li>
@@ -318,9 +318,9 @@
     <li>Periksa di Cek Data. Jika ada catatan penulisan provinsi, unduh versi rapi lagi (sheet info dan indikator tetap terbawa).</li>
     <li>Unggah dengan <b>nama yang sama</b> ke <code>data/provinsi</code>. Daftar tidak perlu diubah. Grafik tren otomatis muncul.</li>
   </ol>
-  <h2>Menyembunyikan atau mengganti data</h2>
+  <h2>Mengganti data</h2>
   <ul>
-    <li><b>Menyembunyikan</b>: ubah <i>tampilkan</i> menjadi <b>tidak</b> di <code>daftar-indikator.xlsx</code>, lalu unggah ulang daftarnya.</li>
+    <li><b>Menyembunyikan atau menghapus</b>: lihat bab <b>Menghapus Data</b> di bawah.</li>
     <li><b>Memperbaiki angka</b>: perbaiki file, periksa di Cek Data, unggah ulang dengan nama sama.</li>
     <li><b>Data baru lainnya</b>: ulangi Langkah 1–7 dengan file baru dan tambahkan satu baris lagi di daftar.</li>
     <li><b>Penulisan provinsi yang benar tetapi tidak dikenali</b>: tambahkan ke kolom <i>alternatif</i> di <code>data/referensi/provinsi.xlsx</code>, unggah ulang file itu.</li>
@@ -336,6 +336,77 @@
     <tr><td>Dashboard: kotak kuning "Sebagian data tidak terbaca"</td><td>File yang terdaftar tidak ditemukan atau rusak. Klik kotak untuk rinciannya; periksa nama file di daftar.</td></tr>
   </table>
 </section>
+<!-- ============================ MENGHAPUS DATA ============================ -->
+<section class="chapter">
+  <h1>Menghapus Data</h1>
+  <p>Pilih cara sesuai yang ingin dihilangkan. Cara A paling aman dan dapat dibatalkan kapan saja; mulailah dari situ jika ragu.</p>
+  <table>
+    <tr><th style="width:34%">Yang ingin dihilangkan</th><th style="width:16%">Cara</th><th>File yang diubah</th></tr>
+    <tr><td>Satu file data (semua indikatornya), <b>sementara</b></td><td><b>A</b> · sembunyikan</td><td><code>daftar-indikator.xlsx</code> saja</td></tr>
+    <tr><td>Satu file data, <b>permanen</b></td><td><b>B</b> · hapus file</td><td><code>daftar-indikator.xlsx</code>, lalu file datanya</td></tr>
+    <tr><td>Satu indikator di dalam file (mis. <i>Kendaraan khusus listrik</i>)</td><td><b>C</b> · hapus baris</td><td>File data itu saja</td></tr>
+    <tr><td>Satu tahun, atau baris yang salah</td><td><b>D</b> · hapus baris</td><td>File data itu saja</td></tr>
+  </table>
+  <div class="box tip"><b>Tidak ada yang benar-benar hilang</b>
+    GitHub menyimpan setiap versi file. Data yang terhapus dapat dikembalikan dari riwayat file (<b>History</b>) atau dengan
+    membatalkan perubahan (Buku Panduan Bab 4.4). Simpan juga salinan file sebelum mengubahnya.</div>
+
+  <h2>A · Menyembunyikan satu file data</h2>
+  <ol class="steps">
+    <li>Di GitHub, buka <b>data/provinsi</b> → <code>daftar-indikator.xlsx</code> → <b>Download raw file</b>.</li>
+    <li>Di sheet <code>daftar</code>, ubah kolom <b>tampilkan</b> pada baris file itu dari <b>ya</b> menjadi <b>tidak</b>. Jangan hapus barisnya.</li>
+    <li>Periksa <code>daftar-indikator.xlsx</code> di Cek Data (harus ✔), lalu unggah ke <b>data/provinsi</b> dengan nama sama → <b>Commit changes</b>.</li>
+    <li>Setelah 1–3 menit (jendela incognito), data itu tidak lagi ada di pilihan Indikator. Untuk menampilkannya lagi: ubah kembali menjadi <b>ya</b>.</li>
+  </ol>
+  <table class="xl">
+    <tr><th class="rn"></th><th>A · file</th><th>B · tampilkan</th><th>C · urutan</th></tr>
+    <tr><td class="rn">2</td><td>desa-berlistrik.xlsx</td><td>ya</td><td>1</td></tr>
+    <tr><td class="rn">3</td><td>ranmor-listrik.xlsx</td><td class="isi">tidak</td><td>2</td></tr>
+  </table>
+
+  <h2>B · Menghapus satu file data secara permanen</h2>
+  <p><b>Urutannya penting:</b> keluarkan dulu dari daftar, baru hapus filenya. Jika file dihapus lebih dulu, dashboard menampilkan kotak kuning
+  "file tidak ditemukan" sampai daftarnya diperbaiki.</p>
+  <ol class="steps">
+    <li>Unduh <code>daftar-indikator.xlsx</code>, <b>hapus seluruh baris</b> file itu di sheet <code>daftar</code> (klik kanan nomor baris → <b>Delete</b>),
+      periksa di Cek Data, lalu unggah dengan nama sama.</li>
+    <li>Tunggu 1–3 menit dan pastikan dashboard tidak lagi menampilkan data itu.</li>
+    <li>Di GitHub, buka <b>data/provinsi</b> → klik nama file data (mis. <code>ranmor-listrik.xlsx</code>).</li>
+    <li>Klik tombol <b>⋯</b> (kanan atas, di sebelah tombol unduh) → <b>Delete file</b>.</li>
+    <li>Tulis keterangan, mis. <i>Hapus data ranmor listrik</i>, pilih <b>Commit directly to the main branch</b> → <b>Commit changes</b>.</li>
+  </ol>
+  <div class="path"><div class="lbl">Jalur klik (ilustrasi)</div>
+    <span class="k">data</span><span class="a">→</span><span class="k">provinsi</span><span class="a">→</span><span class="k">ranmor-listrik.xlsx</span><span class="a">→</span><span class="k">⋯</span><span class="a">→</span><span class="k">Delete file</span><span class="a">→</span><span class="k btn">Commit changes</span></div>
+  <div class="box warn"><b>Jangan hapus file lain di folder ini</b>
+    <code>daftar-indikator.xlsx</code> harus tetap ada (boleh tanpa baris data). File di <code>data/referensi</code> dipakai oleh semua data per provinsi
+    dan data PLN; jangan dihapus.</div>
+
+  <h2>C · Menghapus satu indikator di dalam file</h2>
+  <p>Contoh: membuang <i>Kendaraan khusus listrik</i> dari file kendaraan listrik, indikator lainnya tetap.</p>
+  <ol class="steps">
+    <li>Unduh file data itu dari GitHub (<b>data/provinsi</b> → nama file → <b>Download raw file</b>).</li>
+    <li>Sheet <code>data</code>: klik judul kolom <b>Indikator</b> → <b>Data</b> → <b>Filter</b>, pilih hanya indikator yang akan dihapus,
+      blok semua baris yang tampil (nomor barisnya), klik kanan → <b>Delete Row</b>. Matikan filter lagi.</li>
+    <li>Sheet <code>indikator</code>: hapus baris indikator itu.</li>
+    <li>Sheet <code>info</code>: jika indikator itu tertulis sebagai <b>penyebut</b>, kosongkan isian penyebut (atau ganti dengan indikator lain).
+      Jika <b>komposisi = ya</b>, pertimbangkan apakah sisa indikatornya masih membentuk satu keseluruhan.</li>
+    <li>Periksa di Cek Data. Hasil yang diharapkan ✔ tanpa catatan "sheet indikator memuat indikator yang tidak ada di data".</li>
+    <li>Unggah ke <b>data/provinsi</b> dengan <b>nama yang sama</b>. Daftar tidak perlu diubah.</li>
+  </ol>
+  <div class="box warn"><b>Perhatikan indikator total</b>
+    Jika file memiliki indikator total (mis. <i>Total kendaraan bermotor listrik</i>), menghapus salah satu bagiannya membuat total tidak lagi sama
+    dengan jumlah bagian yang tersisa. Cek Data akan menyebutkan provinsinya. Biarkan total sesuai sumber dan jelaskan di <i>catatan</i>,
+    atau hapus juga totalnya.</div>
+
+  <h2>D · Menghapus satu tahun atau baris yang salah</h2>
+  <ol class="steps">
+    <li>Unduh file datanya, lalu di sheet <code>data</code> filter kolom <b>Tahun</b> (atau Provinsi), hapus baris yang tidak diinginkan.</li>
+    <li>Periksa di Cek Data, unggah dengan nama sama.</li>
+  </ol>
+  <p style="font-size:9.5pt;color:var(--muted)">Indikator Statistik PLN (Rasio Elektrifikasi, SAIDI, dll.) tidak dihapus lewat cara ini; lihat
+  PANDUAN-UPDATE-DATA, bagian "Menambah atau menghapus kolom &amp; indikator".</p>
+</section>
+
 <section class="chapter">
   <h1>Lembar Ringkas</h1>
   <p>Cetak halaman ini dan centang setiap langkah saat menambah data.</p>
@@ -348,6 +419,14 @@
     <li>Unggah ke <code>data/provinsi</code></li>
     <li>Tambah baris di <code>daftar-indikator.xlsx</code>, cek, unggah</li>
     <li>Periksa tab Perbandingan, Cakupan: Provinsi (incognito) dan beberapa angka</li>
+  </ul>
+  <h2>Menghapus data</h2>
+  <ul class="check">
+    <li>Salinan file disimpan sebelum diubah</li>
+    <li>Sembunyikan: tampilkan = tidak di <code>daftar-indikator.xlsx</code></li>
+    <li>Hapus permanen: keluarkan dari daftar dulu, baru hapus file data (⋯ → Delete file)</li>
+    <li>Hapus satu indikator: baris di sheet data dan indikator, cek penyebut</li>
+    <li>Cek Data ✔, unggah dengan nama sama, periksa dashboard (incognito)</li>
   </ul>
 </section>
 
