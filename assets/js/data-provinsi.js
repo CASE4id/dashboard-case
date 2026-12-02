@@ -22,6 +22,7 @@
     loaded: false,
     datasets: [],
     provinces: new Map(),   // kode BPS -> nama
+    bpsNames: new Map(),    // kode BPS -> nama seperti di tabel BPS (mis. KEP. RIAU)
     unitCodes: new Map(),   // unit_id PLN -> { codes: [kode], note }
     metricList: [],
   };
@@ -45,6 +46,7 @@
         const k = Number(r[c("kodebps")]);
         if (!k || !r[c("nama")]) continue;
         P.provinces.set(k, String(r[c("nama")]).trim());
+        if (c("namabps") >= 0 && r[c("namabps")]) P.bpsNames.set(k, String(r[c("namabps")]).trim());
         for (const n of [r[c("nama")], ...String(r[c("alternatif")] || "").split(";")]) if (String(n || "").trim()) byName.set(normProv(n), k);
       }
     } else problems.push("data/referensi/provinsi.xlsx: file tidak ditemukan");
