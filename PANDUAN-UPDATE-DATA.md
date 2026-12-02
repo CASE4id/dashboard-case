@@ -93,6 +93,12 @@ Data per provinsi tampil di tab **Perbandingan** dan **Analisis** (sektor Ketena
 5. Tambahkan satu baris di `data/provinsi/daftar-indikator.xlsx` (file | tampilkan = ya | urutan), periksa di Cek Data, unggah.
 6. Tahun berikutnya: tambahkan baris di file yang sama dan unggah ulang dengan nama sama.
 
+**Menyembunyikan atau menghapus** (rincian di panduan PDF, bab *Menghapus Data*):
+
+- *Sembunyikan sementara*: ubah `tampilkan` menjadi `tidak` di `daftar-indikator.xlsx`, periksa, unggah.
+- *Hapus satu file permanen*: hapus dulu barisnya di `daftar-indikator.xlsx` dan unggah; **sesudah itu** buka file datanya di GitHub → **⋯** → **Delete file** → **Commit changes**. Urutan terbalik memunculkan kotak "file tidak ditemukan".
+- *Hapus satu indikator/tahun dalam file*: unduh file, hapus barisnya di sheet `data` (dan di sheet `indikator`; kosongkan `penyebut` di `info` jika indikator itu penyebutnya), periksa, unggah dengan nama sama.
+
 Penulisan provinsi yang benar tetapi tidak dikenali: tambahkan ke kolom `alternatif` di `data/referensi/provinsi.xlsx`.
 Opsional: isi `penyebut` di sheet `info` (nama indikator keseluruhan, mis. *Jumlah desa*) agar indikator lain juga tampil sebagai persentase.
 

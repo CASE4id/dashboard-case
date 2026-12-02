@@ -119,3 +119,9 @@ Note that most indicators are reported per PLN unit (UID/UIW), which can span se
 - write-excel-file: MIT
 
 The license files are in `assets/vendor/`.
+
+## Browser cache
+
+`index.html` and `cek-data.html` load the site's own CSS/JS with `?v=YYYYMMDD`. After changing any file in `assets/js` or
+`assets/css`, change that date in both HTML files (and the "Versi pemeriksa" line in `cek-data.html`) so browsers fetch the new code
+instead of a cached copy. Data files are always fetched fresh.
