@@ -57,6 +57,9 @@ province codes. Per table and year `app.js` uses PLN's own province rows where t
 (e.g. Kalimantan Timur + Kalimantan Utara); when two indicators (or two years) split areas differently, areas are merged to the
 finest common level. Counts are summed for combined areas; fractions/percentages are not (those areas are skipped).
 Old links `#tab=provinces…` are redirected to Perbandingan.
+The Data & Unduh tab (and Perbandingan with Scope = Provinces) offers one Excel download with every PLN indicator for all
+years by province (BPS code and BPS spelling from the `nama_bps` column of `data/referensi/provinsi.xlsx`; combined areas as e.g.
+`64;65`), plus the province datasets.
 
 `cek-data.html` (`assets/js/cek-provinsi.js`) recognises these files by content, accepts long or wide layouts, checks province names
 against `data/referensi/provinsi.xlsx` (alternative spellings, closest-match suggestion), duplicates, missing provinces, text values

@@ -674,6 +674,66 @@
     return out.length ? `<ul class="foot-list">${[...new Set(out)].map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : "";
   }
 
+  /* ---------- Unduh Excel: semua indikator per provinsi, kode & nama BPS ---------- */
+  function loadScript(src) {
+    return new Promise((ok, fail) => { const el = document.createElement("script"); el.src = src; el.onload = ok; el.onerror = () => fail(new Error(src)); document.head.appendChild(el); });
+  }
+  function provinceRows() {
+    const P = PKP(), map = P.unitCodes;
+    const bps = (c) => P.bpsNames.get(c) || (P.provinces.get(c) || String(c)).toUpperCase();
+    const rows = [];
+    const push = (y, codes, m, v, unit, note) => rows.push([y, codes.length === 1 ? codes[0] : codes.join(";"), codes.map(bps).join(" + "),
+      L(m), m.en || L(m), v == null ? null : Math.round(v * 10000) / 10000, L(m.unit) || "", unit ? unitName(unit) : "-", note]);
+    for (const m of window.INDICATORS) {
+      const t = metricTable(m);
+      for (const y of db.years) {
+        const extra = new Map();
+        for (const a of areasFor([[t, y]])) {
+          const u = a.units[t + "|" + y];
+          const v = u ? indValue(m, u, y) : null;
+          const ut = (db.units.get(u) || {});
+          if (v == null) {   // rincian provinsi kosong: pakai nilai unit induknya sekali
+            const p = ut.parent_unit_id;
+            if (p && map.has(p) && indValue(m, p, y) != null) extra.set(p, indValue(m, p, y));
+            continue;
+          }
+          const note = a.codes.length > 1 ? T("x_combined").replace("{n}", a.codes.length)
+            : ut.row_type === "province" ? T("x_breakdown").replace("{unit}", unitName(ut.parent_unit_id)) : "";
+          const mapNote = (map.get(u) || {}).note;
+          push(y, a.codes, m, v, ut.row_type === "province" && ut.parent_unit_id ? ut.parent_unit_id : u, [note, mapNote].filter(Boolean).join(" "));
+        }
+        for (const [p, v] of extra) push(y, map.get(p).codes.slice().sort((a, b) => a - b), m, v, p, T("x_parent"));
+      }
+    }
+    for (const m of P.metrics()) {
+      if (m.share) continue;
+      for (const y of m.years) {
+        for (const c of [...m.ds.codes(y)]) { const v = m.value([c], y); if (v != null) push(y, [c], m, v, null, m.ds.source ? `${T("source_label")}: ${m.ds.source}` : ""); }
+      }
+    }
+    rows.sort((a, b) => a[0] - b[0] || String(a[3]).localeCompare(String(b[3])) || parseInt(a[1]) - parseInt(b[1]));
+    return rows;
+  }
+  async function downloadProvinceXlsx(btn) {
+    const old = btn.textContent;
+    btn.disabled = true; btn.textContent = "…";
+    try {
+      if (!window.writeXlsxFile) await loadScript("assets/vendor/write-excel-file.min.js");
+      const P = PKP(), H = (v) => ({ value: v, fontWeight: "bold" });
+      const data = [["Tahun", "Kode BPS", "Provinsi (BPS)", "Indikator", "Indicator (EN)", "Nilai", "Satuan", "Unit PLN", "Keterangan"].map(H), ...provinceRows()];
+      const ref = [["Kode BPS", "Provinsi (BPS)", "Nama"].map(H), ...[...P.provinces.keys()].sort((a, b) => a - b).map((k) => [k, P.bpsNames.get(k) || P.provinces.get(k).toUpperCase(), P.provinces.get(k)])];
+      const notes = [[H("Catatan")], ...T("x_notes").map((n) => [n]), [`${T("source_label")}: ${L(CFG.source)}`], [`${T("x_made")}: ${new Date().toISOString().slice(0, 10)}`]];
+      await window.writeXlsxFile([
+        { data, sheet: "data", columns: [{ width: 7 }, { width: 10 }, { width: 34 }, { width: 36 }, { width: 36 }, { width: 12 }, { width: 16 }, { width: 34 }, { width: 60 }], stickyRowsCount: 1 },
+        { data: ref, sheet: "provinsi", columns: [{ width: 10 }, { width: 26 }, { width: 26 }], stickyRowsCount: 1 },
+        { data: notes, sheet: "catatan", columns: [{ width: 140 }] },
+      ]).toFile(`praktik_data_provinsi_${db.years[0]}-${db.years[db.years.length - 1]}.xlsx`);
+    } catch (e) { alert(T("err_generic") + " " + e.message); }
+    btn.disabled = false; btn.textContent = old;
+  }
+  const provXlsxButton = () => (PKP().unitCodes.size ? `<button class="btn" id="provXlsx" type="button">⬇ ${esc(T("x_button"))}</button>` : "");
+  const bindProvXlsx = () => { const b = $("#provXlsx"); if (b) b.onclick = () => downloadProvinceXlsx(b); };
+
   /* ======================= TAB: COMPARE ======================= */
   const nationalLinePlugin = {
     id: "nationalLine",
@@ -719,6 +779,7 @@
     else html += rows.length ? `<div class="chart-box" style="height:${Math.max(320, rows.length * 26 + 60)}px"><canvas id="cRank"></canvas></div>` : empty();
     if (ind && ind.note && scopeOK) html += `<p class="foot">${esc(L(ind.note))}</p>`;
     if (scopeOK) html += provFoot(ind ? [ind] : [{ prov: true, group: kds.title, yearFor: kds.yearFor }], tgs, [state.year]);
+    if (provScope()) html += `<div class="toolbar mt">${provXlsxButton()}</div>`;
     html += `</section>`;
     const tbl = ds && provScope() && yr != null ? P.table(ds, yr, (codes) => isSelected({ codes, unit: null })) : null;
     if (tbl) html += tbl.html;
@@ -729,6 +790,7 @@
     $("#indSelect").onchange = (e) => { state.indicator = e.target.value; render(); };
     $("#scopeSelect").onchange = (e) => { state.scope = e.target.value; render(); };
     if (tbl) tbl.bind();
+    bindProvXlsx();
     if (draw) return draw();
     if (!rows.length) return;
     const color = (d) => {
@@ -1097,8 +1159,10 @@
       ${rows.some((r) => r.unit_name_reported && r.unit_name_reported.trim() !== (r.unit_name || "").trim()) ? `<p class="foot">${esc(T("reported_hint"))}</p>` : ""}
       ${qualityNotes({ tables: [t], yFrom: state.year, yTo: state.year })}
     </section>`;
+    if (PKP().unitCodes.size) html += `<section class="card mt"><h3>${esc(T("x_title"))}</h3><p class="sub">${esc(T("x_sub"))}</p><div class="toolbar">${provXlsxButton()}</div></section>`;
     html += card(T("notes_title"), "", `<ul>${T("notes").map((n) => `<li>${esc(n)}</li>`).join("")}</ul>`, "mt");
     $("#view").innerHTML = html;
+    bindProvXlsx();
     $("#tableSelect").value = t;
     $("#tableSelect").onchange = (e) => { state.table = e.target.value; render(); };
     $("#csvBtn").onclick = () => {
