@@ -18,6 +18,7 @@
     ["penyebut", "Opsional: nama indikator yang menjadi keseluruhan, mis. Jumlah desa. Indikator lain lalu dapat ditampilkan juga sebagai persentase terhadapnya (mis. % desa tidak berlistrik)", false],
     ["catatan", "Catatan tambahan (opsional)", false],
   ];
+  const T_JUMLAH = "jumlah; satuan belum diisi";
   const NATIONAL = new Set(["indonesia", "nasional", "national", "total", "jumlah"]);
   const NOTE_RE = /^(sumber|source|catatan|keterangan|note|ket\.?|\*)/i;
 
@@ -288,9 +289,22 @@
       let unit = norm((indMeta[ind.toLowerCase()] || {}).satuan || getInfo("satuan"));
       if (unit === "%") unit = "persen";
       const nLow = vals.filter((v) => v >= 0 && v <= 1).length, nHigh = vals.filter((v) => v > 1 && v <= 100).length, nBig = vals.filter((v) => v > 100 || v < 0).length;
-      if (!unit && nBig === 0) unit = pctStrings ? "persen" : nLow >= nHigh ? "fraksi" : "persen";
+      const lbl = inds.length > 1 ? `<b>${esc(ind)}</b>: ` : "";
+      /* Satuan tidak diisi: anggap JUMLAH, kecuali tertulis dengan tanda % atau semua nilai pecahan 0–1 (mis. 0,95).
+         Rentang nilai saja tidak cukup: jumlah kecil (0–47 kendaraan) terlihat seperti persen. */
+      if (!unit) {
+        const allInts = vals.every((v) => Number.isInteger(v));
+        const pctName = /%|\bpersen|\bpercent/i.test(ind);
+        if ((pctStrings || pctName) && nBig === 0) unit = "persen";
+        else if (!allInts && nBig === 0 && nHigh === 0 && nLow > 0) {
+          unit = "fraksi";
+          warnings.push(`${lbl}satuan belum diisi; semua nilai pecahan 0–1 sehingga dianggap <b>fraksi</b> (tampil sebagai %). Jika bukan rasio, isi satuannya (mis. unit) di sheet indikator atau info.`);
+        } else if (!allInts && nBig === 0) {
+          warnings.push(`${lbl}satuan belum diisi; nilai dianggap <b>jumlah</b>. Jika ini persen (0–100), isi satuan = persen di sheet indikator atau info.`);
+        }
+      }
       unitOf[ind] = unit;
-      const lo = Math.min(...vals), hi = Math.max(...vals), lbl = inds.length > 1 ? `<b>${esc(ind)}</b>: ` : "";
+      const lo = Math.min(...vals), hi = Math.max(...vals);
       if (unit === "fraksi") {
         const ok = vals.filter((v) => v >= 0 && v <= 1);
         info.push(`${lbl}fraksi (${fnum(Math.min(...ok))}–${fnum(Math.max(...ok))}), ditampilkan sebagai persen (${fnum(Math.min(...ok) * 100, 2)}%–${fnum(Math.max(...ok) * 100, 2)}%).`);
@@ -300,7 +314,7 @@
         info.push(`${lbl}persen (${fnum(lo, 2)}%–${fnum(hi, 2)}%).`);
         if (nLow && nHigh && nLow < nHigh) warnings.push(`${lbl}${nLow} nilai antara 0 dan 1, padahal nilai lain dalam persen (mis. baris ${rs.filter((r) => r.v <= 1).slice(0, 5).map((r) => r.line).join(", ")}). Kemungkinan tertulis sebagai fraksi: periksa.`);
       } else {
-        info.push(`${lbl}${fnum(lo)}–${fnum(hi)}${unit ? " " + esc((indMeta[ind.toLowerCase()] || {}).satuan || getInfo("satuan")) : ""}.`);
+        info.push(`${lbl}${fnum(lo)}–${fnum(hi)}${unit ? " " + esc((indMeta[ind.toLowerCase()] || {}).satuan || getInfo("satuan")) : ` (${T_JUMLAH})`}.`);
       }
     }
     const years = [...new Set(recs.map((r) => r.year))].sort();
@@ -315,6 +329,30 @@
       const miss = INFO_KEYS.filter(([k, , req]) => req && !getInfo(k)).map(([k]) => k);
       if (miss.length) warnings.push(`Sheet <b>info</b> belum lengkap: ${miss.map(esc).join(", ")}.`);
     }
+    /* Indikator total (mis. "Total kendaraan") = jumlah indikator lain? Sarankan penyebut, bukan komposisi. */
+    let totalInd = null;
+    if (inds.length > 2 && inds.every((i) => !["fraksi", "persen"].includes(unitOf[i]))) {
+      const cell = new Map(recs.map((r) => [`${r.year}|${r.nama}|${r.ind}`, r.v]));
+      const keys = [...new Set(recs.map((r) => `${r.year}|${r.nama}`))];
+      let totalMiss = [];
+      totalInd = inds.find((T) => {
+        let n = 0; const miss = [];
+        for (const k of keys) {
+          const t = cell.get(`${k}|${T}`), parts = inds.filter((i) => i !== T).map((i) => cell.get(`${k}|${i}`));
+          if (t == null || parts.some((v) => v == null)) continue;
+          const sum = parts.reduce((a, v) => a + v, 0);
+          if (Math.abs(sum - t) > Math.max(0.5, Math.abs(t) * 1e-6)) miss.push(`${k.split("|")[1]} ${k.split("|")[0]}: ${fnum(t)} vs jumlah ${fnum(sum)}`); else n++;
+        }
+        if (n >= 3 && n >= 0.8 * (n + miss.length)) { totalMiss = miss; return true; }
+        return false;
+      }) || null;
+      if (totalInd && totalMiss.length) warnings.push(`"<b>${esc(totalInd)}</b>" tidak sama dengan jumlah indikator lain di ${totalMiss.length} provinsi: ${totalMiss.slice(0, 8).map(esc).join("; ")}${totalMiss.length > 8 ? "; …" : ""}. Periksa ke sumber (mungkin ada kategori yang tidak tercantum).`);
+      if (totalInd) {
+        sugg.penyebut = totalInd; sugg.komposisi = "tidak";
+        if (!getInfo("penyebut")) warnings.push(`"<b>${esc(totalInd)}</b>" sama dengan jumlah indikator lainnya${totalMiss.length ? " (di sebagian besar provinsi)" : ""}. Isi <b>penyebut</b> = ${esc(totalInd)} dan <b>komposisi</b> = tidak di sheet info (sudah disarankan di versi rapi): indikator lain lalu juga tampil sebagai persentase terhadap total.`);
+        if (["ya", "yes"].includes(norm(getInfo("komposisi")))) warnings.push(`<b>komposisi = ya</b> tidak cocok karena ada indikator total ("${esc(totalInd)}"): total akan terhitung dua kali. Pakai komposisi = tidak dan penyebut = ${esc(totalInd)}.`);
+      }
+    }
     const pen = String(getInfo("penyebut") || "").trim();
     if (pen) {
       if (!inds.includes(pen)) errors.push(`Sheet info: <b>penyebut</b> "${esc(pen)}" tidak ada di daftar indikator (${inds.map(esc).join(", ")}). Tulis persis sama dengan nama indikatornya.`);
@@ -326,7 +364,7 @@
       const us = new Set(inds.map((i) => unitOf[i]));
       if (us.size > 1 || us.has("fraksi") || us.has("persen")) warnings.push(`<b>komposisi = ya</b>, tetapi satuan indikatornya berbeda atau berupa persen/fraksi. Komposisi hanya bermakna untuk jumlah dengan satuan sama (mis. desa).`);
       else info.push(`Komposisi: ${inds.length} indikator dijumlahkan menjadi 100% per provinsi.`);
-    } else if (inds.length > 1 && !getInfo("komposisi") && !pen) {
+    } else if (inds.length > 1 && !getInfo("komposisi") && !pen && !totalInd) {
       const us = new Set(inds.map((i) => unitOf[i]));
       const tot = !us.has("fraksi") && !us.has("persen") ? recs.filter((r) => r.year === years[years.length - 1] && r.nama !== "Indonesia").reduce((a, r) => a + r.v, 0) : null;
       warnings.push(`Ada ${inds.length} indikator${tot != null ? ` (jumlah semuanya ${fnum(tot, 0)} untuk tahun ${years[years.length - 1]})` : ""}. Isi <b>komposisi</b> di sheet info: ` +
