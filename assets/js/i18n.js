@@ -170,7 +170,7 @@ window.I18N = {
 
     grp_national: "Nasional & Regional",
     grp_distribution: "Unit Induk Distribusi / Wilayah",
-    grp_province: "Provinsi (rincian unit induk)",
+    grp_province: "Provinsi",
     grp_generation: "Unit Pembangkitan",
     grp_transmission: "Unit Transmisi & Penyaluran",
 
@@ -241,6 +241,9 @@ window.I18N = {
     compare_title: "Perbandingan Antarwilayah",
     compare_sub_prov: "Peringkat per provinsi. Data PLN memakai rincian provinsi dari Statistik PLN; unit yang mencakup beberapa provinsi tanpa rincian ditampilkan sebagai satu nilai gabungan. Data per provinsi lain (BPS, dll.) ada di daftar Indikator.",
     grp_pln: "Statistik PLN",
+    alias_source: "Data PLN dari",
+    prov_row: "rincian provinsi",
+    parent_value: "Nilai unit induk {unit}: PLN tidak merinci indikator ini per provinsi.",
     provinces_n: "provinsi",
     grp_provdata: "Data per provinsi",
     prov_only: "Data ini tersedia per provinsi. Pilih Cakupan: Provinsi untuk menampilkannya.",
@@ -450,7 +453,7 @@ window.I18N = {
 
     grp_national: "National & Regional",
     grp_distribution: "Main Distribution / Regional Units",
-    grp_province: "Provinces (breakdown of main units)",
+    grp_province: "Provinces",
     grp_generation: "Generation Units",
     grp_transmission: "Transmission & Dispatch Units",
 
@@ -521,6 +524,9 @@ window.I18N = {
     compare_title: "Regional Comparison",
     compare_sub_prov: "Ranking by province. PLN data uses the provincial breakdown in PLN Statistics; units covering several provinces without a breakdown are shown as one combined value. Other province data (BPS, etc.) is in the Indicator list.",
     grp_pln: "PLN Statistics",
+    alias_source: "PLN data from",
+    prov_row: "provincial breakdown",
+    parent_value: "Value of the parent unit {unit}: PLN does not break this indicator down by province.",
     provinces_n: "provinces",
     grp_provdata: "Province data",
     prov_only: "This data is available by province. Choose Scope: Provinces to show it.",
