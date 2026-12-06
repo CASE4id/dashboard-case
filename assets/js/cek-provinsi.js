@@ -122,7 +122,14 @@
       const name = String(r[fi]).trim();
       const t = norm(r[ti]);
       if (!["ya", "tidak", "yes", "no"].includes(t)) errors.push(`Baris ${line}: kolom <b>tampilkan</b> harus "ya" atau "tidak" (tertulis "${esc(r[ti])}").`);
-      if (!/^[a-z0-9-]+\.xlsx$/.test(name)) errors.push(`Baris ${line}: nama file "${esc(name)}" harus huruf kecil/angka/tanda hubung dan diakhiri .xlsx (contoh: desa-berlistrik.xlsx).`);
+      if (!/^[a-z0-9-]+\.xlsx$/.test(name)) {
+        const stem = name.replace(/\.xlsx$/i, "");
+        const bad = [...new Set(stem.replace(/[a-z0-9-]/g, ""))].map((ch) => (ch === " " ? "spasi" : ch === "_" ? "garis bawah _" : /[A-Z]/.test(ch) ? `huruf besar ${ch}` : ch));
+        const fix = stem.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") + ".xlsx";
+        errors.push(`Baris ${line}: nama file "${esc(name)}" hanya boleh berisi huruf kecil, angka, dan tanda hubung (-), diakhiri .xlsx.` +
+          (bad.length ? ` Karakter yang tidak boleh: <b>${bad.map(esc).join(", ")}</b>.` : !/\.xlsx$/.test(name) ? " Akhiran harus .xlsx (huruf kecil)." : "") +
+          ` Ganti nama file (di GitHub dan di daftar ini) menjadi, mis., <b>${esc(fix)}</b>.`);
+      }
       if (seen.has(name)) errors.push(`Baris ${line}: file "${esc(name)}" tercantum dua kali.`);
       seen.add(name);
       if (["ya", "yes"].includes(t)) shown++;
