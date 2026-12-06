@@ -129,7 +129,17 @@
     }
     return presentCache.get(y);
   }
-  const sectorYears = () => (state.sector === "listrik" ? (db ? db.years : []) : MODULES[state.sector] && MODULES[state.sector].data ? MODULES[state.sector].years() : []);
+  /* Tahun yang dapat dipilih. Di Perbandingan/Analisis dengan Cakupan Provinsi, tahun data per provinsi (mis. target sampai 2030)
+     ikut ditawarkan walaupun data PLN belum ada untuk tahun itu. */
+  const provYears = () => (window.PKP && window.PKP.datasets ? window.PKP.datasets.flatMap((d) => d.years) : []);
+  const extendedYears = () => state.sector === "listrik" && ["compare", "analysis"].includes(state.tab) && state.scope === "provinces";
+  const sectorYears = () => {
+    if (state.sector !== "listrik") return MODULES[state.sector] && MODULES[state.sector].data ? MODULES[state.sector].years() : [];
+    if (!db) return [];
+    return extendedYears() ? [...new Set([...db.years, ...provYears()])].sort((a, b) => a - b) : db.years;
+  };
+  /* Tahun data PLN untuk tahun terpilih: tahun itu sendiri, atau tahun PLN terakhir sebelumnya. */
+  const plnYear = (y) => (y == null || !db ? null : db.years.includes(y) ? y : db.years.filter((x) => x <= y).pop() ?? null);
   function yearRange(ys) {
     const consecutive = ys.every((y, i) => i === 0 || y === ys[i - 1] + 1);
     return consecutive && ys.length > 2 ? `${ys[0]}–${ys[ys.length - 1]}` : ys.join(", ");
@@ -142,7 +152,7 @@
     const us = $("#unitSelect");
     us.closest("label").style.display = state.sector === "listrik" ? "" : "none";
     if (state.sector !== "listrik") return;
-    const present = unitsPresent(state.year);
+    const present = unitsPresent(plnYear(state.year) ?? state.year);
     const units = [...db.units.values()].filter((u) => (present.has(u.unit_id) && !u.hiddenBy) || u.unit_id === state.unit);
     // Indonesia first, then units sheet order
     units.sort((a, b) => (a.unit_id === NATIONAL ? -1 : b.unit_id === NATIONAL ? 1 : 0));
@@ -633,7 +643,7 @@
   function targets(ms, years) {
     if (!provScope()) return scopeUnits().map((u) => ({ id: u.unit_id, name: u.unit_name, unit: u.unit_id, codes: [] }));
     const pairs = [];
-    for (const m of ms) if (!m.prov) for (const y of years) if (y != null) pairs.push([metricTable(m), y]);
+    for (const m of ms) if (!m.prov) for (const y of years) if (plnYear(y) != null) pairs.push([metricTable(m), plnYear(y)]);
     return areasFor(pairs);
   }
   function mval(m, tg, y) {
@@ -645,7 +655,7 @@
   }
   const mnat = (m, y) => (y == null ? null : m.prov ? m.national(y) : indValue(m, NATIONAL, y));
   /* Tahun data provinsi yang dipakai untuk tahun terpilih (tahun yang sama, atau tahun terakhir sebelumnya). */
-  const myear = (m, y) => (m.prov ? m.yearFor(y) : y);
+  const myear = (m, y) => (m.prov ? m.yearFor(y) : plnYear(y));
   function isSelected(tg) {
     if (!provScope()) return tg.unit === state.unit;
     if (tg.unit && tg.unit === state.unit) return true;
@@ -658,13 +668,18 @@
     const out = [];
     for (const m of ms) if (m.prov) for (const y of years) {
       const my = m.yearFor(y);
-      if (my !== y) out.push(my == null ? T("prov_no_year").replace("{title}", L(m.group)).replace("{year}", y) : T("prov_year_note").replace("{title}", L(m.group)).replace("{y}", y).replace("{y2}", my));
+      const n = my == null ? T("prov_no_year").replace("{title}", L(m.group)).replace("{year}", y) : T("prov_year_note").replace("{title}", L(m.group)).replace("{y}", y).replace("{y2}", my);
+      if (my !== y && !out.includes(n)) out.push(n);
+    }
+    for (const y of years) if (ms.some((m) => !m.prov) && plnYear(y) !== y) {
+      const n = plnYear(y) == null ? T("pln_no_year").replace("{y}", y) : T("pln_year_note").replace("{y}", y).replace("{y2}", plnYear(y));
+      if (!out.includes(n)) out.push(n);
     }
     if (ms.some((m) => !m.prov)) {
       out.push(T("prov_scope_note"));
       const map = PKP().unitCodes, notes = new Map(), unmapped = new Set();
       for (const tg of tgs) for (const u of Object.values(tg.units)) { const n = (map.get(u) || {}).note; if (n) notes.set(n, [...(notes.get(n) || []), tg.name]); }
-      for (const m of ms) if (!m.prov) for (const y of years) for (const u of presentIn(metricTable(m), y)) {
+      for (const m of ms) if (!m.prov) for (const y of years) for (const u of presentIn(metricTable(m), plnYear(y))) {
         const ut = (db.units.get(u) || {}).row_type;
         if (["distribution_unit", "regional_unit", "province", "subsidiary"].includes(ut) && !map.has(u)) unmapped.add(unitName(u));
       }
@@ -727,7 +742,7 @@
         { data, sheet: "data", columns: [{ width: 7 }, { width: 10 }, { width: 34 }, { width: 36 }, { width: 36 }, { width: 12 }, { width: 16 }, { width: 34 }, { width: 60 }], stickyRowsCount: 1 },
         { data: ref, sheet: "provinsi", columns: [{ width: 10 }, { width: 26 }, { width: 26 }], stickyRowsCount: 1 },
         { data: notes, sheet: "catatan", columns: [{ width: 140 }] },
-      ]).toFile(`praktik_data_provinsi_${db.years[0]}-${db.years[db.years.length - 1]}.xlsx`);
+      ]).toFile(`praktik_data_provinsi_${Math.min(db.years[0], ...provYears())}-${Math.max(db.years[db.years.length - 1], ...provYears())}.xlsx`);
     } catch (e) { alert(T("err_generic") + " " + e.message); }
     btn.disabled = false; btn.textContent = old;
   }
@@ -758,7 +773,7 @@
     const ind = kds ? null : metric(state.indicator) || IND.electrification_ratio;
     if (ind) state.indicator = ind.key;
     const ds = kds || (ind.prov ? ind.ds : null);
-    const yr = ds ? ds.yearFor(state.year) : state.year;
+    const yr = ds ? ds.yearFor(state.year) : plnYear(state.year);
     const scopeOK = !ds || provScope();
     const tgs = scopeOK && ind && yr != null ? targets([ind], [yr]) : [];
     const rows = tgs.map((tg) => ({ tg, v: mval(ind, tg, yr) })).filter((d) => d.v != null);
@@ -954,7 +969,7 @@
   const scopeText = () => { const o = $("#scopeSelect"); return o && o.selectedIndex >= 0 ? `${T("scope_label_png")}: ${o.options[o.selectedIndex].text}` : ""; };
 
   function renderAnalysis() {
-    const multi = db.years.length > 1;
+    const multi = sectorYears().length > 1;
     if (state.amode !== "years") state.amode = "xy";
     let html = `<div class="context-line"><h2>${esc(T("analysis_title"))}</h2><span class="chip">${state.amode === "xy" ? state.year : esc(T("mode_years"))}</span></div>`;
     html += `<div class="seg" role="group" aria-label="${esc(T("analysis_title"))}">
@@ -971,7 +986,7 @@
   function renderScatter(multi) {
     const ix = metric(state.ax) || IND.electrification_ratio, iy = metric(state.ay) || IND.avg_sold_household;
     state.ax = ix.key; state.ay = iy.key;
-    const baseYears = db.years.filter((y) => y < state.year);
+    const baseYears = sectorYears().filter((y) => y < state.year);
     const base = baseYears.includes(Number(state.abase)) ? Number(state.abase) : null;
     const scopeOK = provScope() || (!ix.prov && !iy.prov);
     const yx = myear(ix, state.year), yy = myear(iy, state.year);
@@ -1263,6 +1278,12 @@
   function render() {
     const tabs = tabsOf(state.sector).map((t) => t[0]);
     if (!tabs.includes(state.tab)) state.tab = tabs[0];
+    if (db || state.sector !== "listrik") {
+      const ys = sectorYears();
+      if (ys.length && !ys.includes(state.year)) state.year = ys.filter((y) => y <= state.year).pop() ?? ys[ys.length - 1];
+      const sel = $("#yearSelect");
+      if (sel && [...sel.options].map((o) => o.value).join() !== ys.slice().reverse().join()) fillFilters();
+    }
     destroyCharts();
     document.querySelectorAll("#tabs button").forEach((b) => b.setAttribute("aria-selected", b.dataset.tab === state.tab));
     const extra = state.sector === "listrik" && ELEC_EXTRA.find((x) => x.key === state.tab);

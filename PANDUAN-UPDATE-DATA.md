@@ -99,6 +99,10 @@ Data per provinsi tampil di tab **Perbandingan** dan **Analisis** (sektor Ketena
 - *Hapus satu file permanen*: hapus dulu barisnya di `daftar-indikator.xlsx` dan unggah; **sesudah itu** buka file datanya di GitHub → **⋯** → **Delete file** → **Commit changes**. Urutan terbalik memunculkan kotak "file tidak ditemukan".
 - *Hapus satu indikator/tahun dalam file*: unduh file, hapus barisnya di sheet `data` (dan di sheet `indikator`; kosongkan `penyebut` di `info` jika indikator itu penyebutnya), periksa, unggah dengan nama sama.
 
+**Tahun di luar data PLN** (mis. target sampai 2030, realisasi 2026): pilihan **Tahun** di tab Perbandingan dan Analisis dengan
+**Cakupan: Provinsi** otomatis memuat semua tahun yang ada di data per provinsi. Indikator PLN pada tahun itu memakai tahun PLN terakhir,
+dengan catatan di bawah grafik. Di tab lain (dan Cakupan: Unit PLN) pilihan tahun tetap mengikuti data PLN.
+
 Penulisan provinsi yang benar tetapi tidak dikenali: tambahkan ke kolom `alternatif` di `data/referensi/provinsi.xlsx`.
 Opsional: isi `penyebut` di sheet `info` (nama indikator keseluruhan, mis. *Jumlah desa*) agar indikator lain juga tampil sebagai persentase.
 
