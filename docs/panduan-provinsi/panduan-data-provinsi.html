@@ -227,7 +227,8 @@
     <tr><td class="rn">4</td><td>sumber</td><td class="isi">BPS, Statistik Potensi Desa (Podes) 2024</td></tr>
     <tr><td class="rn">5</td><td>satuan</td><td class="isi">desa</td></tr>
     <tr><td class="rn">6</td><td>komposisi</td><td class="isi">tidak</td></tr>
-    <tr><td class="rn">7</td><td>catatan</td><td class="isi">Satu desa dapat masuk lebih dari satu kategori (mis. ada keluarga pengguna listrik PLN dan non-PLN), sehingga jumlah ketiga kategori lebih besar daripada jumlah desa.</td></tr>
+    <tr><td class="rn">7</td><td>penyebut</td><td class="isi" style="color:var(--muted)"><i>(dikosongkan; lihat kotak "penyebut" di bawah)</i></td></tr>
+    <tr><td class="rn">8</td><td>catatan</td><td class="isi">Satu desa dapat masuk lebih dari satu kategori (mis. ada keluarga pengguna listrik PLN dan non-PLN), sehingga jumlah ketiga kategori lebih besar daripada jumlah desa.</td></tr>
   </table>
   <h3>Sheet <code>indikator</code> (contoh terisi)</h3>
   <table class="xl">
@@ -241,18 +242,34 @@
     <tr><th style="width:24%">Isian</th><th>Cara mengisi</th></tr>
     <tr><td><b>satuan</b></td><td>Satuan nilai, mis. <i>desa</i>, <i>MW</i>. Untuk rasio: <b>fraksi</b> jika nilainya 0–1 (0,99 → tampil 99%), <b>persen</b> jika 0–100.</td></tr>
     <tr><td><b>makin_tinggi_<br>makin_baik</b></td><td><b>ya</b> (peringkat dari yang tertinggi), <b>tidak</b> (peringkat dari yang terendah, mis. desa tidak berlistrik), atau <b>netral</b>.</td></tr>
-    <tr><td><b>komposisi</b></td><td>Lihat kotak di bawah.</td></tr>
+    <tr><td><b>komposisi</b></td><td>Lihat kotak kuning di bawah.</td></tr>
+    <tr><td><b>penyebut</b></td><td><b>Opsional.</b> Nama indikator yang menjadi <b>keseluruhan</b> (mis. <i>Jumlah desa</i>), ditulis persis sama
+      dengan namanya di sheet <code>data</code>. Kosongkan jika file tidak memuat indikator keseluruhan. Lihat kotak biru di bawah.</td></tr>
   </table>
   <div class="box warn"><b>Memilih komposisi: ya atau tidak?</b>
     Pilih <b>ya</b> hanya jika setiap unsur (mis. setiap desa) masuk tepat <b>satu</b> indikator, sehingga jumlah semua indikator sama dengan
     keseluruhannya. Dashboard lalu dapat menampilkan persentase (100% per provinsi).<br>
     Pada contoh ini jumlah ketiga indikator <b>108.505</b> (disebutkan di Cek Data), padahal jumlah desa/kelurahan di Indonesia sekitar <b>84 ribu</b>.
     Artinya kategorinya tumpang tindih, jadi pilih <b>tidak</b> dan jelaskan di <i>catatan</i>. Jika ragu, pilih <b>tidak</b>.</div>
-  <div class="box tip"><b>Ingin juga melihatnya sebagai persentase? Isi penyebut.</b>
-    Jumlah desa saja sulit dibandingkan antarprovinsi (provinsi besar punya lebih banyak desa). Tambahkan indikator keseluruhannya di sheet
-    <code>data</code>, mis. baris <i>Jumlah desa</i> untuk setiap provinsi (dari tabel BPS jumlah desa/kelurahan), lalu tambahkan satu baris di sheet
-    <code>info</code>: <b>penyebut</b> = <i>Jumlah desa</i>. Dashboard lalu menambah pilihan seperti <i>Desa tidak berlistrik (% dari Jumlah desa)</i>,
-    yang cocok untuk tab Analisis. Tulis nama penyebut persis sama dengan nama indikatornya; Cek Data memeriksanya.</div>
+  <div class="box tip"><b>Mengisi penyebut (opsional): agar indikator juga tampil sebagai persentase</b>
+    Jumlah desa saja sulit dibandingkan antarprovinsi, karena provinsi besar punya lebih banyak desa. Dengan penyebut, dashboard menambah pilihan
+    seperti <i>Desa tidak berlistrik (% dari Jumlah desa)</i>, yang cocok untuk tab Analisis. Caranya:
+    <ol style="margin:4px 0 0 18px;padding:0">
+      <li>Pastikan indikator keseluruhannya ada di sheet <code>data</code> untuk setiap provinsi dan tahun, mis. baris <i>Jumlah desa</i>
+        (dari tabel BPS jumlah desa/kelurahan). Jika belum ada, tambahkan barisnya (contoh di bawah).</li>
+      <li>Tambahkan juga namanya di sheet <code>indikator</code> (isi <i>nama_en</i>, dan <i>makin_tinggi_makin_baik</i> = <b>netral</b>).</li>
+      <li>Di sheet <code>info</code>, baris <b>penyebut</b>, kolom <b>isian</b>: tulis <i>Jumlah desa</i>, <b>persis sama</b> dengan di kolom
+        Indikator, termasuk huruf besar-kecil dan spasi. Cara paling aman: salin (Ctrl+C) nama dari sel sheet <code>data</code>, lalu tempel.</li>
+      <li>Periksa di Cek Data. Jika nama tidak cocok, muncul pesan merah "penyebut … tidak ada di daftar indikator".</li>
+    </ol>
+    Satuan penyebut harus sama dengan indikator lain (sama-sama <i>desa</i>); jangan isi penyebut dengan indikator rasio atau persen.
+    Jika file sudah punya indikator <i>Total …</i> (mis. Cek Data mendeteksi "indikator total"), isian penyebut biasanya sudah disarankan di versi rapi; cukup periksa.</div>
+  <table class="xl">
+    <tr><th class="rn"></th><th style="width:12%">A · Tahun</th><th style="width:14%">B · Kode BPS</th><th style="width:22%">C · Provinsi</th><th>D · Indikator</th><th style="width:14%">E · Nilai</th></tr>
+    <tr><td class="rn">…</td><td>2024</td><td>11</td><td>Aceh</td><td>Desa tidak berlistrik</td><td>12</td></tr>
+    <tr><td class="rn">…</td><td>2024</td><td>11</td><td>Aceh</td><td class="isi">Jumlah desa</td><td class="isi">6.500</td></tr>
+  </table>
+  <p style="font-size:9pt;color:var(--muted);margin-top:2px">Contoh baris penyebut di sheet <code>data</code> (angka hanya ilustrasi). Lalu di sheet <code>info</code>: <b>penyebut</b> = <i>Jumlah desa</i>.</p>
 
   <h1 style="margin-top:8mm"><span class="num">5</span>Periksa ulang</h1>
   <p>Seret file yang sudah dilengkapi (<code>desa-berlistrik.xlsx</code>) ke Cek Data sekali lagi. Hasil yang diharapkan: hijau tanpa catatan.</p>
@@ -414,7 +431,7 @@
     <li>File sumber disimpan, dikerjakan pada salinannya</li>
     <li>Empat kolom: Tahun · Provinsi · Indikator · Nilai</li>
     <li>Cek Data ✔ → Unduh versi rapi → ganti nama (mis. <code>desa-berlistrik.xlsx</code>)</li>
-    <li>Isi sheet info (judul, sumber, satuan, komposisi) dan indikator (nama_en, makin_tinggi_makin_baik)</li>
+    <li>Isi sheet info (judul, sumber, satuan, komposisi, penyebut jika ada) dan indikator (nama_en, makin_tinggi_makin_baik)</li>
     <li>Cek Data ulang: hijau tanpa catatan</li>
     <li>Unggah ke <code>data/provinsi</code></li>
     <li>Tambah baris di <code>daftar-indikator.xlsx</code>, cek, unggah</li>
