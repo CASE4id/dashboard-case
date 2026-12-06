@@ -132,7 +132,14 @@
           const v = ds.get(y, codes[0], ind.name);
           return v == null ? null : kind === "frac" ? v * 100 : v;
         },
-        national: (y) => { const v = ds.get(y, 0, ind.name); return v == null ? null : kind === "frac" ? v * 100 : v; },
+        /* Nasional: baris Indonesia bila ada; untuk jumlah (bukan rasio) tanpa baris Indonesia, jumlah semua provinsi. */
+        national: (y) => {
+          const v = ds.get(y, 0, ind.name);
+          if (v != null) return kind === "frac" ? v * 100 : v;
+          if (kind !== "abs") return null;
+          const codes = [...ds.codes(y)].filter((k) => k !== 0 && ds.get(y, k, ind.name) != null);
+          return codes.length ? sumOf(codes, y, ind.name) : null;
+        },
       }));
     }
     const parts = ds.indicators.filter((i) => unitKind(i.unit) === "abs" && i.name !== ds.penyebut);

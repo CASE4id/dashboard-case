@@ -57,7 +57,7 @@
   /* ---------- URL state ---------- */
   function readHash() {
     const p = new URLSearchParams(location.hash.slice(1));
-    for (const k of ["sector", "lang", "unit", "tab", "indicator", "scope", "table", "amode", "ax", "ay", "alog", "atrend", "abase", "y1", "y2"]) if (p.get(k)) state[k] = p.get(k);
+    for (const k of ["sector", "lang", "unit", "tab", "indicator", "scope", "table", "amode", "ax", "ay", "alog", "atrend", "abase", "y1", "y2", "aextra", "aright"]) if (p.get(k)) state[k] = p.get(k);
     if (p.get("year")) state.year = Number(p.get("year"));
     if (!SECTORS.some((x) => x.key === state.sector)) state.sector = "listrik";
     state.params = Object.fromEntries(p.entries());
@@ -83,7 +83,7 @@
     if (state.tab === "analysis") {
       p.set("amode", state.amode);
       if (state.amode === "xy") { p.set("ax", state.ax); p.set("ay", state.ay); p.set("scope", state.scope); if (state.alog) p.set("alog", state.alog); if (state.atrend === "0") p.set("atrend", "0"); if (state.abase) p.set("abase", state.abase); }
-      else { p.set("indicator", state.indicator); p.set("scope", state.scope); p.set("y1", state.y1); p.set("y2", state.y2); }
+      else { p.set("indicator", state.indicator); p.set("scope", state.scope); if (state.y1) { p.set("y1", state.y1); p.set("y2", state.y2); } if (state.aextra) p.set("aextra", state.aextra); if (state.aright) p.set("aright", state.aright); }
     }
     history.replaceState(null, "", "#" + p.toString());
   }
@@ -790,8 +790,8 @@
     let draw = null;
     if (!scopeOK) html += empty(T("prov_only"));
     else if (yr == null) html += empty(T("prov_no_year").replace("{title}", L(ds.title)).replace("{year}", state.year));
-    else if (kds) { const k = P.komposisi(kds, yr, (codes) => isSelected({ codes, unit: null }), "cRank"); html += k.html; draw = k.draw; }
-    else html += rows.length ? `<div class="chart-box" style="height:${Math.max(320, rows.length * 26 + 60)}px"><canvas id="cRank"></canvas></div>` : empty();
+    else if (kds) { const k = P.komposisi(kds, yr, (codes) => isSelected({ codes, unit: null }), "cRank"); html += `<div class="chart-head right">${pngBtn("cRank")}</div>` + k.html; draw = k.draw; }
+    else html += rows.length ? `<div class="chart-head right">${pngBtn("cRank")}</div><div class="chart-box" style="height:${Math.max(320, rows.length * 26 + 60)}px"><canvas id="cRank"></canvas></div>` : empty();
     if (ind && ind.note && scopeOK) html += `<p class="foot">${esc(L(ind.note))}</p>`;
     if (scopeOK) html += provFoot(ind ? [ind] : [{ prov: true, group: kds.title, yearFor: kds.yearFor }], tgs, [state.year]);
     if (provScope()) html += `<div class="toolbar mt">${provXlsxButton()}</div>`;
@@ -806,6 +806,11 @@
     $("#scopeSelect").onchange = (e) => { state.scope = e.target.value; render(); };
     if (tbl) tbl.bind();
     bindProvXlsx();
+    bindPng({ cRank: {
+      title: `${kds ? L(kds.title) : L(ind)}${ind && L(ind.unit) ? ` (${L(ind.unit)})` : ""}, ${yr ?? state.year}`,
+      sub: [T(provScope() ? "compare_rank_prov" : "compare_rank_units"), scopeText()].join(" · "),
+      notes: [ind && ind.note ? L(ind.note) : "", ...[...document.querySelectorAll("#view .foot-list li")].map((li) => li.textContent.trim()), pngSources(ind ? [ind] : [{ prov: true, ds: kds }])],
+    } });
     if (draw) return draw();
     if (!rows.length) return;
     const color = (d) => {
@@ -1104,86 +1109,135 @@
     });
   }
 
+  const SERIES_COLORS = ["#1557b0", "#c9992f", "#1e8e4e", "#c8382a", "#6b4fa0"];
+  const MAX_SERIES = 5;
   function renderYears() {
     const ind = metric(state.indicator) || IND.electrification_ratio;
     state.indicator = ind.key;
+    /* Indikator tambahan di grafik tren (maks. 4 + indikator utama) dan sumbu kanan */
+    const extras = [...new Set(String(state.aextra || "").split("~"))].filter((k) => k && k !== ind.key && metric(k)).slice(0, MAX_SERIES - 1).map(metric);
+    state.aextra = extras.map((m) => m.key).join("~");
+    const all = [ind, ...extras];
+    if (!all.some((m) => m.key === state.aright) || all.length < 2) state.aright = "";
     const ys = ind.prov ? ind.years : db.years;
-    const toolbarOnly = (msg) => {
-      $("#analysisBody").innerHTML = `<section class="card"><p class="sub">${esc(T("years_sub"))}</p><div class="toolbar">
-        <label>${esc(T("indicator"))}<select id="indSelect">${indOptions()}</select></label>${scopeSelectHtml()}</div>${empty(msg)}</section>`;
+    const bindCommon = () => {
       $("#indSelect").value = ind.key; $("#scopeSelect").value = state.scope;
       $("#indSelect").onchange = (e) => { state.indicator = e.target.value; state.y1 = null; state.y2 = null; render(); };
       $("#scopeSelect").onchange = (e) => { state.scope = e.target.value; render(); };
     };
-    if (ind.prov && !provScope()) return toolbarOnly(T("prov_only"));
-    if (ys.length < 2) return toolbarOnly(ind.prov ? T("prov_years_need").replace("{title}", L(ind.group)).replace("{years}", ys.join(", ")) : T("years_need").replace("{years}", ys.join(", ")));
-    let y2 = ys.includes(Number(state.y2)) ? Number(state.y2) : ys.includes(state.year) ? state.year : ys[ys.length - 1];
-    const from = ind.trendFrom && ys.includes(ind.trendFrom) && ind.trendFrom < y2 ? ind.trendFrom : ys[0];
-    let y1 = ys.includes(Number(state.y1)) ? Number(state.y1) : from;
-    if (y1 >= y2) y1 = ys[Math.max(0, ys.indexOf(y2) - 1)];
-    if (y1 >= y2) { y2 = ys[ys.length - 1]; y1 = ys[0]; }
+    if (ind.prov && !provScope()) {
+      $("#analysisBody").innerHTML = `<section class="card"><p class="sub">${esc(T("years_sub"))}</p><div class="toolbar">
+        <label>${esc(T("indicator"))}<select id="indSelect">${indOptions()}</select></label>${scopeSelectHtml()}</div>${empty(T("prov_only"))}</section>`;
+      return bindCommon();
+    }
+    const canChange = ys.length >= 2;
+    let y1 = null, y2 = null;
+    if (canChange) {
+      y2 = ys.includes(Number(state.y2)) ? Number(state.y2) : ys.includes(state.year) ? state.year : ys[ys.length - 1];
+      const from = ind.trendFrom && ys.includes(ind.trendFrom) && ind.trendFrom < y2 ? ind.trendFrom : ys[0];
+      y1 = ys.includes(Number(state.y1)) ? Number(state.y1) : from;
+      if (y1 >= y2) y1 = ys[Math.max(0, ys.indexOf(y2) - 1)];
+      if (y1 >= y2) { y2 = ys[ys.length - 1]; y1 = ys[0]; }
+    }
     state.y1 = y1; state.y2 = y2;
     const pp = L(ind.unit) === "%";
     const change = (a, b) => (a == null || b == null ? null : pp ? b - a : a !== 0 ? ((b - a) / Math.abs(a)) * 100 : null);
-    const tgs = targets([ind], [y1, y2]);
+    const tgs = canChange ? targets([ind], [y1, y2]) : [];
     const rows = tgs.map((tg) => ({ tg, u: { unit_id: tg.unit, unit_name: tg.name }, v: change(mval(ind, tg, y1), mval(ind, tg, y2)) })).filter((d) => d.v != null);
     const sign = ind.better === "low" ? -1 : 1;
     rows.sort((a, b) => sign * (b.v - a.v));
-    const natChange = ind.compareNational === false && ind.prov ? null : change(mnat(ind, y1), mnat(ind, y2));
+    const natChange = !canChange || (ind.compareNational === false && ind.prov) ? null : change(mnat(ind, y1), mnat(ind, y2));
     const yOpts = (list) => list.map((y) => `<option value="${y}">${y}</option>`).join("");
-    /* Garis tren: unit terpilih (data PLN), atau wilayah provinsi yang memuat unit terpilih (data per provinsi). */
-    let unitShown = state.unit, trendVals, trendName;
-    if (ind.prov) {
-      const tg = targets([ind], ys).find(isSelected);
-      unitShown = tg ? tg.id : NATIONAL;
-      trendName = tg ? tg.name : T("national_line");
-      trendVals = ys.map((y) => (tg ? mval(ind, tg, y) : mnat(ind, y)));
-    } else { trendName = unitName(unitShown); trendVals = ys.map((y) => indValue(ind, unitShown, y)); }
-    const showNatSeries = unitShown !== NATIONAL && ind.compareNational !== false;
+
+    /* Garis tren per indikator: unit terpilih (data PLN), atau wilayah provinsi yang memuat unit terpilih (data per provinsi). */
+    const seriesOf = (m) => {
+      const mys = m.prov ? m.years : db.years;
+      if (m.prov) {
+        if (!provScope()) return null;
+        const tg = targets([m], mys).find(isSelected);
+        return { m, years: mys, name: tg ? tg.name : unitName(NATIONAL), unitShown: tg ? tg.id : NATIONAL, val: (y) => (tg ? mval(m, tg, y) : mnat(m, y)) };
+      }
+      return { m, years: mys, name: unitName(state.unit), unitShown: state.unit, val: (y) => indValue(m, state.unit, y) };
+    };
+    const series = all.map(seriesOf);
+    const skipped = all.filter((m, i) => !series[i]);
+    const shown = series.filter(Boolean);
+    const multiSeries = shown.length > 1;
+    const axisYears = [...new Set(shown.flatMap((sr) => sr.years))].sort((a, b) => a - b);
+    const main = shown[0];
+    const showNatSeries = !multiSeries && main.unitShown !== NATIONAL && ind.compareNational !== false;
+    const names = [...new Set(shown.map((sr) => sr.name))];
+    const leftUnits = [...new Set(shown.filter((sr) => sr.m.key !== state.aright).map((sr) => L(sr.m.unit) || "-"))];
+    const trendTitle = multiSeries ? T("trend_title_multi") : T("trend_title").replace("{ind}", L(ind));
+    const trendSub = `${names.join(" / ")}${showNatSeries ? " · " + T("vs_national") : ""} · ${axisYears[0]}–${axisYears[axisYears.length - 1]}${multiSeries ? "" : ` (${L(ind.unit)})`}`;
+
+    const chip = (m, i) => `<span class="ind-chip"><i style="background:${SERIES_COLORS[i]}"></i>${esc(L(m))}${i === 0 ? ` <small>(${esc(T("main_ind"))})</small>` : `<button type="button" data-rm="${esc(m.key)}" title="${esc(T("remove"))}" aria-label="${esc(T("remove"))}">×</button>`}</span>`;
+    const multiUi = `<div class="multi-ind">
+        <div class="chips">${all.map(chip).join("")}
+          ${all.length < MAX_SERIES ? `<select id="addInd" aria-label="${esc(T("add_ind"))}"><option value="">＋ ${esc(T("add_ind"))}</option>${indOptions()}</select>` : `<small class="muted">${esc(T("max_ind").replace("{n}", MAX_SERIES))}</small>`}
+        </div>
+        ${all.length > 1 ? `<label class="inline">${esc(T("right_axis"))} <select id="rightSel"><option value="">${esc(T("none"))}</option>${all.map((m) => `<option value="${esc(m.key)}">${esc(L(m))}</option>`).join("")}</select></label>` : ""}
+      </div>
+      ${skipped.length ? `<p class="sub">ℹ ${esc(T("multi_skipped").replace("{list}", skipped.map((m) => L(m)).join(", ")))}</p>` : ""}
+      ${leftUnits.length > 1 ? `<p class="sub">ℹ ${esc(T(state.aright ? "multi_units_left" : "multi_units"))}</p>` : ""}`;
 
     $("#analysisBody").innerHTML = `<section class="card"><p class="sub">${esc(T("years_sub"))}</p>
         <div class="toolbar">
           <label>${esc(T("indicator"))}<select id="indSelect">${indOptions()}</select></label>
           ${scopeSelectHtml()}
-          <label>${esc(T("year_from"))}<select id="y1Select">${yOpts(ys.slice(0, -1))}</select></label>
-          <label>${esc(T("year_to"))}<select id="y2Select">${yOpts(ys.slice(1))}</select></label>
+          ${canChange ? `<label>${esc(T("year_from"))}<select id="y1Select">${yOpts(ys.slice(0, -1))}</select></label>
+          <label>${esc(T("year_to"))}<select id="y2Select">${yOpts(ys.slice(1))}</select></label>` : ""}
         </div>
-        ${chartHead("cTrend", T("trend_title").replace("{ind}", L(ind)))}
-        <p class="sub">${esc(trendName)}${showNatSeries ? " · " + esc(T("vs_national")) : ""} · ${ys[0]}–${ys[ys.length - 1]} (${esc(L(ind.unit))})</p>
+        ${chartHead("cTrend", trendTitle)}
+        <p class="sub">${esc(trendSub)}</p>
+        ${multiUi}
         <div class="chart-box"><canvas id="cTrend"></canvas></div>
-        ${rows.length ? chartHead("cChange", T("change_title").replace("{y1}", y1).replace("{y2}", y2)) : `<h3 class="mt">${esc(T("change_title").replace("{y1}", y1).replace("{y2}", y2))}</h3>`}
+        ${canChange ? `${rows.length ? chartHead("cChange", T("change_title").replace("{y1}", y1).replace("{y2}", y2)) : `<h3 class="mt">${esc(T("change_title").replace("{y1}", y1).replace("{y2}", y2))}</h3>`}
         ${ind.trendFrom && ys[0] < ind.trendFrom ? `<p class="sub">ℹ ${esc(T("trend_from_note").replace("{year}", ind.trendFrom))}</p>` : ""}
         <p class="sub">${esc(T(pp ? "change_sub_pp" : "change_sub_pct"))}</p>
-        ${rows.length ? `<div class="chart-box" style="height:${Math.max(320, rows.length * 26 + 60)}px"><canvas id="cChange"></canvas></div>` : empty()}
-        ${ind.note ? `<p class="foot">${esc(L(ind.note))}</p>` : ""}
-        ${provFoot([ind], tgs, ind.prov ? [] : [y1, y2])}
-        ${ind.prov ? "" : qualityNotes({ tables: ind.table ? [ind.table] : (ind.uses || []).map((u) => u.split(".")[0]), columns: ind.column ? [ind.column] : (ind.uses || []).map((u) => u.split(".")[1]), yFrom: y1, yTo: y2, units: [NATIONAL, "jawa", "luar_jawa", unitShown, ...rows.flatMap((d) => d.tg.unit ? [d.tg.unit, ...Object.values(d.tg.units || {})] : [])] })}
+        ${rows.length ? `<div class="chart-box" style="height:${Math.max(320, rows.length * 26 + 60)}px"><canvas id="cChange"></canvas></div>` : empty()}`
+        : `<h3 class="mt">${esc(T("change_title").replace("{y1} → {y2}", "").replace("{y1}", "").replace("{y2}", "").trim())}</h3>${empty(ind.prov ? T("prov_years_need").replace("{title}", L(ind.group)).replace("{years}", ys.join(", ")) : T("years_need").replace("{years}", ys.join(", ")))}`}
+        ${all.filter((m) => m.note).map((m) => `<p class="foot">${multiSeries ? `<b>${esc(L(m))}</b>: ` : ""}${esc(L(m.note))}</p>`).join("")}
+        ${provFoot(all.filter((m, i) => series[i]), tgs, ind.prov || !canChange ? [] : [y1, y2])}
+        ${ind.prov || !canChange ? "" : qualityNotes({ tables: ind.table ? [ind.table] : (ind.uses || []).map((u) => u.split(".")[0]), columns: ind.column ? [ind.column] : (ind.uses || []).map((u) => u.split(".")[1]), yFrom: y1, yTo: y2, units: [NATIONAL, "jawa", "luar_jawa", main.unitShown, ...rows.flatMap((d) => d.tg.unit ? [d.tg.unit, ...Object.values(d.tg.units || {})] : [])] })}
       </section>`;
-    $("#indSelect").value = ind.key; $("#scopeSelect").value = state.scope;
-    $("#y1Select").value = y1; $("#y2Select").value = y2;
-    $("#indSelect").onchange = (e) => { state.indicator = e.target.value; state.y1 = null; render(); };
-    $("#scopeSelect").onchange = (e) => { state.scope = e.target.value; render(); };
-    $("#y1Select").onchange = (e) => { state.y1 = Number(e.target.value); render(); };
-    $("#y2Select").onchange = (e) => { state.y2 = Number(e.target.value); render(); };
-
+    bindCommon();
+    if (canChange) {
+      $("#y1Select").value = y1; $("#y2Select").value = y2;
+      $("#y1Select").onchange = (e) => { state.y1 = Number(e.target.value); render(); };
+      $("#y2Select").onchange = (e) => { state.y2 = Number(e.target.value); render(); };
+    }
+    if ($("#addInd")) $("#addInd").onchange = (e) => { if (e.target.value) { state.aextra = [...extras.map((m) => m.key), e.target.value].join("~"); render(); } };
+    document.querySelectorAll("[data-rm]").forEach((b) => (b.onclick = () => { state.aextra = extras.map((m) => m.key).filter((k) => k !== b.dataset.rm).join("~"); render(); }));
+    if ($("#rightSel")) { $("#rightSel").value = state.aright; $("#rightSel").onchange = (e) => { state.aright = e.target.value; render(); }; }
     bindPng({
-      cTrend: { title: `${T("trend_title").replace("{ind}", L(ind))} (${L(ind.unit)})`, sub: [`${trendName}${showNatSeries ? " · " + T("vs_national") : ""} · ${ys[0]}–${ys[ys.length - 1]}`, scopeText()].join(" · "),
-        notes: [ind.note ? L(ind.note) : "", pngSources([ind])] },
+      cTrend: { title: multiSeries ? `${trendTitle}: ${all.map((m) => L(m)).join(", ")}` : `${trendTitle} (${L(ind.unit)})`, sub: [trendSub, scopeText()].join(" · "),
+        notes: [...all.filter((m) => m.note).map((m) => L(m.note)), pngSources(all)] },
       cChange: { title: `${L(ind)}: ${T("change_title").replace("{y1}", y1).replace("{y2}", y2)}`, sub: [T(pp ? "change_sub_pp" : "change_sub_pct"), scopeText()].join(" · "),
         notes: [ind.note ? L(ind.note) : "", pngSources([ind])] },
     });
-    const series = [{ label: trendName, data: trendVals, borderColor: COLORS.blue, backgroundColor: COLORS.blue, borderWidth: 3, pointRadius: 4, tension: 0.2, spanGaps: true }];
-    if (showNatSeries) series.push({ label: T("national_line"), data: ys.map((y) => mnat(ind, y)), borderColor: COLORS.navy, backgroundColor: COLORS.navy, borderDash: [6, 4], borderWidth: 2, pointRadius: 3, tension: 0.2, spanGaps: true });
+
+    const datasets = shown.map((sr, i) => {
+      const k = all.indexOf(sr.m), right = sr.m.key === state.aright, c = SERIES_COLORS[k];
+      const label = `${L(sr.m)}${multiSeries && L(sr.m.unit) ? ` (${L(sr.m.unit)})` : ""}${multiSeries && names.length > 1 ? ` · ${sr.name}` : ""}${right ? ` ▸ ${T("right_axis_short")}` : ""}`;
+      return { label: multiSeries ? label : sr.name, ind: sr.m, data: axisYears.map((y) => (sr.years.includes(y) ? sr.val(y) : null)), yAxisID: right ? "y2" : "y",
+        borderColor: c, backgroundColor: c, borderWidth: i === 0 ? 3 : 2.5, pointRadius: 4, tension: 0.2, spanGaps: true, borderDash: right ? [8, 4] : [] };
+    });
+    if (showNatSeries) datasets.push({ label: T("national_line"), ind, data: axisYears.map((y) => mnat(ind, y)), yAxisID: "y", borderColor: COLORS.navy, backgroundColor: COLORS.navy, borderDash: [6, 4], borderWidth: 2, pointRadius: 3, tension: 0.2, spanGaps: true });
+    const rightInd = shown.find((sr) => sr.m.key === state.aright);
+    const scales = { x: gridless, y: { ticks: numTicks, title: { display: multiSeries, text: leftUnits.join(" / "), color: COLORS.navy } } };
+    if (rightInd) scales.y2 = { position: "right", ticks: numTicks, grid: { drawOnChartArea: false }, title: { display: true, text: `${L(rightInd.m)}${L(rightInd.m.unit) ? ` (${L(rightInd.m.unit)})` : ""}`, color: COLORS.navy } };
     makeChart("cTrend", {
       type: "line",
-      data: { labels: ys.map(String), datasets: series },
+      data: { labels: axisYears.map(String), datasets },
       options: {
-        plugins: { legend: { position: "bottom" }, tooltip: { callbacks: { label: (c) => ` ${c.dataset.label}: ${fmt(c.parsed.y, ind.decimals)} ${L(ind.unit)}` } } },
-        scales: { y: { ticks: numTicks }, x: gridless },
+        interaction: { mode: "index", intersect: false },
+        plugins: { legend: { position: "bottom" }, tooltip: { callbacks: { label: (c) => c.parsed.y == null ? null : ` ${c.dataset.label}: ${fmt(c.parsed.y, c.dataset.ind.decimals)} ${L(c.dataset.ind.unit)}` } } },
+        scales,
       },
     });
 
-    if (!rows.length) return;
+    if (!canChange || !rows.length) return;
     const color = (d) => {
       if (isSelected(d.tg)) return COLORS.yellow;
       if (!ind.better) return COLORS.blue;
