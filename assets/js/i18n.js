@@ -239,6 +239,8 @@ window.I18N = {
     total: "Total",
 
     compare_title: "Perbandingan Antarwilayah",
+    png_button: "Unduh PNG",
+    scope_label_png: "Cakupan",
     x_button: "Unduh Excel: semua indikator per provinsi (kode & nama BPS)",
     x_title: "Data per provinsi (kode & nama BPS)",
     x_sub: "Semua indikator PLN untuk semua tahun, per provinsi dengan kode dan penulisan nama provinsi BPS, ditambah data per provinsi lain (BPS, dll.). Satu baris = tahun, provinsi, indikator, nilai.",
@@ -536,6 +538,8 @@ window.I18N = {
     total: "Total",
 
     compare_title: "Regional Comparison",
+    png_button: "Download PNG",
+    scope_label_png: "Scope",
     x_button: "Download Excel: all indicators by province (BPS codes & names)",
     x_title: "Data by province (BPS codes & names)",
     x_sub: "All PLN indicators for all years, by province with BPS province codes and spelling, plus other province data (BPS, etc.). One row = year, province, indicator, value.",

@@ -896,6 +896,63 @@
     },
   };
 
+  /* ---------- Unduh grafik sebagai PNG (judul, keterangan, sumber ikut tergambar) ---------- */
+  const pngBtn = (id) => `<button class="btn sm" type="button" data-png="${id}">⬇ ${esc(T("png_button"))}</button>`;
+  const chartHead = (id, title) => `<div class="chart-head"><h3 class="mt">${esc(title)}</h3>${pngBtn(id)}</div>`;
+  function pngSources(ms) {
+    const out = [L(sectorCfg().source || CFG.source)];
+    ms.forEach((m) => { if (m && m.prov && m.ds && m.ds.source && !out.includes(m.ds.source)) out.push(m.ds.source); });
+    return `${T("source_label")}: ${out.filter(Boolean).join("; ")}`;
+  }
+  function bindPng(meta) {
+    document.querySelectorAll("[data-png]").forEach((b) => (b.onclick = () => exportPng(b.dataset.png, meta[b.dataset.png] || {})));
+  }
+  function wrapText(ctx, text, max) {
+    const lines = []; let line = "";
+    String(text || "").split(/\s+/).forEach((w) => {
+      const t = line ? line + " " + w : w;
+      if (ctx.measureText(t).width > max && line) { lines.push(line); line = w; } else line = t;
+    });
+    if (line) lines.push(line);
+    return lines;
+  }
+  function exportPng(id, m) {
+    const chart = Chart.getChart(document.getElementById(id));
+    if (!chart) return;
+    const S = 2, W = chart.width, H = chart.height, pad = 24, inner = W, font = getComputedStyle(document.body).fontFamily;
+    const prev = chart.options.devicePixelRatio;
+    chart.options.devicePixelRatio = S; chart.resize(); chart.update("none");
+    const meas = document.createElement("canvas").getContext("2d");
+    const block = (txt, size, weight) => { meas.font = `${weight} ${size}px ${font}`; return { lines: wrapText(meas, txt, inner), size, weight }; };
+    const head = [block(m.title, 17, 700)];
+    if (m.sub) head.push(block(m.sub, 12.5, 400));
+    const foot = (m.notes || []).filter(Boolean).map((n) => block(n, 11.5, 400));
+    foot.push(block(`Dashboard PraKTIk · Direktorat TKKA, Kementerian PPN/Bappenas · ${location.origin}${location.pathname} · ${new Date().toISOString().slice(0, 10)}`, 10.5, 400));
+    const hgt = (bs) => bs.reduce((a, b) => a + b.lines.length * b.size * 1.35 + 4, 0);
+    const hH = hgt(head), fH = hgt(foot);
+    const out = document.createElement("canvas");
+    out.width = (W + pad * 2) * S; out.height = (pad + hH + 10 + H + 12 + fH + pad) * S;
+    const ctx = out.getContext("2d");
+    ctx.scale(S, S);
+    ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, W + pad * 2, out.height / S);
+    ctx.fillStyle = "#0b2e5c"; ctx.fillRect(0, 0, W + pad * 2, 4);
+    ctx.textBaseline = "top";
+    const draw = (bs, y, color) => { bs.forEach((b, i) => { ctx.font = `${b.weight} ${b.size}px ${font}`; ctx.fillStyle = i === 0 && bs === head ? "#0b2e5c" : color; b.lines.forEach((l) => { ctx.fillText(l, pad, y); y += b.size * 1.35; }); y += 4; }); return y; };
+    let y = draw(head, pad, "#4a5868") + 10;
+    ctx.drawImage(chart.canvas, pad, y, W, H);
+    y += H + 12;
+    ctx.strokeStyle = "#dde3ea"; ctx.beginPath(); ctx.moveTo(pad, y - 6); ctx.lineTo(pad + W, y - 6); ctx.stroke();
+    draw(foot, y, "#5b6775");
+    chart.options.devicePixelRatio = prev; chart.resize(); chart.update("none");
+    const slug = String(m.title || id).toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 70);
+    out.toBlob((blob) => {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob); a.download = `praktik_${slug}.png`; a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    }, "image/png");
+  }
+  const scopeText = () => { const o = $("#scopeSelect"); return o && o.selectedIndex >= 0 ? `${T("scope_label_png")}: ${o.options[o.selectedIndex].text}` : ""; };
+
   function renderAnalysis() {
     const multi = db.years.length > 1;
     if (state.amode !== "years") state.amode = "xy";
@@ -945,7 +1002,7 @@
     if (pts.length >= 3) {
       const tx = (v) => (logX ? Math.log10(v) : v), ty = (v) => (logY ? Math.log10(v) : v);
       fit = linfit(pts.map((p) => [tx(p.x), ty(p.y)]));
-      body += `<div class="chart-box xy"><canvas id="cXY"></canvas></div>`;
+      body += `<div class="chart-head right">${pngBtn("cXY")}</div><div class="chart-box xy"><canvas id="cXY"></canvas></div>`;
       if (fit) {
         const r = fit.r, a = Math.abs(r);
         const strength = T(a < 0.3 ? "corr_weak" : a < 0.6 ? "corr_moderate" : "corr_strong");
@@ -967,6 +1024,11 @@
     const setLog = () => { state.alog = ($("#logxChk").checked ? "x" : "") + ($("#logyChk").checked ? "y" : ""); render(); };
     $("#logxChk").onchange = setLog; $("#logyChk").onchange = setLog;
     if (pts.length < 3) return;
+    bindPng({ cXY: {
+      title: `${L(iy)} vs ${L(ix)}, ${state.year}${base ? ` (${T("movement_from").toLowerCase()} ${base})` : ""}`,
+      sub: [scopeText(), `${pts.length} ${T("points")}`, logX || logY ? T("corr_log") : ""].filter(Boolean).join(" · "),
+      notes: [fit ? `${T("corr_label")} (r) = ${fmt(fit.r, 2)}` : "", T("corr_caution"), pngSources([ix, iy])],
+    } });
 
     const sel = pts.find((p) => isSelected(p.tg));
     const others = pts.filter((p) => p !== sel);
@@ -1071,10 +1133,10 @@
           <label>${esc(T("year_from"))}<select id="y1Select">${yOpts(ys.slice(0, -1))}</select></label>
           <label>${esc(T("year_to"))}<select id="y2Select">${yOpts(ys.slice(1))}</select></label>
         </div>
-        <h3 class="mt">${esc(T("trend_title").replace("{ind}", L(ind)))}</h3>
+        ${chartHead("cTrend", T("trend_title").replace("{ind}", L(ind)))}
         <p class="sub">${esc(trendName)}${showNatSeries ? " · " + esc(T("vs_national")) : ""} · ${ys[0]}–${ys[ys.length - 1]} (${esc(L(ind.unit))})</p>
         <div class="chart-box"><canvas id="cTrend"></canvas></div>
-        <h3 class="mt">${esc(T("change_title").replace("{y1}", y1).replace("{y2}", y2))}</h3>
+        ${rows.length ? chartHead("cChange", T("change_title").replace("{y1}", y1).replace("{y2}", y2)) : `<h3 class="mt">${esc(T("change_title").replace("{y1}", y1).replace("{y2}", y2))}</h3>`}
         ${ind.trendFrom && ys[0] < ind.trendFrom ? `<p class="sub">ℹ ${esc(T("trend_from_note").replace("{year}", ind.trendFrom))}</p>` : ""}
         <p class="sub">${esc(T(pp ? "change_sub_pp" : "change_sub_pct"))}</p>
         ${rows.length ? `<div class="chart-box" style="height:${Math.max(320, rows.length * 26 + 60)}px"><canvas id="cChange"></canvas></div>` : empty()}
@@ -1089,6 +1151,12 @@
     $("#y1Select").onchange = (e) => { state.y1 = Number(e.target.value); render(); };
     $("#y2Select").onchange = (e) => { state.y2 = Number(e.target.value); render(); };
 
+    bindPng({
+      cTrend: { title: `${T("trend_title").replace("{ind}", L(ind))} (${L(ind.unit)})`, sub: [`${trendName}${showNatSeries ? " · " + T("vs_national") : ""} · ${ys[0]}–${ys[ys.length - 1]}`, scopeText()].join(" · "),
+        notes: [ind.note ? L(ind.note) : "", pngSources([ind])] },
+      cChange: { title: `${L(ind)}: ${T("change_title").replace("{y1}", y1).replace("{y2}", y2)}`, sub: [T(pp ? "change_sub_pp" : "change_sub_pct"), scopeText()].join(" · "),
+        notes: [ind.note ? L(ind.note) : "", pngSources([ind])] },
+    });
     const series = [{ label: trendName, data: trendVals, borderColor: COLORS.blue, backgroundColor: COLORS.blue, borderWidth: 3, pointRadius: 4, tension: 0.2, spanGaps: true }];
     if (showNatSeries) series.push({ label: T("national_line"), data: ys.map((y) => mnat(ind, y)), borderColor: COLORS.navy, backgroundColor: COLORS.navy, borderDash: [6, 4], borderWidth: 2, pointRadius: 3, tension: 0.2, spanGaps: true });
     makeChart("cTrend", {
