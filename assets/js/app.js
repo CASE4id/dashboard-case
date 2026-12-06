@@ -675,6 +675,8 @@
       const n = plnYear(y) == null ? T("pln_no_year").replace("{y}", y) : T("pln_year_note").replace("{y}", y).replace("{y2}", plnYear(y));
       if (!out.includes(n)) out.push(n);
     }
+    const summed = ms.filter((m) => m.prov && m.sumNational).map((m) => L(m));
+    if (summed.length) out.push(T("nat_sum_note").replace("{list}", [...new Set(summed)].join(", ")));
     if (ms.some((m) => !m.prov)) {
       out.push(T("prov_scope_note"));
       const map = PKP().unitCodes, notes = new Map(), unmapped = new Set();

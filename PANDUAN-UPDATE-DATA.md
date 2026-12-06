@@ -99,6 +99,10 @@ Data per provinsi tampil di tab **Perbandingan** dan **Analisis** (sektor Ketena
 - *Hapus satu file permanen*: hapus dulu barisnya di `daftar-indikator.xlsx` dan unggah; **sesudah itu** buka file datanya di GitHub → **⋯** → **Delete file** → **Commit changes**. Urutan terbalik memunculkan kotak "file tidak ditemukan".
 - *Hapus satu indikator/tahun dalam file*: unduh file, hapus barisnya di sheet `data` (dan di sheet `indikator`; kosongkan `penyebut` di `info` jika indikator itu penyebutnya), periksa, unggah dengan nama sama.
 
+**Nilai Indonesia (nasional)**: untuk data berupa jumlah (desa, unit, dll.) dashboard selalu memakai **jumlah seluruh provinsi**
+(pendekatan dari bawah ke atas). Baris *Indonesia* di file tidak wajib; jika ada dan angkanya berbeda, Cek Data memberi catatan dan
+baris itu tidak dipakai. Untuk rasio/persen, nilai nasional tidak dapat dijumlahkan, jadi isi baris *Indonesia* jika ingin garis nasional.
+
 **Tahun di luar data PLN** (mis. target sampai 2030, realisasi 2026): pilihan **Tahun** di tab Perbandingan dan Analisis dengan
 **Cakupan: Provinsi** otomatis memuat semua tahun yang ada di data per provinsi. Indikator PLN pada tahun itu memakai tahun PLN terakhir,
 dengan catatan di bawah grafik. Di tab lain (dan Cakupan: Unit PLN) pilihan tahun tetap mengikuti data PLN.

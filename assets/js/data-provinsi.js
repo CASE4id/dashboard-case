@@ -132,12 +132,12 @@
           const v = ds.get(y, codes[0], ind.name);
           return v == null ? null : kind === "frac" ? v * 100 : v;
         },
-        /* Nasional: baris Indonesia bila ada; untuk jumlah (bukan rasio) tanpa baris Indonesia, jumlah semua provinsi. */
+        /* Nasional (Indonesia): untuk jumlah = jumlah seluruh provinsi (baris Indonesia di file diabaikan, Cek Data
+           memperingatkan bila berbeda); untuk rasio/persen = baris Indonesia di file, karena rasio tidak dapat dijumlahkan. */
+        sumNational: kind === "abs",
         national: (y) => {
-          const v = ds.get(y, 0, ind.name);
-          if (v != null) return kind === "frac" ? v * 100 : v;
-          if (kind !== "abs") return null;
-          const codes = [...ds.codes(y)].filter((k) => k !== 0 && ds.get(y, k, ind.name) != null);
+          if (kind !== "abs") { const v = ds.get(y, 0, ind.name); return v == null ? null : kind === "frac" ? v * 100 : v; }
+          const codes = ds.codes(y).filter((k) => ds.get(y, k, ind.name) != null);
           return codes.length ? sumOf(codes, y, ind.name) : null;
         },
       }));
@@ -154,7 +154,8 @@
           en: ds.penyebut ? `${ind.en} (% of ${(ds.indicators.find((i) => i.name === ds.penyebut) || {}).en || ds.penyebut})` : `${ind.en} (% of total)`,
           unit: "%", decimals: 1, better: betterOf(ind.better), compareNational: true,
           value: share,
-          national: (y) => { const nat = ds.get(y, 0, ind.name) != null ? [0] : ds.codes(y); return nat.length ? share(nat, y) : null; },
+          sumNational: true,
+          national: (y) => { const nat = ds.codes(y).filter((k) => ds.get(y, k, ind.name) != null); return nat.length ? share(nat, y) : null; },
         }));
       }
     }

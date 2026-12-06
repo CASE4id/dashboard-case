@@ -379,6 +379,18 @@
         `<b>tidak</b> jika satu unsur dapat masuk lebih dari satu indikator.`);
     }
 
+    /* Baris Indonesia untuk data jumlah: dashboard selalu memakai jumlah seluruh provinsi. Beri tahu bila angkanya berbeda. */
+    {
+      const diff = [];
+      for (const r of recs) {
+        if (r.nama !== "Indonesia" || ["fraksi", "persen"].includes(unitOf[r.ind])) continue;
+        const sum = recs.filter((q) => q.year === r.year && q.ind === r.ind && q.nama !== "Indonesia").reduce((a, q) => a + q.v, 0);
+        if (Math.abs(sum - r.v) > 1e-6 * Math.max(1, Math.abs(sum))) diff.push(`${esc(r.ind)} ${r.year}: baris Indonesia ${fnum(r.v, 2)}, jumlah provinsi ${fnum(sum, 2)}`);
+      }
+      if (diff.length) warnings.push(`Baris <b>Indonesia</b> tidak sama dengan jumlah seluruh provinsi. Dashboard memakai <b>jumlah seluruh provinsi</b> sebagai nilai Indonesia, ` +
+        `jadi baris Indonesia di file tidak ditampilkan. Rinciannya: ${diff.slice(0, 8).join("; ")}${diff.length > 8 ? `; dan ${diff.length - 8} lainnya` : ""}.`);
+    }
+
     if (!recs.length && !errors.length) errors.push(`${S}: belum ada angka. Isi data di bawah judul kolom (Tahun | Provinsi | Indikator | Nilai), lalu periksa lagi.`);
     const ok = errors.length === 0;
     ui.show(errors, warnings, info, "", ok ? "✔ FORMAT DAPAT DIBACA (data per provinsi)" : null);
