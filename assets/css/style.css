@@ -259,3 +259,16 @@ table.data small.reported { display: block; font-weight: 400; color: var(--faint
 .back-btn:hover { background: #fff; color: var(--navy); }
 .back-btn .en { font-weight: 400; opacity: 0.85; }
 @media (max-width: 640px) { .back-btn .en { display: none; } }
+
+/* Analisis antar tahun: beberapa indikator di satu grafik */
+.multi-ind { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin: 6px 0 4px; }
+.multi-ind .chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.ind-chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 6px 3px 10px; border: 1px solid var(--border); border-radius: 999px; font-size: 12.5px; background: #fff; }
+.ind-chip i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.ind-chip small { color: var(--muted); }
+.ind-chip button { border: 0; background: none; cursor: pointer; font-size: 15px; line-height: 1; color: var(--muted); padding: 0 4px; }
+.ind-chip button:hover { color: var(--bad, #c8382a); }
+.multi-ind select { font: inherit; font-size: 12.5px; padding: 4px 8px; border: 1px dashed var(--blue); border-radius: 999px; color: var(--blue); background: #fff; max-width: 280px; }
+.multi-ind label.inline { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; color: var(--navy); }
+.multi-ind label.inline select { border-style: solid; border-color: var(--border); color: inherit; }
+.muted { color: var(--muted); }
