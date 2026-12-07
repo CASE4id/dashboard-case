@@ -78,8 +78,13 @@ jobs:
           if ! [[ "$TAHUN" =~ ^20[0-9]{2}$ ]]; then echo "::error::Tahun tidak valid: '$TAHUN' (contoh: 2026)"; exit 1; fi
           BR="data-pln-$TAHUN"
           if [ "$GITHUB_REF_NAME" != "$BR" ] && git ls-remote --exit-code --heads origin "$BR" >/dev/null; then
-            echo "::error::Pull request untuk $TAHUN sudah ada (branch $BR). Jalankan ulang dengan 'Use workflow from' = $BR agar perbaikan di branch itu tidak hilang."
-            exit 1
+            # Branch tanpa pull request terbuka = sisa run yang gagal membuat pull request: boleh ditimpa.
+            OPEN=$(gh pr list --head "$BR" --state open --json number -q length 2>/dev/null || echo 1)
+            if [ "$OPEN" != "0" ]; then
+              echo "::error::Pull request untuk $TAHUN sudah ada (branch $BR). Jalankan ulang dengan 'Use workflow from' = $BR agar perbaikan di branch itu tidak hilang, atau tutup pull request itu dan hapus branch-nya."
+              exit 1
+            fi
+            echo "Branch $BR ada tanpa pull request terbuka (run sebelumnya gagal); akan ditimpa."
           fi
 
       - uses: actions/setup-python@v6
