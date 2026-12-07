@@ -5,6 +5,17 @@ const { chromium } = require('playwright');
   const p = await b.newPage();
   await p.goto('file://' + src, { waitUntil: 'networkidle' });
   await p.evaluate(() => document.fonts.ready);
+  // Jaga judul tetap bersama isi pertamanya (tidak tertinggal sendirian di bawah halaman).
+  await p.evaluate(() => {
+    document.querySelectorAll('h2, h3').forEach(h => {
+      if (h.closest('.keep')) return;
+      const grp = [h]; let n = h.nextElementSibling;
+      while (n && /^H[23]$/.test(n.tagName)) { grp.push(n); n = n.nextElementSibling; }
+      if (n) grp.push(n);
+      const w = document.createElement('div'); w.className = 'keep';
+      h.parentNode.insertBefore(w, h); grp.forEach(e => w.appendChild(e));
+    });
+  });
   console.log('font ok:', await p.evaluate(() => document.fonts.check('12px "Plus Jakarta Sans"')));
   await p.pdf({ path: out, format: 'A4', printBackground: true, displayHeaderFooter: true,
     headerTemplate: '<div></div>',

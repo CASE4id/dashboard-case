@@ -16,6 +16,8 @@
   p { margin: 0 0 3mm; }
   .chapter { page-break-before: always; }
   .avoid { page-break-inside: avoid; }
+  h1, h2, h3 { break-after: avoid; page-break-after: avoid; }
+  .keep { break-inside: avoid; page-break-inside: avoid; }
   ul, ol { margin: 0 0 3mm; padding-left: 6mm; }
   li { margin-bottom: 1.2mm; }
   code, .mono { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 9.2pt; background: #eef2f8; border-radius: 4px; padding: 0 4px; color: var(--navy); }
@@ -25,7 +27,7 @@
   td { border-bottom: 1px solid var(--line); padding: 1.5mm 2.5mm; vertical-align: top; }
   tr:nth-child(even) td { background: #f7f9fc; }
   figure { margin: 3mm 0 5mm; page-break-inside: avoid; }
-  figure img { width: 100%; max-height: 150mm; object-fit: contain; object-position: left top; border: 1px solid var(--line); border-radius: 8px; display: block; }
+  figure img { width: auto; max-width: 100%; max-height: 120mm; border: 1px solid var(--line); border-radius: 8px; display: block; margin: 0 auto; }
   figure.narrow img { width: 62%; margin: 0 auto; }
   figure.phone img { width: 38%; margin: 0 auto; }
   figcaption { font-size: 9pt; color: var(--muted); margin-top: 1.5mm; }
@@ -128,9 +130,7 @@
     <li class="s">6.6 Memantau publikasi (tab Actions)</li>
     <li class="s">6.7 Menerima perubahan dari pihak teknis (pull request)</li>
     <li>7. Pemecahan Masalah</li>
-    <li>8. Serah Terima</li>
-    <li>Lampiran A: Lembar Ringkas (daftar centang)</li>
-    <li>Lampiran B: Glosarium</li>
+    <li>Lampiran: Glosarium</li>
   </ul>
   <div class="box tip"><b>Cara membaca buku ini</b>
     <b>Umum</b>: Bab 1–3 untuk semua pengguna. <b>Teknis</b>: Bab 4 untuk petugas pembaruan data tahunan, Bab 5 untuk
@@ -362,14 +362,14 @@
   <h2>2.7 Bahasa Inggris, tautan, ponsel, dan bagian bawah</h2>
   <div class="grid2">
     <figure><img src="img/d_english.png"><figcaption>Gambar 2.18 · Tampilan bahasa Inggris (tombol EN).</figcaption></figure>
-    <figure class="avoid"><img src="img/d_phone.png" style="width:55%;margin:0 auto"><figcaption style="text-align:center">Gambar 2.15 · Tampilan di ponsel.</figcaption></figure>
+    <figure class="avoid"><img src="img/d_phone.png" style="width:55%;margin:0 auto"><figcaption style="text-align:center">Gambar 2.19 · Tampilan di ponsel.</figcaption></figure>
   </div>
   <h3>Membagikan tampilan sebagai tautan</h3>
   <p>Alamat di browser selalu menyimpan tampilan yang sedang dibuka (sektor, tab, unit, tahun, bahasa). Salin alamat itu
   untuk membagikan tampilan yang sama persis, misalnya:<br><code>case4id.github.io/dashboard-case/#tab=analysis&amp;amode=region&amp;unit=uid_aceh&amp;year=2025</code><br>
   Pilihan analisis (indikator, indikator tambahan, sumbu kanan, urutan) ikut tersimpan di alamat.</p>
   <h3>Bagian bawah (footer)</h3>
-  <figure><img src="img/d_footer.png"><figcaption>Gambar 2.19 · Bagian bawah halaman.</figcaption></figure>
+  <figure><img src="img/d_footer.png"><figcaption>Gambar 2.20 · Bagian bawah halaman.</figcaption></figure>
   <ol class="callouts">
     <li><b>Sumber data</b> sektor yang sedang dibuka.</li>
     <li><b>Tahun data tersedia.</b></li>
@@ -618,7 +618,7 @@
 
 <!-- ============================ LANGKAH 1-2 ============================ -->
 <section>
-  <h2None>5.2 Langkah 1 · Unduh data dari sumbernya</h2>
+  <h2>5.2 Langkah 1 · Unduh data dari sumbernya</h2>
   <ol class="steps">
     <li>Cari tabelnya di situs sumber, mis. <b>bps.go.id</b> → menu <b>Statistik</b> / <b>Tabel</b> → cari "desa listrik" → pilih tabel per provinsi.</li>
     <li>Unduh dalam format <b>Excel</b> (.xlsx), bukan PDF.</li>
@@ -628,7 +628,7 @@
     Baca judul tabel dan catatan kaki di file asli. Pada contoh ini, BPS mencatat desa menurut <i>keberadaan keluarga</i> pengguna listrik
     PLN, non-PLN, dan bukan pengguna listrik. Satu desa dapat tercatat di lebih dari satu kategori. Hal ini penting di Langkah 4.</div>
 
-  <h2 style="margin-top:6mm">5.3 Langkah 2 · Susun data menjadi empat kolom</h2>
+  <h2>5.3 Langkah 2 · Susun data menjadi empat kolom</h2>
   <p><b>Ini format standar untuk semua data per provinsi, dari sumber mana pun.</b> Tabel dari BPS, kementerian, atau PLN berbeda-beda
   bentuknya, jadi selalu susun ulang ke empat kolom: <b>Tahun</b>, <b>Provinsi</b>, <b>Indikator</b>, <b>Nilai</b>.
   Satu baris = satu tahun, satu provinsi, satu indikator. Contoh (awal file):</p>
@@ -648,7 +648,7 @@
   </table>
 </section>
 
-<section class="chapter">
+<section>
   <h3>Dua cara menyusun ulang</h3>
   <h3>Cara A · Salin-tempel (tabel kecil, mis. satu tahun, beberapa kategori)</h3>
   <ol class="steps">
@@ -689,8 +689,8 @@
 </section>
 
 <!-- ============================ LANGKAH 3-4 ============================ -->
-<section class="chapter">
-  <h2None>5.4 Langkah 3 · Periksa di halaman Cek Data</h2>
+<section>
+  <h2>5.4 Langkah 3 · Periksa di halaman Cek Data</h2>
   <ol class="steps">
     <li>Buka <b>Cek Data</b> (tautan di bagian bawah dashboard).</li>
     <li>Seret file Anda ke kotak bergaris putus-putus, atau klik kotak itu lalu pilih file.</li>
@@ -705,7 +705,7 @@
       Contoh pesan: provinsi "Jawa Barta" tidak dikenali, maksudnya <b>Jawa Barat</b>?</li>
   </ul>
 
-  <h2 style="margin-top:8mm">5.5 Langkah 4 · Unduh versi rapi, lalu lengkapi</h2>
+  <h2>5.5 Langkah 4 · Unduh versi rapi, lalu lengkapi</h2>
   <ol class="steps">
     <li>Klik <b>Unduh versi rapi</b> (gambar di 5.4, nomor 1). File baru tersimpan di folder Unduhan.</li>
     <li>Ganti nama file menjadi nama pendek tanpa tahun, huruf kecil, dengan tanda hubung. Contoh: <code>desa-berlistrik.xlsx</code>.
@@ -715,7 +715,7 @@
   </ol>
 </section>
 
-<section class="chapter">
+<section>
   <h3>Sheet <code>info</code> (contoh terisi)</h3>
   <table class="xl">
     <tr><th class="rn"></th><th style="width:18%">A · kunci</th><th>B · isian</th></tr>
@@ -768,14 +768,14 @@
   </table>
   <p style="font-size:9pt;color:var(--muted);margin-top:2px">Contoh baris penyebut di sheet <code>data</code> (angka hanya ilustrasi). Lalu di sheet <code>info</code>: <b>penyebut</b> = <i>Jumlah desa</i>.</p>
 
-  <h2 style="margin-top:8mm">5.6 Langkah 5 · Periksa ulang</h2>
+  <h2>5.6 Langkah 5 · Periksa ulang</h2>
   <p>Seret file yang sudah dilengkapi (<code>desa-berlistrik.xlsx</code>) ke Cek Data sekali lagi. Hasil yang diharapkan: hijau tanpa catatan.</p>
   <figure><img src="img/p_c2_rapi.png"><figcaption>Gambar 5.2 · File versi rapi yang sudah dilengkapi: siap diunggah.</figcaption></figure>
 </section>
 
 <!-- ============================ LANGKAH 6-7 ============================ -->
-<section class="chapter">
-  <h2None>5.7 Langkah 6 · Unggah file data ke GitHub</h2>
+<section>
+  <h2>5.7 Langkah 6 · Unggah file data ke GitHub</h2>
   <ol class="steps">
     <li>Masuk ke <b>github.com</b>, buka repositori <code>CASE4id/dashboard-case</code>.</li>
     <li>Klik folder <b>data</b> → <b>provinsi</b>.</li>
@@ -786,7 +786,7 @@
     <span class="k">CASE4id/dashboard-case</span><span class="a">→</span><span class="k">data</span><span class="a">→</span><span class="k">provinsi</span><span class="a">→</span><span class="k">Add file ▾</span><span class="a">→</span><span class="k">Upload files</span><span class="a">→</span><span class="k">desa-berlistrik.xlsx</span><span class="a">→</span><span class="k btn">Commit changes</span></div>
   <p>File ini belum tampil di dashboard sampai didaftarkan (Langkah 7).</p>
 
-  <h2 style="margin-top:8mm">5.8 Langkah 7 · Daftarkan di daftar data</h2>
+  <h2>5.8 Langkah 7 · Daftarkan di daftar data</h2>
   <ol class="steps">
     <li>Di folder <b>data/provinsi</b> GitHub, klik <code>daftar-indikator.xlsx</code> → tombol <b>Download raw file</b> (ikon unduh, kanan atas).</li>
     <li>Buka di Excel, sheet <code>daftar</code>. Tambahkan satu baris:
@@ -807,8 +807,8 @@
 </section>
 
 <!-- ============================ LANGKAH 8 ============================ -->
-<section class="chapter">
-  <h2None>5.9 Langkah 8 · Lihat hasilnya di dashboard</h2>
+<section>
+  <h2>5.9 Langkah 8 · Lihat hasilnya di dashboard</h2>
   <ol class="steps">
     <li>Tunggu 1–3 menit, buka dashboard di jendela <b>incognito</b> (Ctrl + Shift + N).</li>
     <li>Di sektor <b>Ketenagalistrikan</b>, buka tab <b>Analisis</b> → <b>Antar wilayah</b>, lalu pilih <b>Cakupan: Provinsi</b>.</li>
@@ -828,7 +828,7 @@
 </section>
 
 <!-- ============================ SETELAH ITU ============================ -->
-<section class="chapter">
+<section>
   <h2>5.10 Setelah itu</h2>
   <h3>Menambah data tahun berikutnya</h3>
   <ol class="steps">
@@ -856,7 +856,7 @@
   </table>
 </section>
 <!-- ============================ MENGHAPUS DATA ============================ -->
-<section class="chapter">
+<section>
   <h2>5.11 Menghapus atau menyembunyikan data</h2>
   <p>Pilih cara sesuai yang ingin dihilangkan. Cara A paling aman dan dapat dibatalkan kapan saja; mulailah dari situ jika ragu.</p>
   <table>
@@ -1053,75 +1053,9 @@
     Dokumentasi teknis ada di <code>README.md</code>. Menambah atau menghapus indikator sederhana dijelaskan di <code>PANDUAN-UPDATE-DATA.md</code>.</div>
 </section>
 
-<!-- ============================ BAB 8 ============================ -->
-<section class="chapter">
-  <h1><span class="num">8</span>Serah Terima</h1>
-  <h2>Daftar periksa</h2>
-  <ul class="check">
-    <li>Akun proyek dibuat dengan email instansi; 2FA aktif; recovery codes disimpan di tempat aman</li>
-    <li>Akun proyek menjadi <b>Owner</b> organisasi CASE4id; sedikitnya dua Owner aktif</li>
-    <li>Petugas pembaruan data diundang sebagai Member dengan akses <b>Write</b> ke repositori</li>
-    <li>Latihan bersama: satu siklus pembaruan data lengkap (siapkan file → Cek Data → unggah → periksa) oleh petugas</li>
-    <li>Latihan mengembalikan file ke versi sebelumnya dan Revert pull request</li>
-    <li>Tabel kontak di bawah dan di <code>PANDUAN-UPDATE-DATA.md</code> diisi</li>
-    <li>Kontak dan Instagram di bagian bawah dashboard sudah benar (<code>assets/js/config.js</code>)</li>
-    <li>Akun pribadi yang tidak lagi terlibat dikeluarkan dari organisasi</li>
-    <li>Jadwal pembaruan dicatat: Statistik PLN, Statistik Gas, Statistik Transportasi Udara (perkiraan bulan terbit)</li>
-  </ul>
-  <h2>Kontak</h2>
-  <table>
-    <tr><th style="width:30%">Peran</th><th>Nama</th><th>Email / kontak</th></tr>
-    <tr><td>Pemilik konten</td><td>Direktorat TKKA, Bappenas</td><td>dit.tkka@bappenas.go.id</td></tr>
-    <tr><td>Admin GitHub (akun proyek)</td><td><span class="fill"></span></td><td><span class="fill"></span></td></tr>
-    <tr><td>Admin cadangan (Owner kedua)</td><td><span class="fill"></span></td><td><span class="fill"></span></td></tr>
-    <tr><td>Petugas data Ketenagalistrikan</td><td><span class="fill"></span></td><td><span class="fill"></span></td></tr>
-    <tr><td>Petugas data Gas &amp; Kedirgantaraan</td><td><span class="fill"></span></td><td><span class="fill"></span></td></tr>
-    <tr><td>Bantuan teknis</td><td><span class="fill"></span></td><td><span class="fill"></span></td></tr>
-  </table>
-  <h2>Jadwal pembaruan</h2>
-  <table>
-    <tr><th style="width:30%">Sektor</th><th>Publikasi</th><th style="width:26%">Perkiraan terbit</th><th style="width:18%">Penanggung jawab</th></tr>
-    <tr><td>Ketenagalistrikan</td><td>Statistik PLN</td><td><span class="fill" style="min-width:35mm"></span></td><td></td></tr>
-    <tr><td>Transmisi Gas</td><td>BPS, Statistik Gas</td><td><span class="fill" style="min-width:35mm"></span></td><td></td></tr>
-    <tr><td>Kedirgantaraan</td><td>BPS, Statistik Transportasi Udara</td><td><span class="fill" style="min-width:35mm"></span></td><td></td></tr>
-  </table>
-</section>
-
-<section class="chapter">
-  <h1>Lampiran A: Lembar Ringkas</h1>
-  <p>Cetak halaman ini dan centang setiap langkah.</p>
-  <h2>Pembaruan data tahunan (Bab 4)</h2>
-  <ul class="check tight">
-    <li>Salin file terakhir, ganti nama (mis. <code>statistik-pln-2026.xlsx</code>), perbarui angka</li>
-    <li>Cek Data: ✔ SIAP DIUNGGAH</li>
-    <li>Unggah ke <code>data/listrik</code>, <code>data/gas</code>, atau <code>data/udara</code> → Commit changes</li>
-    <li>Tunggu 1–3 menit, buka dashboard (incognito), cocokkan angka nasional dengan publikasi</li>
-  </ul>
-  <h2>Menambah data per provinsi (Bab 5)</h2>
-  <ul class="check tight">
-    <li>File sumber disimpan, dikerjakan pada salinannya</li>
-    <li>Empat kolom: Tahun · Provinsi · Indikator · Nilai</li>
-    <li>Cek Data ✔ → Unduh versi rapi → ganti nama (mis. <code>desa-berlistrik.xlsx</code>)</li>
-    <li>Isi sheet info (judul, sumber, satuan, komposisi, penyebut jika ada) dan indikator (nama_en, makin_tinggi_makin_baik)</li>
-    <li>Cek Data ulang: hijau tanpa catatan</li>
-    <li>Unggah ke <code>data/provinsi</code></li>
-    <li>Tambah baris di <code>daftar-indikator.xlsx</code>, cek, unggah</li>
-    <li>Periksa Analisis → Antar wilayah, Cakupan: Provinsi (incognito) dan beberapa angka</li>
-  </ul>
-  <h2>Menghapus data per provinsi</h2>
-  <ul class="check tight">
-    <li>Salinan file disimpan sebelum diubah</li>
-    <li>Sembunyikan: tampilkan = tidak di <code>daftar-indikator.xlsx</code></li>
-    <li>Hapus permanen: keluarkan dari daftar dulu, baru hapus file data (⋯ → Delete file)</li>
-    <li>Hapus satu indikator: baris di sheet data dan indikator, cek penyebut</li>
-    <li>Cek Data ✔, unggah dengan nama sama, periksa dashboard (incognito)</li>
-  </ul>
-</section>
-
-
 <!-- ============================ LAMPIRAN ============================ -->
 <section class="chapter">
-  <h1>Lampiran B: Glosarium</h1>
+  <h1>Lampiran: Glosarium</h1>
   <table>
     <tr><th style="width:26%">Istilah</th><th>Arti</th></tr>
     <tr><td>EBT</td><td>Energi baru terbarukan (PLTA, PLTM, PLTMH, PLTP, PLTS, PLTB, PLTBm).</td></tr>
