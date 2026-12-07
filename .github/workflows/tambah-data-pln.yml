@@ -78,8 +78,13 @@ jobs:
           if ! [[ "$TAHUN" =~ ^20[0-9]{2}$ ]]; then echo "::error::Tahun tidak valid: '$TAHUN' (contoh: 2026)"; exit 1; fi
           BR="data-pln-$TAHUN"
           if [ "$GITHUB_REF_NAME" != "$BR" ] && git ls-remote --exit-code --heads origin "$BR" >/dev/null; then
-            echo "::error::Pull request untuk $TAHUN sudah ada (branch $BR). Jalankan ulang dengan 'Use workflow from' = $BR agar perbaikan di branch itu tidak hilang."
-            exit 1
+            # Branch tanpa pull request terbuka = sisa run yang gagal membuat pull request: boleh ditimpa.
+            OPEN=$(gh pr list --head "$BR" --state open --json number -q length 2>/dev/null || echo 1)
+            if [ "$OPEN" != "0" ]; then
+              echo "::error::Pull request untuk $TAHUN sudah ada (branch $BR). Jalankan ulang dengan 'Use workflow from' = $BR agar perbaikan di branch itu tidak hilang, atau tutup pull request itu dan hapus branch-nya."
+              exit 1
+            fi
+            echo "Branch $BR ada tanpa pull request terbuka (run sebelumnya gagal); akan ditimpa."
           fi
 
       - uses: actions/setup-python@v6
@@ -117,12 +122,24 @@ jobs:
             git commit -q -m "$TITLE"
           fi
           git push -f origin "$BR"
-          HELP="Aktifkan: Settings → Actions → General → Workflow permissions → centang 'Allow GitHub Actions to create and approve pull requests', lalu jalankan ulang."
+          HELP="Pemilik organisasi: Settings organisasi → Actions → General → Workflow permissions → centang 'Allow GitHub Actions to create and approve pull requests' → Save; lalu centang juga di Settings repositori."
           if gh pr view "$BR" --json number >/dev/null 2>&1; then
             gh pr edit "$BR" --title "$TITLE" --body-file "$BODY"
             if [ "$STATUS" = ok ]; then gh pr ready "$BR" || true; fi
           else
             DRAFT=""; [ "$STATUS" = review ] && DRAFT="--draft"
-            gh pr create --base main --head "$BR" --title "$TITLE" --body-file "$BODY" $DRAFT || { echo "::error::Pull request tidak bisa dibuat. $HELP"; exit 1; }
+            if ! gh pr create --base main --head "$BR" --title "$TITLE" --body-file "$BODY" $DRAFT; then
+              # GitHub Actions tidak diizinkan membuat pull request (pengaturan organisasi/repositori).
+              # Data sudah ada di branch; orang membuat pull request-nya dengan satu klik.
+              T=$(python3 -c 'import sys,urllib.parse;print(urllib.parse.quote(sys.argv[1]))' "$TITLE")
+              URL="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$BR?expand=1&title=$T"
+              echo "::warning::Pull request belum dibuat otomatis. Buka tautan di Summary → Create pull request. $HELP"
+              { echo; echo "## ➡️ Buat pull request (satu klik)"; echo
+                echo "Data sudah disimpan di branch \`$BR\`. GitHub Actions belum diizinkan membuat pull request sendiri, jadi:"; echo
+                echo "1. Buka **[tautan ini]($URL)**."
+                echo "2. Klik **Create pull request**. (Laporan peninjauan ada di halaman Summary ini.)"; echo
+                echo "_Agar otomatis lain kali: ${HELP}_"; } >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
           fi
           echo "Pull request: $(gh pr view "$BR" --json url -q .url)" >> "$GITHUB_STEP_SUMMARY"
