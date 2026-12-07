@@ -12,7 +12,9 @@ Each output folder has its own README, a data dictionary and `data_quality_notes
 ## 0. In this repository: automatic run from GitHub (no local setup)
 
 The workflow **Tambah data PLN dari PDF** (`.github/workflows/tambah-data-pln.yml`) runs the whole PLN pipeline on GitHub:
-Actions tab → *Tambah data PLN dari PDF* → *Run workflow* → year + direct link to the PDF. It then:
+either automatically when a PDF is pushed to `sumber/pln/` (year taken from the file name, e.g. `statistik-pln-2026.pdf`), or
+from Actions tab → *Tambah data PLN dari PDF* → *Run workflow* → year + direct link to the PDF (leave the link empty to use the
+PDF already in `sumber/pln/`). It then:
 
 1. downloads the PDF and, if `pln/config.json` has no entry for that year, builds one with **`pln/auto_config.py`**
    (pages found by table title; column layouts of earlier years and the toolkit's standard layout tried in turn; every candidate
@@ -29,6 +31,10 @@ Actions tab → *Tambah data PLN dari PDF* → *Run workflow* → year + direct 
 To fix a table that needs review: edit the `<YEAR>` entry in `pln/config.json` **on the pull-request branch** (see section 5),
 then run the workflow again with *Use workflow from* = `data-pln-<YEAR>`. The pull request is updated, and marked ready when all
 checks pass. A run from `main` refuses to overwrite an existing `data-pln-<YEAR>` branch.
+
+The download is retried up to six times and resumed where it stopped (pln.co.id sometimes drops long transfers to runners
+outside Indonesia). A Google Drive share link (file shared as *Anyone with the link*) is also accepted and converted to a direct
+download (useful for PDFs above GitHub's 25 MB browser-upload limit).
 
 The same steps run locally with `./otomatis_pln.sh <YEAR> <pdf-path-or-url>` from the repository checkout.
 `PLN_ONLY_TABLES=t21 python3 pln/extract.py …` extracts only the listed tables (used by `auto_config.py`).

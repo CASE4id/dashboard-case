@@ -2,11 +2,17 @@
 # Membuat data/listrik/statistik-pln-TAHUN.xlsx dari PDF Statistik PLN, menjalankan semua pemeriksaan,
 # lalu membuka pull request berisi file data + laporan peninjauan. Tidak ada yang tampil di situs
 # sebelum pull request di-merge oleh orang.
-# Cara pakai: tab Actions → "Tambah data PLN dari PDF" → Run workflow → isi tahun dan tautan PDF.
+# Cara pakai (pilih salah satu):
+#   A. Unggah PDF ke folder sumber/pln/ dengan nama statistik-pln-TAHUN.pdf → workflow berjalan sendiri.
+#   B. Tab Actions → "Tambah data PLN dari PDF" → Run workflow → isi tahun (dan tautan PDF, atau kosongkan
+#      jika PDF-nya sudah ada di sumber/pln/).
 # Teknis: tools/ekstraksi/otomatis_pln.sh, README di tools/ekstraksi/.
 name: Tambah data PLN dari PDF
 
 on:
+  push:
+    branches: [main]
+    paths: ["sumber/pln/*.pdf"]
   workflow_dispatch:
     inputs:
       tahun:
@@ -14,8 +20,8 @@ on:
         required: true
         type: string
       pdf:
-        description: "Tautan langsung ke file PDF Statistik PLN (harus berakhir di file .pdf, bukan halaman web)"
-        required: true
+        description: "Kosongkan jika PDF sudah diunggah ke sumber/pln/statistik-pln-TAHUN.pdf. Atau isi tautan langsung ke PDF / tautan Google Drive (Anyone with the link)"
+        required: false
         type: string
 
 permissions:
@@ -31,14 +37,44 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      TAHUN: ${{ inputs.tahun }}
-      PDF_URL: ${{ inputs.pdf }}
       GH_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 2
+
+      - name: Isian dari Run workflow
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          IN_TAHUN: ${{ inputs.tahun }}
+          IN_PDF: ${{ inputs.pdf }}
+        run: |
+          echo "TAHUN=$(echo "$IN_TAHUN" | tr -d '[:space:]')" >> "$GITHUB_ENV"
+          echo "PDF_URL=$(echo "$IN_PDF" | tr -d '[:space:]')" >> "$GITHUB_ENV"
+
+      - name: Tentukan tahun dan PDF
+        if: github.event_name == 'push'
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          git fetch -q --depth=1 origin "$BEFORE" 2>/dev/null || true
+          FILES=$(git diff --name-only --diff-filter=AM "$BEFORE" HEAD -- 'sumber/pln/*.pdf' 2>/dev/null || git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'sumber/pln/*.pdf')
+          echo "PDF baru/berubah: ${FILES:-tidak ada}"
+          F=$(echo "$FILES" | grep -E '20[0-9]{2}' | sort | tail -1)
+          if [ -z "$F" ]; then echo "::error::Tidak ada PDF dengan tahun di namanya (contoh: sumber/pln/statistik-pln-2026.pdf)."; exit 1; fi
+          if [ "$(echo "$FILES" | grep -c .)" -gt 1 ]; then echo "::warning::Lebih dari satu PDF diunggah; yang diproses: $F. Jalankan yang lain lewat Run workflow."; fi
+          Y=$(basename "$F" | grep -oE '20[0-9]{2}' | tail -1)
+          echo "TAHUN=$Y" >> "$GITHUB_ENV"
+          echo "PDF_URL=$F" >> "$GITHUB_ENV"
+          echo "Tahun $Y dari $F"
 
       - name: Periksa isian
         run: |
+          if [ -z "$PDF_URL" ]; then
+            F=$(ls sumber/pln/*.pdf 2>/dev/null | grep -- "$TAHUN" | head -1 || true)
+            if [ -z "$F" ]; then echo "::error::Tautan PDF kosong dan tidak ada PDF tahun $TAHUN di folder sumber/pln/ (contoh nama: statistik-pln-$TAHUN.pdf)."; exit 1; fi
+            echo "PDF_URL=$F" >> "$GITHUB_ENV"; echo "Memakai $F"
+          fi
           if ! [[ "$TAHUN" =~ ^20[0-9]{2}$ ]]; then echo "::error::Tahun tidak valid: '$TAHUN' (contoh: 2026)"; exit 1; fi
           BR="data-pln-$TAHUN"
           if [ "$GITHUB_REF_NAME" != "$BR" ] && git ls-remote --exit-code --heads origin "$BR" >/dev/null; then
@@ -46,7 +82,7 @@ jobs:
             exit 1
           fi
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
@@ -59,7 +95,8 @@ jobs:
       - name: Ekstraksi PDF dan pemeriksaan
         id: run
         run: |
-          tools/ekstraksi/otomatis_pln.sh "$TAHUN" "$PDF_URL"
+          case "$PDF_URL" in http://*|https://*) SRC="$PDF_URL" ;; *) SRC="$GITHUB_WORKSPACE/$PDF_URL" ;; esac
+          tools/ekstraksi/otomatis_pln.sh "$TAHUN" "$SRC"
           echo "status=$(cat tools/ekstraksi/work/status)" >> "$GITHUB_OUTPUT"
           cat tools/ekstraksi/work/laporan.md >> "$GITHUB_STEP_SUMMARY"
 
