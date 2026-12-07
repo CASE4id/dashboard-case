@@ -64,7 +64,7 @@ years by province (BPS code and BPS spelling from the `nama_bps` column of `data
 `cek-data.html` (`assets/js/cek-provinsi.js`) recognises these files by content, accepts long or wide layouts, checks province names
 against `data/referensi/provinsi.xlsx` (alternative spellings, closest-match suggestion), duplicates, missing provinces, text values
 and fraction/percent, writes the tidy workbook in the browser (bundled `write-excel-file`), and checks the registry (listed files present).
-Staff guide with screenshots: `docs/Panduan-Menambah-Data-Provinsi.pdf` (source in `docs/panduan-provinsi/`).
+Staff guide with screenshots: chapter 5 of the combined guidebook `docs/Buku-Panduan-Dashboard-PraKTIk.pdf` (source in `docs/buku-panduan/`).
 
 ## Adding a sector
 

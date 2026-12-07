@@ -192,7 +192,7 @@ window.I18N = {
     source_label: "Sumber data",
     contact: "Kontak",
     for_staff: "Untuk staf",
-    guide_link: "Panduan pembaruan data",
+    guide_link: "Buku panduan (PDF)",
     checker_link: "Cek Data",
     years_available: "Tahun data tersedia",
 
@@ -522,7 +522,7 @@ window.I18N = {
     source_label: "Data source",
     contact: "Contact",
     for_staff: "For staff",
-    guide_link: "Data update guide",
+    guide_link: "Guidebook (PDF, Indonesian)",
     checker_link: "Data check",
     years_available: "Data years available",
 

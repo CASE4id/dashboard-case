@@ -32,7 +32,7 @@ window.DASHBOARD_CONFIG = {
 
   /* Tautan kecil di footer untuk staf yang memperbarui data. */
   staffLinks: {
-    guide: "https://github.com/CASE4id/dashboard-case/blob/main/PANDUAN-UPDATE-DATA.md",
+    guide: "docs/Buku-Panduan-Dashboard-PraKTIk.pdf",   // buku panduan umum + teknis (PDF)
     checker: "cek-data.html",
   },
 

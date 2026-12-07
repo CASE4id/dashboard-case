@@ -1,6 +1,7 @@
 # Panduan Memperbarui Data Dashboard PraKTIk
 
 Panduan ini untuk staf Direktorat Transmisi, Ketenagalistrikan, Kedirgantaraan, dan Antariksa (TKKA) Bappenas.
+Versi lengkap bergambar (umum + teknis): **[`docs/Buku-Panduan-Dashboard-PraKTIk.pdf`](docs/Buku-Panduan-Dashboard-PraKTIk.pdf)**.
 **Tidak perlu kemampuan pemrograman.** Yang dibutuhkan hanya:
 
 - Microsoft Excel
@@ -80,7 +81,7 @@ Jika cara otomatis tidak dapat dipakai, gunakan cara manual berikut.
 ### 1D. Data per provinsi (mis. desa berlistrik, rasio desa berlistrik)
 
 Data per provinsi tampil di tab **Analisis** (Antar wilayah, Antar tahun, Dua indikator; sektor Ketenagalistrikan) dengan **Cakupan: Provinsi**, dan dapat dipasangkan dengan indikator PLN. Panduan lengkap dengan gambar:
-**`docs/Panduan-Menambah-Data-Provinsi.pdf`**. Ringkasnya:
+**`docs/Buku-Panduan-Dashboard-PraKTIk.pdf`, Bab 5**. Ringkasnya:
 
 1. Susun data menjadi empat kolom: **Tahun | Provinsi | Indikator | Nilai**. Ini **aturan baku untuk semua sumber**
    (BPS, kementerian, PLN, dll.), karena setiap sumber punya bentuk tabel berbeda. Tabel kecil: salin-tempel;

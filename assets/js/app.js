@@ -1459,7 +1459,8 @@
     if (state.sector !== sector) return; // pengguna sudah pindah sektor lagi
     if (problems.length) showBanner("warn", T("warn_problems"), problems);
     const ys = sectorYears();
-    if (!ys.includes(state.year)) state.year = ys[ys.length - 1];
+    /* Tahun awal: tahun data utama terbaru (untuk listrik: tahun Statistik PLN terbaru, bukan tahun target data provinsi). */
+    if (!ys.includes(state.year)) state.year = sector === "listrik" ? db.years[db.years.length - 1] : ys[ys.length - 1];
     if (sector === "listrik" && !db.units.has(state.unit)) state.unit = NATIONAL;
     applyStaticText();
     fillFilters();
