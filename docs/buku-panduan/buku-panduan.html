@@ -1016,10 +1016,15 @@
     sebelum catatan DNS dibuat oleh Pusdatin; situs akan langsung dialihkan ke alamat baru dan tidak dapat diakses. Jika terlanjur, kosongkan kolom itu lalu Save.</div>
 
   <h3>Izin untuk proses otomatis (sekali saja)</h3>
-  <p>Agar <b>Tambah data PLN dari PDF</b> (Bab 4.5) dapat membuat pull request, Owner perlu mengaktifkan:</p>
-  <div class="path"><div class="lbl">Jalur klik (ilustrasi)</div>
-    <span class="k">CASE4id/dashboard-case</span><span class="a">→</span><span class="k">Settings</span><span class="a">→</span><span class="k">Actions</span><span class="a">→</span><span class="k">General</span><span class="a">→</span><span class="k">Workflow permissions: Read and write permissions</span><span class="a">→</span><span class="k">✓ Allow GitHub Actions to create and approve pull requests</span><span class="a">→</span><span class="k btn">Save</span></div>
-  <p>Jika pilihan itu tidak bisa diubah (abu-abu), pengaturannya dikunci di tingkat organisasi: <code>github.com/CASE4id</code> → <b>Settings</b> → <b>Actions</b> → <b>General</b>, ubah hal yang sama di sana.</p>
+  <p>Agar <b>Tambah data PLN dari PDF</b> (Bab 4.5) dapat membuat pull request sendiri, Owner organisasi mengaktifkan satu centang,
+  <b>pertama di tingkat organisasi</b> (jika belum, pilihan di repositori berwarna abu-abu), lalu di repositori. Gratis; tidak perlu paket berbayar.</p>
+  <div class="path"><div class="lbl">Jalur klik (ilustrasi) · 1. organisasi</div>
+    <span class="k">github.com/CASE4id</span><span class="a">→</span><span class="k">Settings</span><span class="a">→</span><span class="k">Actions</span><span class="a">→</span><span class="k">General</span><span class="a">→</span><span class="k">Workflow permissions</span><span class="a">→</span><span class="k">✓ Allow GitHub Actions to create and approve pull requests</span><span class="a">→</span><span class="k btn">Save</span></div>
+  <div class="path"><div class="lbl">Jalur klik (ilustrasi) · 2. repositori</div>
+    <span class="k">CASE4id/dashboard-case</span><span class="a">→</span><span class="k">Settings</span><span class="a">→</span><span class="k">Actions</span><span class="a">→</span><span class="k">General</span><span class="a">→</span><span class="k">✓ Allow GitHub Actions to create and approve pull requests</span><span class="a">→</span><span class="k btn">Save</span></div>
+  <p>Pilihan <i>Read and write permissions</i> tidak perlu diubah; workflow meminta izinnya sendiri. Jika centang belum aktif, workflow tetap selesai:
+  datanya disimpan di branch <code>data-pln-TAHUN</code>, dan halaman <b>Summary</b> run itu memuat tautan <b>Buat pull request</b>. Buka tautannya, lalu klik
+  <b>Create pull request</b>.</p>
 
   <h2 id="s6-6">6.6 Memantau publikasi (tab Actions)</h2>
   <p>Setiap perubahan pada <code>main</code> memicu proses <b>pages build and deployment</b> di tab <b>Actions</b> repositori.</p>
