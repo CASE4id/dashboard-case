@@ -503,7 +503,7 @@
   <p>File Statistik PLN dapat dibuat otomatis dari PDF-nya. GitHub membaca PDF, memeriksa hasilnya, lalu membuat <b>pull request</b>
   berisi file data dan laporan peninjauan. Tidak ada yang tampil di dashboard sebelum pull request di-<i>merge</i> oleh orang.</p>
   <ol class="steps">
-    <li>Siapkan <b>tautan langsung ke file PDF</b> Statistik PLN (tautan yang langsung mengunduh file <code>.pdf</code>).</li>
+    <li>Siapkan <b>tautan langsung ke file PDF</b> Statistik PLN (tautan yang langsung mengunduh file <code>.pdf</code>), atau tautan Google Drive (lihat kotak di bawah).</li>
     <li>Di repositori, buka tab <b>Actions</b> → pilih <b>Tambah data PLN dari PDF</b> di kiri → klik <b>Run workflow</b> di kanan.</li>
     <li>Isi <b>tahun data</b> (mis. 2026) dan <b>tautan PDF</b>, lalu klik tombol hijau <b>Run workflow</b>. Tunggu ±3 menit.</li>
     <li>Buka tab <b>Pull requests</b> → <i>Data Statistik PLN 2026 (otomatis dari PDF)</i> dan baca laporannya.</li>
@@ -519,6 +519,11 @@
     Pemeriksaan otomatis menangkap salah baca angka, jumlah yang tidak cocok, dan label baris yang tertukar, tetapi tidak semua
     kesalahan di PDF. Selalu cocokkan angka nasional dan beberapa sel acak dengan PDF sebelum <i>merge</i>. Uji coba pada laporan
     2014–2025: pada sebagian besar tahun, PLN mengubah susunan kolom satu atau dua tabel, sehingga bantuan teknis singkat masih sering diperlukan.</div>
+  <div class="box tip"><b>Jika unduhan PDF gagal (✗ merah di langkah "Ekstraksi PDF", pesan "PDF tidak dapat diunduh")</b>
+    Server GitHub berada di luar Indonesia, dan situs PLN kadang memutus unduhan dari luar negeri. Unduhan sudah diulang otomatis hingga
+    6 kali. Jika tetap gagal: (1) unduh PDF di browser Anda, (2) unggah ke <b>Google Drive</b>, (3) klik <b>Share</b> → <i>General access</i> =
+    <b>Anyone with the link</b> → <b>Copy link</b>, (4) jalankan ulang workflow dengan tautan Drive itu sebagai tautan PDF. PDF tidak disimpan di repositori;
+    setelah selesai, berbagi di Drive boleh dimatikan lagi.</div>
 </section>
 
 <section>

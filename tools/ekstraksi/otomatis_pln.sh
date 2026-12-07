@@ -22,7 +22,26 @@ echo "== 1. PDF"
 if [ -n "$SRC" ] && [ -f "$SRC" ]; then
   cp "$SRC" "$PDF"
 elif [[ "$SRC" =~ ^https?:// ]]; then
-  curl -fsSL --retry 3 -o "$PDF" "$SRC"
+  URL="$SRC"
+  # Tautan berbagi Google Drive → tautan unduh langsung (file harus "Anyone with the link").
+  if [[ "$URL" =~ drive\.google\.com/(file/d/|open\?id=|uc\?.*id=)([A-Za-z0-9_-]+) ]]; then
+    URL="https://drive.usercontent.google.com/download?id=${BASH_REMATCH[2]}&export=download&confirm=t"
+    echo "Tautan Google Drive dikenali."
+  fi
+  # Situs sumber kadang memutus unduhan besar di tengah jalan: ulangi dan lanjutkan dari bagian terakhir.
+  rm -f "$PDF"; ok=""
+  for i in 1 2 3 4 5 6; do
+    if curl -fsSL --http1.1 --connect-timeout 30 --speed-limit 1024 --speed-time 60 -C - \
+         -A "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36" \
+         -o "$PDF" "$URL"; then ok=1; break; fi
+    echo "Unduhan terputus (percobaan $i dari 6, sudah $( [ -f "$PDF" ] && du -h "$PDF" | cut -f1 || echo 0)). Mencoba lagi..."
+    sleep $((i * 10))
+  done
+  if [ -z "$ok" ]; then
+    echo "::error::PDF tidak dapat diunduh dari $SRC. Situs sumber memutus koneksi (sering terjadi pada server di luar Indonesia)."
+    echo "::error::Solusi: unduh PDF di browser Anda, unggah ke Google Drive, atur berbagi 'Anyone with the link', lalu jalankan ulang dengan tautan Drive itu."
+    exit 2
+  fi
 elif [ ! -f "$PDF" ]; then
   echo "PDF tidak ditemukan: isi tautan PDF, atau letakkan file di tools/ekstraksi/$PDF"; exit 2
 fi

@@ -14,7 +14,7 @@ on:
         required: true
         type: string
       pdf:
-        description: "Tautan langsung ke file PDF Statistik PLN (harus berakhir di file .pdf, bukan halaman web)"
+        description: "Tautan langsung ke file PDF Statistik PLN, atau tautan Google Drive (Anyone with the link) jika situs PLN gagal"
         required: true
         type: string
 
@@ -35,7 +35,7 @@ jobs:
       PDF_URL: ${{ inputs.pdf }}
       GH_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Periksa isian
         run: |
@@ -46,7 +46,7 @@ jobs:
             exit 1
           fi
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 

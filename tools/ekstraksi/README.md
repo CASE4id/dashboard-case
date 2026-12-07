@@ -30,6 +30,10 @@ To fix a table that needs review: edit the `<YEAR>` entry in `pln/config.json` *
 then run the workflow again with *Use workflow from* = `data-pln-<YEAR>`. The pull request is updated, and marked ready when all
 checks pass. A run from `main` refuses to overwrite an existing `data-pln-<YEAR>` branch.
 
+The download is retried up to six times and resumed where it stopped (pln.co.id sometimes drops long transfers to runners
+outside Indonesia). A Google Drive share link (file shared as *Anyone with the link*) is also accepted and converted to a direct
+download, so staff can download the PDF in their browser and pass it on without committing it to the repository.
+
 The same steps run locally with `./otomatis_pln.sh <YEAR> <pdf-path-or-url>` from the repository checkout.
 `PLN_ONLY_TABLES=t21 python3 pln/extract.py …` extracts only the listed tables (used by `auto_config.py`).
 
