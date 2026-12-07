@@ -58,9 +58,13 @@
   .cover .meta { font-size: 10pt; opacity: .9; line-height: 1.7; }
   .cover .sectors span { display: inline-block; border: 1px solid rgba(255,255,255,.5); border-radius: 999px; padding: 1.5mm 4mm; margin: 0 2mm 2mm 0; font-size: 10pt; }
   .cover .sectors span:first-child { background: var(--yellow); color: var(--navy); border-color: var(--yellow); font-weight: 700; }
-  .toc { list-style: none; padding: 0; }
-  .toc li { display: flex; justify-content: space-between; border-bottom: 1px dotted #c9d6ea; padding: .7mm 0; font-size: 9.8pt; font-weight: 600; color: var(--navy); }
-  .toc li.s { font-weight: 400; padding-left: 6mm; color: var(--ink); font-size: 9.8pt; }
+  .toc { list-style: none; padding: 0; margin: 0 0 3mm; }
+  .toc li { border-bottom: 1px dotted #c9d6ea; padding: .35mm 0; margin: 0; font-size: 9.3pt; line-height: 1.4; font-weight: 600; color: var(--navy); }
+  .toc li.s { font-weight: 400; padding-left: 6mm; color: var(--ink); }
+  .toc a { display: flex; justify-content: space-between; gap: 4mm; color: inherit; text-decoration: none; }
+  .toc .pg { min-width: 7mm; text-align: right; font-variant-numeric: tabular-nums; }
+  .toc-page h1 { margin-bottom: 4mm; }
+  .toc-page .box { margin-top: 2mm; font-size: 9pt; }
   .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
   .check { list-style: none; padding-left: 0; }
   .check li { padding-left: 8mm; position: relative; }
@@ -96,41 +100,41 @@
 </section>
 
 <!-- ============================ DAFTAR ISI ============================ -->
-<section class="chapter">
+<section class="chapter toc-page">
   <h1>Daftar Isi</h1>
   <ul class="toc">
-    <li>1. Mengenal Dashboard PraKTIk</li>
-    <li>2. Menggunakan Dashboard</li>
-    <li class="s">2.1 Bagian atas: sektor, bahasa, filter, tab</li>
-    <li class="s">2.2 Sektor Ketenagalistrikan: Ringkasan, Pembangkitan, Jaringan</li>
-    <li class="s">2.3 Tab Analisis: antar wilayah, antar tahun, dua indikator</li>
-    <li class="s">2.4 Cakupan Provinsi dan unduhan</li>
-    <li class="s">2.5 Sektor Transmisi Gas</li>
-    <li class="s">2.6 Sektor Kedirgantaraan</li>
-    <li class="s">2.7 Bahasa Inggris, tautan, ponsel, dan bagian bawah</li>
-    <li>3. Cara Kerja Situs</li>
-    <li>4. Memperbarui Data Tahunan (Statistik PLN, Gas, Udara)</li>
-    <li class="s">4.1 Menyiapkan file Excel per sektor</li>
-    <li class="s">4.2 Memeriksa file di halaman Cek Data</li>
-    <li class="s">4.3 Mengunggah ke GitHub</li>
-    <li class="s">4.4 Memeriksa hasil dan mengembalikan versi lama</li>
-    <li class="s">4.5 Cara otomatis dari PDF (Ketenagalistrikan)</li>
-    <li class="s">4.6 Menambah atau menghapus kolom &amp; indikator PLN</li>
-    <li>5. Data per Provinsi: Menambah, Memperbarui, Menghapus</li>
-    <li class="s">5.1 Sebelum mulai</li>
-    <li class="s">5.2–5.9 Langkah 1–8: dari file sumber sampai tampil di dashboard</li>
-    <li class="s">5.10 Setelah itu: tahun berikutnya, mengganti data</li>
-    <li class="s">5.11 Menghapus atau menyembunyikan data</li>
-    <li>6. GitHub untuk Akun Proyek</li>
-    <li class="s">6.1 Istilah penting</li>
-    <li class="s">6.2 Membuat akun proyek dan mengamankannya</li>
-    <li class="s">6.3 Menjadikan akun proyek pemilik (Owner) organisasi</li>
-    <li class="s">6.4 Mengundang dan mengeluarkan staf</li>
-    <li class="s">6.5 Pengaturan GitHub Pages</li>
-    <li class="s">6.6 Memantau publikasi (tab Actions)</li>
-    <li class="s">6.7 Menerima perubahan dari pihak teknis (pull request)</li>
-    <li>7. Pemecahan Masalah</li>
-    <li>Lampiran: Glosarium</li>
+    <li><a href="#bab1"><span class="t">1. Mengenal Dashboard PraKTIk</span><span class="pg" data-for="bab1"></span></a></li>
+    <li><a href="#bab2"><span class="t">2. Menggunakan Dashboard</span><span class="pg" data-for="bab2"></span></a></li>
+    <li class="s"><a href="#s2-1"><span class="t">2.1 Bagian atas: sektor, bahasa, filter, tab</span><span class="pg" data-for="s2-1"></span></a></li>
+    <li class="s"><a href="#s2-2"><span class="t">2.2 Sektor Ketenagalistrikan: Ringkasan, Pembangkitan, Jaringan</span><span class="pg" data-for="s2-2"></span></a></li>
+    <li class="s"><a href="#s2-3"><span class="t">2.3 Tab Analisis: antar wilayah, antar tahun, dua indikator</span><span class="pg" data-for="s2-3"></span></a></li>
+    <li class="s"><a href="#s2-4"><span class="t">2.4 Cakupan Provinsi dan unduhan</span><span class="pg" data-for="s2-4"></span></a></li>
+    <li class="s"><a href="#s2-5"><span class="t">2.5 Sektor Transmisi Gas</span><span class="pg" data-for="s2-5"></span></a></li>
+    <li class="s"><a href="#s2-6"><span class="t">2.6 Sektor Kedirgantaraan</span><span class="pg" data-for="s2-6"></span></a></li>
+    <li class="s"><a href="#s2-7"><span class="t">2.7 Bahasa Inggris, tautan, ponsel, dan bagian bawah</span><span class="pg" data-for="s2-7"></span></a></li>
+    <li><a href="#bab3"><span class="t">3. Cara Kerja Situs</span><span class="pg" data-for="bab3"></span></a></li>
+    <li><a href="#bab4"><span class="t">4. Memperbarui Data Tahunan (Statistik PLN, Gas, Udara)</span><span class="pg" data-for="bab4"></span></a></li>
+    <li class="s"><a href="#s4-1"><span class="t">4.1 Menyiapkan file Excel per sektor</span><span class="pg" data-for="s4-1"></span></a></li>
+    <li class="s"><a href="#s4-2"><span class="t">4.2 Memeriksa file di halaman Cek Data</span><span class="pg" data-for="s4-2"></span></a></li>
+    <li class="s"><a href="#s4-3"><span class="t">4.3 Mengunggah ke GitHub</span><span class="pg" data-for="s4-3"></span></a></li>
+    <li class="s"><a href="#s4-4"><span class="t">4.4 Memeriksa hasil dan mengembalikan versi lama</span><span class="pg" data-for="s4-4"></span></a></li>
+    <li class="s"><a href="#s4-5"><span class="t">4.5 Cara otomatis dari PDF (Ketenagalistrikan)</span><span class="pg" data-for="s4-5"></span></a></li>
+    <li class="s"><a href="#s4-6"><span class="t">4.6 Menambah atau menghapus kolom &amp; indikator PLN</span><span class="pg" data-for="s4-6"></span></a></li>
+    <li><a href="#bab5"><span class="t">5. Data per Provinsi: Menambah, Memperbarui, Menghapus</span><span class="pg" data-for="bab5"></span></a></li>
+    <li class="s"><a href="#s5-1"><span class="t">5.1 Sebelum mulai</span><span class="pg" data-for="s5-1"></span></a></li>
+    <li class="s"><a href="#s5-2"><span class="t">5.2–5.9 Langkah 1–8: dari file sumber sampai tampil di dashboard</span><span class="pg" data-for="s5-2"></span></a></li>
+    <li class="s"><a href="#s5-10"><span class="t">5.10 Setelah itu: tahun berikutnya, mengganti data</span><span class="pg" data-for="s5-10"></span></a></li>
+    <li class="s"><a href="#s5-11"><span class="t">5.11 Menghapus atau menyembunyikan data</span><span class="pg" data-for="s5-11"></span></a></li>
+    <li><a href="#bab6"><span class="t">6. GitHub untuk Akun Proyek</span><span class="pg" data-for="bab6"></span></a></li>
+    <li class="s"><a href="#s6-1"><span class="t">6.1 Istilah penting</span><span class="pg" data-for="s6-1"></span></a></li>
+    <li class="s"><a href="#s6-2"><span class="t">6.2 Membuat akun proyek dan mengamankannya</span><span class="pg" data-for="s6-2"></span></a></li>
+    <li class="s"><a href="#s6-3"><span class="t">6.3 Menjadikan akun proyek pemilik (Owner) organisasi</span><span class="pg" data-for="s6-3"></span></a></li>
+    <li class="s"><a href="#s6-4"><span class="t">6.4 Mengundang dan mengeluarkan staf</span><span class="pg" data-for="s6-4"></span></a></li>
+    <li class="s"><a href="#s6-5"><span class="t">6.5 Pengaturan GitHub Pages</span><span class="pg" data-for="s6-5"></span></a></li>
+    <li class="s"><a href="#s6-6"><span class="t">6.6 Memantau publikasi (tab Actions)</span><span class="pg" data-for="s6-6"></span></a></li>
+    <li class="s"><a href="#s6-7"><span class="t">6.7 Menerima perubahan dari pihak teknis (pull request)</span><span class="pg" data-for="s6-7"></span></a></li>
+    <li><a href="#bab7"><span class="t">7. Pemecahan Masalah</span><span class="pg" data-for="bab7"></span></a></li>
+    <li><a href="#lampiran"><span class="t">Lampiran: Glosarium</span><span class="pg" data-for="lampiran"></span></a></li>
   </ul>
   <div class="box tip"><b>Cara membaca buku ini</b>
     <b>Umum</b>: Bab 1–3 untuk semua pengguna. <b>Teknis</b>: Bab 4 untuk petugas pembaruan data tahunan, Bab 5 untuk
@@ -140,7 +144,7 @@
 
 <!-- ============================ BAB 1 ============================ -->
 <section class="chapter">
-  <h1><span class="num">1</span>Mengenal Dashboard PraKTIk</h1>
+  <h1 id="bab1"><span class="num">1</span>Mengenal Dashboard PraKTIk</h1>
   <p>Dashboard PraKTIk menyajikan profil dan analisis tiga sektor yang menjadi lingkup Direktorat Transmisi, Ketenagalistrikan,
   Kedirgantaraan, dan Antariksa (TKKA), Kementerian PPN/Bappenas. Dashboard ini menggantikan versi lama berbasis ArcGIS
   dan kini berupa <b>situs statis gratis</b>: tidak memerlukan lisensi, server, atau basis data.</p>
@@ -165,8 +169,8 @@
 
 <!-- ============================ BAB 2 ============================ -->
 <section class="chapter">
-  <h1><span class="num">2</span>Menggunakan Dashboard</h1>
-  <h2>2.1 Bagian atas: sektor, bahasa, filter, tab</h2>
+  <h1 id="bab2"><span class="num">2</span>Menggunakan Dashboard</h1>
+  <h2 id="s2-1">2.1 Bagian atas: sektor, bahasa, filter, tab</h2>
   <figure><img src="img/d_header.png"><figcaption>Gambar 2.1 · Bagian atas dashboard.</figcaption></figure>
   <ol class="callouts">
     <li><b>Pilihan sektor.</b> Klik Ketenagalistrikan, Transmisi Gas, atau Kedirgantaraan. Tombol kuning = sektor yang sedang dibuka. Data tiap sektor baru dimuat saat sektornya dibuka.</li>
@@ -179,7 +183,7 @@
 </section>
 
 <section>
-  <h2>2.2 Sektor Ketenagalistrikan: Ringkasan, Pembangkitan, Jaringan</h2>
+  <h2 id="s2-2">2.2 Sektor Ketenagalistrikan: Ringkasan, Pembangkitan, Jaringan</h2>
   <h3>Tab Ringkasan: kartu indikator</h3>
   <figure><img src="img/d_kpi.png"><figcaption>Gambar 2.3 · Kartu indikator untuk UID Aceh, 2025.</figcaption></figure>
   <ol class="callouts">
@@ -197,7 +201,7 @@
 </section>
 
 <section>
-  <h2>2.3 Tab Analisis: antar wilayah, antar tahun, dua indikator</h2>
+  <h2 id="s2-3">2.3 Tab Analisis: antar wilayah, antar tahun, dua indikator</h2>
   <p>Tab <b>Analisis</b> punya tiga mode, dipilih dengan tombol di atasnya. Mode <b>Antar wilayah</b> menggantikan tab Perbandingan
   pada versi sebelumnya (tautan lama otomatis diarahkan ke sini). Ketiga mode memakai pilihan <b>Cakupan</b>: <i>Unit Induk Distribusi/Wilayah</i>
   (data PLN per unit) atau <i>Provinsi</i> (data PLN per provinsi ditambah data per provinsi lain, lihat 2.4).</p>
@@ -281,7 +285,7 @@
 </section>
 
 <section>
-  <h2>2.4 Cakupan Provinsi dan unduhan</h2>
+  <h2 id="s2-4">2.4 Cakupan Provinsi dan unduhan</h2>
   <p>Dengan <b>Cakupan: Provinsi</b>, data PLN memakai rincian provinsi dari Statistik PLN, dan <b>data per provinsi</b> yang ditambahkan staf
   (Bab 5, mis. desa berlistrik, SPKLU) ikut muncul di pilihan indikator, di kelompok <i>Data per provinsi: (judul data)</i>.
   Keduanya dapat dipasangkan, seperti contoh di bawah.</p>
@@ -328,7 +332,7 @@
   <p>Teks kecil di bawah nama unit adalah nama unit sebagaimana tertulis di laporan tahun itu (nama unit PLN sering berganti).
   Tanda <b style="color:var(--bad)">*</b> menandai nilai yang dihitung, bukan dipublikasikan.</p>
 
-  <h2>2.5 Sektor Transmisi Gas</h2>
+  <h2 id="s2-5">2.5 Sektor Transmisi Gas</h2>
   <figure><img src="img/g_summary.png"><figcaption>Gambar 2.14 · Ringkasan sektor Transmisi Gas, 2024.</figcaption></figure>
 </section>
 
@@ -346,7 +350,7 @@
 </section>
 
 <section>
-  <h2>2.6 Sektor Kedirgantaraan</h2>
+  <h2 id="s2-6">2.6 Sektor Kedirgantaraan</h2>
   <figure><img src="img/u_summary.png"><figcaption>Gambar 2.16 · Ringkasan sektor Kedirgantaraan (transportasi udara), 2024.</figcaption></figure>
   <table>
     <tr><th style="width:28%">Tab</th><th>Isi</th></tr>
@@ -359,7 +363,7 @@
 </section>
 
 <section>
-  <h2>2.7 Bahasa Inggris, tautan, ponsel, dan bagian bawah</h2>
+  <h2 id="s2-7">2.7 Bahasa Inggris, tautan, ponsel, dan bagian bawah</h2>
   <div class="grid2">
     <figure><img src="img/d_english.png"><figcaption>Gambar 2.18 · Tampilan bahasa Inggris (tombol EN).</figcaption></figure>
     <figure class="avoid"><img src="img/d_phone.png" style="width:55%;margin:0 auto"><figcaption style="text-align:center">Gambar 2.19 · Tampilan di ponsel.</figcaption></figure>
@@ -379,7 +383,7 @@
 
 <!-- ============================ BAB 3 ============================ -->
 <section class="chapter">
-  <h1><span class="num">3</span>Cara Kerja Situs</h1>
+  <h1 id="bab3"><span class="num">3</span>Cara Kerja Situs</h1>
   <p>Situs ini hanya terdiri dari file biasa (HTML, CSS, JavaScript) dan file Excel. Tidak ada server atau basis data.
   Semua file disimpan di <b>repositori GitHub</b> <code>CASE4id/dashboard-case</code>. Layanan <b>GitHub Pages</b> menerbitkan isi
   repositori menjadi situs secara gratis, otomatis setiap kali ada perubahan.</p>
@@ -408,11 +412,11 @@
 
 <!-- ============================ BAB 4 ============================ -->
 <section class="chapter">
-  <h1><span class="num">4</span>Memperbarui Data Tahunan</h1>
+  <h1 id="bab4"><span class="num">4</span>Memperbarui Data Tahunan</h1>
   <p>Pembaruan dilakukan sekali setahun per sektor, setelah publikasi sumber terbit. Waktu yang dibutuhkan ±30–60 menit.
   Yang diperlukan: Microsoft Excel, browser (Chrome/Edge), dan akun GitHub yang sudah diundang (Bab 6.4).
   <b>Tidak perlu kemampuan pemrograman.</b></p>
-  <h2>4.1 Menyiapkan file Excel per sektor</h2>
+  <h2 id="s4-1">4.1 Menyiapkan file Excel per sektor</h2>
   <p>Prinsip untuk semua sektor: <b>salin file terakhir, ganti namanya, lalu perbarui isinya.</b> File terakhir dapat diunduh dari dashboard
   (tab Data &amp; Unduh → Unduh Excel). Nama file: huruf kecil semua, tanpa spasi, memakai tanda hubung.</p>
   <table>
@@ -439,7 +443,7 @@
 </section>
 
 <section>
-  <h2>4.2 Memeriksa file di halaman Cek Data</h2>
+  <h2 id="s4-2">4.2 Memeriksa file di halaman Cek Data</h2>
   <p>Sebelum diunggah, setiap file <b>wajib</b> diperiksa. Pemeriksaan berlangsung di browser Anda; file <b>tidak dikirim ke mana pun</b>.</p>
   <ol class="steps">
     <li>Buka <code>case4id.github.io/dashboard-case/cek-data.html</code>, atau klik <b>Cek Data</b> di bagian bawah dashboard.</li>
@@ -464,7 +468,7 @@
 </section>
 
 <section>
-  <h2>4.3 Mengunggah ke GitHub</h2>
+  <h2 id="s4-3">4.3 Mengunggah ke GitHub</h2>
   <ol class="steps">
     <li>Masuk ke <b>github.com</b> dengan akun Anda (Sign in, kanan atas).</li>
     <li>Buka repositori <code>github.com/CASE4id/dashboard-case</code>.</li>
@@ -481,7 +485,7 @@
   <div class="box danger"><b>Batas ukuran</b>
     Unggah lewat situs GitHub dibatasi 25 MB per file. File data dashboard hanya ±20–80 KB, jadi tidak masalah. Jangan mengunggah PDF publikasi ke repositori.</div>
 
-  <h2>4.4 Memeriksa hasil dan mengembalikan versi lama</h2>
+  <h2 id="s4-4">4.4 Memeriksa hasil dan mengembalikan versi lama</h2>
   <ol class="steps">
     <li>Tunggu 1–3 menit. Status penerbitan terlihat di tab <b>Actions</b> repositori (Bab 6.6): centang hijau = selesai.</li>
     <li>Buka dashboard, pilih sektornya, tekan <b>Ctrl + F5</b>. Browser kadang menampilkan versi lama hingga ±10 menit; untuk memastikan,
@@ -495,7 +499,7 @@
 </section>
 
 <section>
-  <h2>4.5 Cara otomatis dari PDF (Ketenagalistrikan)</h2>
+  <h2 id="s4-5">4.5 Cara otomatis dari PDF (Ketenagalistrikan)</h2>
   <p>File Statistik PLN dapat dibuat otomatis dari PDF-nya. GitHub membaca PDF, memeriksa hasilnya, lalu membuat <b>pull request</b>
   berisi file data dan laporan peninjauan. Tidak ada yang tampil di dashboard sebelum pull request di-<i>merge</i> oleh orang.</p>
   <ol class="steps">
@@ -518,7 +522,7 @@
 </section>
 
 <section>
-  <h2>4.6 Menambah atau menghapus kolom &amp; indikator PLN</h2>
+  <h2 id="s4-6">4.6 Menambah atau menghapus kolom &amp; indikator PLN</h2>
   <p>Bagian ini untuk perubahan <b>isi</b> data Statistik PLN (bukan pembaruan tahunan biasa). Sebagian memerlukan pengeditan
   <code>assets/js/config.js</code>; lakukan dengan hati-hati, atau minta bantuan teknis. Data per provinsi dari sumber lain <b>tidak</b>
   memerlukan pengeditan kode; lihat Bab 5.</p>
@@ -586,11 +590,11 @@
 
 <!-- ============================ BAB 5 ============================ -->
 <section class="chapter">
-  <h1><span class="num">5</span>Data per Provinsi: Menambah, Memperbarui, Menghapus</h1>
+  <h1 id="bab5"><span class="num">5</span>Data per Provinsi: Menambah, Memperbarui, Menghapus</h1>
   <p>Bab ini untuk petugas yang menambahkan data per provinsi dari sumber selain Statistik PLN (BPS, kementerian, dll.), misalnya desa menurut
   sambungan listrik rumah tangga atau target dan realisasi SPKLU. Data ini <b>tidak memerlukan pengeditan kode</b>: cukup file Excel,
   halaman Cek Data, dan GitHub.</p>
-  <h2>5.1 Sebelum mulai</h2>
+  <h2 id="s5-1">5.1 Sebelum mulai</h2>
   <p>Panduan ini menuntun Anda menambahkan data baru per provinsi ke dashboard, dari file yang diunduh dari sumber (mis. BPS)
   sampai tampil di dashboard (tab <b>Analisis</b>, Cakupan: Provinsi). Cara menyembunyikan atau menghapus data ada di <b>5.11</b>. Sebagai contoh dipakai data <b>jumlah desa menurut status penerangan listrik, 2024</b>.</p>
   <h3>Yang Anda perlukan</h3>
@@ -618,7 +622,7 @@
 
 <!-- ============================ LANGKAH 1-2 ============================ -->
 <section>
-  <h2>5.2 Langkah 1 · Unduh data dari sumbernya</h2>
+  <h2 id="s5-2">5.2 Langkah 1 · Unduh data dari sumbernya</h2>
   <ol class="steps">
     <li>Cari tabelnya di situs sumber, mis. <b>bps.go.id</b> → menu <b>Statistik</b> / <b>Tabel</b> → cari "desa listrik" → pilih tabel per provinsi.</li>
     <li>Unduh dalam format <b>Excel</b> (.xlsx), bukan PDF.</li>
@@ -628,7 +632,7 @@
     Baca judul tabel dan catatan kaki di file asli. Pada contoh ini, BPS mencatat desa menurut <i>keberadaan keluarga</i> pengguna listrik
     PLN, non-PLN, dan bukan pengguna listrik. Satu desa dapat tercatat di lebih dari satu kategori. Hal ini penting di Langkah 4.</div>
 
-  <h2>5.3 Langkah 2 · Susun data menjadi empat kolom</h2>
+  <h2 id="s5-3">5.3 Langkah 2 · Susun data menjadi empat kolom</h2>
   <p><b>Ini format standar untuk semua data per provinsi, dari sumber mana pun.</b> Tabel dari BPS, kementerian, atau PLN berbeda-beda
   bentuknya, jadi selalu susun ulang ke empat kolom: <b>Tahun</b>, <b>Provinsi</b>, <b>Indikator</b>, <b>Nilai</b>.
   Satu baris = satu tahun, satu provinsi, satu indikator. Contoh (awal file):</p>
@@ -690,7 +694,7 @@
 
 <!-- ============================ LANGKAH 3-4 ============================ -->
 <section>
-  <h2>5.4 Langkah 3 · Periksa di halaman Cek Data</h2>
+  <h2 id="s5-4">5.4 Langkah 3 · Periksa di halaman Cek Data</h2>
   <ol class="steps">
     <li>Buka <b>Cek Data</b> (tautan di bagian bawah dashboard).</li>
     <li>Seret file Anda ke kotak bergaris putus-putus, atau klik kotak itu lalu pilih file.</li>
@@ -705,7 +709,7 @@
       Contoh pesan: provinsi "Jawa Barta" tidak dikenali, maksudnya <b>Jawa Barat</b>?</li>
   </ul>
 
-  <h2>5.5 Langkah 4 · Unduh versi rapi, lalu lengkapi</h2>
+  <h2 id="s5-5">5.5 Langkah 4 · Unduh versi rapi, lalu lengkapi</h2>
   <ol class="steps">
     <li>Klik <b>Unduh versi rapi</b> (gambar di 5.4, nomor 1). File baru tersimpan di folder Unduhan.</li>
     <li>Ganti nama file menjadi nama pendek tanpa tahun, huruf kecil, dengan tanda hubung. Contoh: <code>desa-berlistrik.xlsx</code>.
@@ -768,14 +772,14 @@
   </table>
   <p style="font-size:9pt;color:var(--muted);margin-top:2px">Contoh baris penyebut di sheet <code>data</code> (angka hanya ilustrasi). Lalu di sheet <code>info</code>: <b>penyebut</b> = <i>Jumlah desa</i>.</p>
 
-  <h2>5.6 Langkah 5 · Periksa ulang</h2>
+  <h2 id="s5-6">5.6 Langkah 5 · Periksa ulang</h2>
   <p>Seret file yang sudah dilengkapi (<code>desa-berlistrik.xlsx</code>) ke Cek Data sekali lagi. Hasil yang diharapkan: hijau tanpa catatan.</p>
   <figure><img src="img/p_c2_rapi.png"><figcaption>Gambar 5.2 · File versi rapi yang sudah dilengkapi: siap diunggah.</figcaption></figure>
 </section>
 
 <!-- ============================ LANGKAH 6-7 ============================ -->
 <section>
-  <h2>5.7 Langkah 6 · Unggah file data ke GitHub</h2>
+  <h2 id="s5-7">5.7 Langkah 6 · Unggah file data ke GitHub</h2>
   <ol class="steps">
     <li>Masuk ke <b>github.com</b>, buka repositori <code>CASE4id/dashboard-case</code>.</li>
     <li>Klik folder <b>data</b> → <b>provinsi</b>.</li>
@@ -786,7 +790,7 @@
     <span class="k">CASE4id/dashboard-case</span><span class="a">→</span><span class="k">data</span><span class="a">→</span><span class="k">provinsi</span><span class="a">→</span><span class="k">Add file ▾</span><span class="a">→</span><span class="k">Upload files</span><span class="a">→</span><span class="k">desa-berlistrik.xlsx</span><span class="a">→</span><span class="k btn">Commit changes</span></div>
   <p>File ini belum tampil di dashboard sampai didaftarkan (Langkah 7).</p>
 
-  <h2>5.8 Langkah 7 · Daftarkan di daftar data</h2>
+  <h2 id="s5-8">5.8 Langkah 7 · Daftarkan di daftar data</h2>
   <ol class="steps">
     <li>Di folder <b>data/provinsi</b> GitHub, klik <code>daftar-indikator.xlsx</code> → tombol <b>Download raw file</b> (ikon unduh, kanan atas).</li>
     <li>Buka di Excel, sheet <code>daftar</code>. Tambahkan satu baris:
@@ -808,7 +812,7 @@
 
 <!-- ============================ LANGKAH 8 ============================ -->
 <section>
-  <h2>5.9 Langkah 8 · Lihat hasilnya di dashboard</h2>
+  <h2 id="s5-9">5.9 Langkah 8 · Lihat hasilnya di dashboard</h2>
   <ol class="steps">
     <li>Tunggu 1–3 menit, buka dashboard di jendela <b>incognito</b> (Ctrl + Shift + N).</li>
     <li>Di sektor <b>Ketenagalistrikan</b>, buka tab <b>Analisis</b> → <b>Antar wilayah</b>, lalu pilih <b>Cakupan: Provinsi</b>.</li>
@@ -829,7 +833,7 @@
 
 <!-- ============================ SETELAH ITU ============================ -->
 <section>
-  <h2>5.10 Setelah itu</h2>
+  <h2 id="s5-10">5.10 Setelah itu</h2>
   <h3>Menambah data tahun berikutnya</h3>
   <ol class="steps">
     <li>Unduh <code>desa-berlistrik.xlsx</code> dari dashboard (Analisis → Antar wilayah, Cakupan: Provinsi → <b>Unduh Excel</b>) atau dari GitHub.</li>
@@ -857,7 +861,7 @@
 </section>
 <!-- ============================ MENGHAPUS DATA ============================ -->
 <section>
-  <h2>5.11 Menghapus atau menyembunyikan data</h2>
+  <h2 id="s5-11">5.11 Menghapus atau menyembunyikan data</h2>
   <p>Pilih cara sesuai yang ingin dihilangkan. Cara A paling aman dan dapat dibatalkan kapan saja; mulailah dari situ jika ragu.</p>
   <table>
     <tr><th style="width:34%">Yang ingin dihilangkan</th><th style="width:16%">Cara</th><th>File yang diubah</th></tr>
@@ -928,10 +932,10 @@
 
 <!-- ============================ BAB 6 ============================ -->
 <section class="chapter">
-  <h1><span class="num">6</span>GitHub untuk Akun Proyek</h1>
+  <h1 id="bab6"><span class="num">6</span>GitHub untuk Akun Proyek</h1>
   <p>Bab ini untuk <b>admin</b> yang memegang akun proyek. Akun proyek adalah akun GitHub milik direktorat (bukan milik pribadi),
   sehingga pengelolaan dashboard tidak bergantung pada satu orang.</p>
-  <h2>6.1 Istilah penting</h2>
+  <h2 id="s6-1">6.1 Istilah penting</h2>
   <table>
     <tr><th style="width:24%">Istilah</th><th>Arti dalam proyek ini</th></tr>
     <tr><td><b>Akun (account)</b></td><td>Identitas login di GitHub: akun pribadi tiap staf, dan satu akun proyek milik direktorat.</td></tr>
@@ -945,7 +949,7 @@
     <tr><td><b>Actions</b></td><td>Proses otomatis GitHub; di sini menjalankan penerbitan situs ("pages build and deployment") setiap ada perubahan.</td></tr>
   </table>
 
-  <h2>6.2 Membuat akun proyek dan mengamankannya</h2>
+  <h2 id="s6-2">6.2 Membuat akun proyek dan mengamankannya</h2>
   <ol class="steps">
     <li>Buka <b>github.com/signup</b>. Gunakan <b>email instansi yang dapat diakses bersama/diwariskan</b> (mis. email direktorat), bukan email pribadi.</li>
     <li>Pilih nama pengguna yang jelas, mis. <code>tkka-bappenas</code>. Simpan kata sandi di pengelola kata sandi kantor.</li>
@@ -958,7 +962,7 @@
 </section>
 
 <section>
-  <h2>6.3 Menjadikan akun proyek pemilik (Owner) organisasi</h2>
+  <h2 id="s6-3">6.3 Menjadikan akun proyek pemilik (Owner) organisasi</h2>
   <p>Langkah ini dilakukan oleh <b>Owner saat ini</b> (pemilik akun yang membangun dashboard).</p>
   <ol class="steps">
     <li>Buka <code>github.com/CASE4id</code> → tab <b>People</b> → tombol <b>Invite member</b>.</li>
@@ -972,7 +976,7 @@
     Pertahankan sedikitnya dua Owner (mis. akun proyek dan satu admin), agar organisasi tidak terkunci jika satu akun hilang.
     Organisasi juga dapat mewajibkan 2FA bagi semua anggota: <b>Settings</b> organisasi → <b>Authentication security</b>.</div>
 
-  <h2>6.4 Mengundang dan mengeluarkan staf</h2>
+  <h2 id="s6-4">6.4 Mengundang dan mengeluarkan staf</h2>
   <p>Petugas pembaruan data cukup menjadi <b>Member</b> dengan akses <b>Write</b> ke repositori (dapat mengunggah file, tetapi tidak dapat mengubah pengaturan).</p>
   <ol class="steps">
     <li>Staf membuat akun GitHub pribadi (gratis) dan memberi tahu nama penggunanya.</li>
@@ -993,7 +997,7 @@
 </section>
 
 <section>
-  <h2>6.5 Pengaturan GitHub Pages</h2>
+  <h2 id="s6-5">6.5 Pengaturan GitHub Pages</h2>
   <p>Pengaturan ini sudah aktif dan biasanya tidak perlu diubah. Periksa bila situs tidak tampil sama sekali.</p>
   <div class="path"><div class="lbl">Jalur klik (ilustrasi)</div>
     <span class="k">CASE4id/dashboard-case</span><span class="a">→</span><span class="k">Settings</span><span class="a">→</span><span class="k">Pages</span><span class="a">→</span><span class="k">Source: Deploy from a branch</span><span class="a">→</span><span class="k">Branch: main · / (root)</span><span class="a">→</span><span class="k btn">Save</span></div>
@@ -1007,7 +1011,7 @@
     <span class="k">CASE4id/dashboard-case</span><span class="a">→</span><span class="k">Settings</span><span class="a">→</span><span class="k">Actions</span><span class="a">→</span><span class="k">General</span><span class="a">→</span><span class="k">Workflow permissions: Read and write permissions</span><span class="a">→</span><span class="k">✓ Allow GitHub Actions to create and approve pull requests</span><span class="a">→</span><span class="k btn">Save</span></div>
   <p>Jika pilihan itu tidak bisa diubah (abu-abu), pengaturannya dikunci di tingkat organisasi: <code>github.com/CASE4id</code> → <b>Settings</b> → <b>Actions</b> → <b>General</b>, ubah hal yang sama di sana.</p>
 
-  <h2>6.6 Memantau publikasi (tab Actions)</h2>
+  <h2 id="s6-6">6.6 Memantau publikasi (tab Actions)</h2>
   <p>Setiap perubahan pada <code>main</code> memicu proses <b>pages build and deployment</b> di tab <b>Actions</b> repositori.</p>
   <table>
     <tr><th style="width:24%">Tanda</th><th>Arti</th><th style="width:40%">Tindakan</th></tr>
@@ -1017,7 +1021,7 @@
     <tr><td>● kuning &gt; 15 menit</td><td>Antrean GitHub macet; run tidak dapat dibatalkan</td><td>Tunggu, atau buat perubahan kecil apa pun (setiap perubahan memulai run baru)</td></tr>
   </table>
 
-  <h2>6.7 Menerima perubahan dari pihak teknis (pull request)</h2>
+  <h2 id="s6-7">6.7 Menerima perubahan dari pihak teknis (pull request)</h2>
   <p>Perubahan kode (fitur baru, perbaikan) diajukan pihak teknis sebagai pull request. Admin meninjau lalu menggabungkannya.</p>
   <ol class="steps">
     <li>Buka repositori. Jika ada pita kuning "<i>… had recent pushes</i>", klik <b>Compare &amp; pull request</b>; atau buka tab <b>Pull requests</b>.</li>
@@ -1033,7 +1037,7 @@
 
 <!-- ============================ BAB 7 ============================ -->
 <section class="chapter">
-  <h1><span class="num">7</span>Pemecahan Masalah</h1>
+  <h1 id="bab7"><span class="num">7</span>Pemecahan Masalah</h1>
   <table>
     <tr><th style="width:28%">Gejala</th><th style="width:30%">Penyebab umum</th><th>Solusi</th></tr>
     <tr><td>Tahun baru tidak muncul</td><td>Nama file salah (mis. <code>Statistik PLN 2026.xlsx</code>) atau salah folder</td><td>Ubah nama sesuai format (Bab 4.1), unggah ke folder sektornya</td></tr>
@@ -1055,7 +1059,7 @@
 
 <!-- ============================ LAMPIRAN ============================ -->
 <section class="chapter">
-  <h1>Lampiran: Glosarium</h1>
+  <h1 id="lampiran">Lampiran: Glosarium</h1>
   <table>
     <tr><th style="width:26%">Istilah</th><th>Arti</th></tr>
     <tr><td>EBT</td><td>Energi baru terbarukan (PLTA, PLTM, PLTMH, PLTP, PLTS, PLTB, PLTBm).</td></tr>
