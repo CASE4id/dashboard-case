@@ -64,6 +64,15 @@
   .check li { padding-left: 8mm; position: relative; }
   .check li::before { content: ""; position: absolute; left: 0; top: .6mm; width: 4.5mm; height: 4.5mm; border: 1.5px solid var(--navy); border-radius: 3px; }
   .fill { display: inline-block; min-width: 55mm; border-bottom: 1px solid #9aa5b1; }
+  /* Contoh isi Excel (ilustrasi) */
+  table.xl { width: 100%; border: 1px solid #c8ced8; font-size: 9pt; }
+  table.xl th { background: #eef1f5; color: #5b6b82; font-weight: 600; border: 1px solid #c8ced8; text-align: left; padding: 1mm 2mm; }
+  table.xl td { border: 1px solid #dde2ea; padding: 1mm 2mm; background: #fff !important; }
+  table.xl td.rn, table.xl th.rn { background: #eef1f5 !important; color: #8a98ad; text-align: center; width: 7mm; }
+  table.xl td.r { text-align: right; }
+  table.xl td.isi { background: #fff7d6 !important; }
+  .check.tight li { margin-bottom: 1.5mm; font-size: 10.5pt; }
+  pre.code { background: #f4f6fa; border: 1px solid var(--line); border-radius: 6px; padding: 3mm 4mm; font-size: 8.5pt; line-height: 1.45; white-space: pre-wrap; page-break-inside: avoid; }
 </style>
 </head>
 <body>
@@ -74,13 +83,13 @@
   <div>
     <div style="font-size:12pt;letter-spacing:.2em;opacity:.9;margin-bottom:4mm">BUKU PANDUAN</div>
     <h1>DASHBOARD <span>PraKTIk</span></h1>
-    <div class="sub">Pengoperasian, Pembaruan Data, dan Pengelolaan GitHub</div>
+    <div class="sub">Panduan Umum dan Teknis: Pengoperasian, Pembaruan Data, Data per Provinsi, dan Pengelolaan GitHub</div>
     <div class="sectors" style="margin-top:8mm"><span>Ketenagalistrikan</span><span>Transmisi Gas</span><span>Kedirgantaraan</span></div>
   </div>
   <div class="meta">
     Alamat dashboard: <b style="color:#fff">case4id.github.io/dashboard-case</b><br>
     Repositori: <b style="color:#fff">github.com/CASE4id/dashboard-case</b><br>
-    Versi 1.0 · November 2026
+    Versi 2.0 · Desember 2026 (menggantikan Buku Panduan v1.0 dan Panduan Menambah Data per Provinsi)
   </div>
 </section>
 
@@ -91,33 +100,41 @@
     <li>1. Mengenal Dashboard PraKTIk</li>
     <li>2. Menggunakan Dashboard</li>
     <li class="s">2.1 Bagian atas: sektor, bahasa, filter, tab</li>
-    <li class="s">2.2 Sektor Ketenagalistrikan</li>
-    <li class="s">2.3 Sektor Transmisi Gas</li>
-    <li class="s">2.4 Sektor Kedirgantaraan</li>
-    <li class="s">2.5 Bahasa Inggris, tautan, ponsel, dan bagian bawah</li>
+    <li class="s">2.2 Sektor Ketenagalistrikan: Ringkasan, Pembangkitan, Jaringan</li>
+    <li class="s">2.3 Tab Analisis: antar wilayah, antar tahun, dua indikator</li>
+    <li class="s">2.4 Cakupan Provinsi dan unduhan</li>
+    <li class="s">2.5 Sektor Transmisi Gas</li>
+    <li class="s">2.6 Sektor Kedirgantaraan</li>
+    <li class="s">2.7 Bahasa Inggris, tautan, ponsel, dan bagian bawah</li>
     <li>3. Cara Kerja Situs</li>
-    <li>4. Memperbarui Data (rutin tahunan)</li>
+    <li>4. Memperbarui Data Tahunan (Statistik PLN, Gas, Udara)</li>
     <li class="s">4.1 Menyiapkan file Excel per sektor</li>
     <li class="s">4.2 Memeriksa file di halaman Cek Data</li>
     <li class="s">4.3 Mengunggah ke GitHub</li>
     <li class="s">4.4 Memeriksa hasil dan mengembalikan versi lama</li>
     <li class="s">4.5 Cara otomatis dari PDF (Ketenagalistrikan)</li>
-    <li class="s">4.6 Menambah data per provinsi</li>
-    <li>5. GitHub untuk Akun Proyek</li>
-    <li class="s">5.1 Istilah penting</li>
-    <li class="s">5.2 Membuat akun proyek dan mengamankannya</li>
-    <li class="s">5.3 Menjadikan akun proyek pemilik (Owner) organisasi</li>
-    <li class="s">5.4 Mengundang dan mengeluarkan staf</li>
-    <li class="s">5.5 Pengaturan GitHub Pages</li>
-    <li class="s">5.6 Memantau publikasi (tab Actions)</li>
-    <li class="s">5.7 Menerima perubahan dari pihak teknis (pull request)</li>
-    <li>6. Pemecahan Masalah</li>
-    <li>7. Serah Terima</li>
-    <li>Lampiran: Glosarium</li>
+    <li class="s">4.6 Menambah atau menghapus kolom &amp; indikator PLN</li>
+    <li>5. Data per Provinsi: Menambah, Memperbarui, Menghapus</li>
+    <li class="s">5.1 Sebelum mulai</li>
+    <li class="s">5.2–5.9 Langkah 1–8: dari file sumber sampai tampil di dashboard</li>
+    <li class="s">5.10 Setelah itu: tahun berikutnya, mengganti data</li>
+    <li class="s">5.11 Menghapus atau menyembunyikan data</li>
+    <li>6. GitHub untuk Akun Proyek</li>
+    <li class="s">6.1 Istilah penting</li>
+    <li class="s">6.2 Membuat akun proyek dan mengamankannya</li>
+    <li class="s">6.3 Menjadikan akun proyek pemilik (Owner) organisasi</li>
+    <li class="s">6.4 Mengundang dan mengeluarkan staf</li>
+    <li class="s">6.5 Pengaturan GitHub Pages</li>
+    <li class="s">6.6 Memantau publikasi (tab Actions)</li>
+    <li class="s">6.7 Menerima perubahan dari pihak teknis (pull request)</li>
+    <li>7. Pemecahan Masalah</li>
+    <li>8. Serah Terima</li>
+    <li>Lampiran A: Lembar Ringkas (daftar centang)</li>
+    <li>Lampiran B: Glosarium</li>
   </ul>
   <div class="box tip"><b>Cara membaca buku ini</b>
-    Bagian 1–2 untuk semua pengguna. Bagian 4 untuk petugas pembaruan data (sekali setahun per sektor). Bagian 5 untuk admin
-    yang memegang akun proyek GitHub. Lingkaran merah bernomor pada gambar dijelaskan oleh daftar bernomor di bawahnya.
+    <b>Umum</b>: Bab 1–3 untuk semua pengguna. <b>Teknis</b>: Bab 4 untuk petugas pembaruan data tahunan, Bab 5 untuk
+    petugas yang menambah, memperbarui, atau menghapus data per provinsi, Bab 6 untuk admin yang memegang akun proyek GitHub. Lingkaran merah bernomor pada gambar dijelaskan oleh daftar bernomor di bawahnya.
     Kotak abu-abu bergaris putus-putus adalah <b>jalur klik</b> di situs GitHub (ilustrasi, bukan tangkapan layar).</div>
 </section>
 
@@ -132,6 +149,7 @@
     <tr><td><b>Ketenagalistrikan</b></td><td>Statistik PLN (PT PLN (Persero))</td><td>2014–2025</td><td>Per unit PLN (UID/UIW, unit pembangkitan, transmisi), rincian provinsi di beberapa tabel, nasional</td></tr>
     <tr><td><b>Transmisi Gas</b></td><td>BPS, Statistik Gas (Survei Tahunan Perusahaan Gas)</td><td>2020–2024</td><td>Nasional</td></tr>
     <tr><td><b>Kedirgantaraan</b></td><td>BPS, Statistik Transportasi Udara</td><td>2020–2024</td><td>Nasional; per provinsi dan per bandara (2024)</td></tr>
+    <tr><td><b>Data per provinsi</b> (bagian dari Ketenagalistrikan)</td><td>BPS, kementerian, atau sumber lain; ditambahkan staf (Bab 5)</td><td>Sesuai data, termasuk target masa depan</td><td>Per provinsi; dapat dipasangkan dengan data PLN (Cakupan: Provinsi)</td></tr>
   </table>
   <table>
     <tr><th style="width:30%">Alamat</th><th>Kegunaan</th></tr>
@@ -153,15 +171,15 @@
   <ol class="callouts">
     <li><b>Pilihan sektor.</b> Klik Ketenagalistrikan, Transmisi Gas, atau Kedirgantaraan. Tombol kuning = sektor yang sedang dibuka. Data tiap sektor baru dimuat saat sektornya dibuka.</li>
     <li><b>Bahasa.</b> ID (Bahasa Indonesia) atau EN (English). Pilihan diingat browser.</li>
-    <li><b>Unit PLN / Wilayah</b> (hanya sektor Ketenagalistrikan). Pilih Indonesia, unit distribusi/wilayah, provinsi, unit pembangkitan, atau unit transmisi. Daftar hanya memuat unit yang punya data pada tahun terpilih.</li>
+    <li><b>Unit PLN / Wilayah</b> (hanya sektor Ketenagalistrikan). Pilih Indonesia, unit distribusi/wilayah, provinsi, unit pembangkitan, atau unit transmisi. Daftar hanya memuat unit yang punya data pada tahun terpilih. Untuk provinsi yang tidak dirinci PLN (mis. Aceh = UID Aceh), indikator seperti SAIDI, SAIFI, dan susut memakai nilai unit induknya, dengan catatan di kartu.</li>
     <li><b>Tahun.</b> Tahun data yang ditampilkan. Tahun terbaru menjadi tampilan awal.</li>
-    <li><b>Tab.</b> Halaman-halaman dalam sektor. Setiap sektor punya tab sendiri.</li>
+    <li><b>Tab.</b> Halaman-halaman dalam sektor. Ketenagalistrikan: Ringkasan, Pembangkitan, Jaringan &amp; Susut, <b>Analisis</b>, Data &amp; Unduh. Sektor lain punya tab sendiri.</li>
   </ol>
   <figure><img src="img/d_summary.png"><figcaption>Gambar 2.2 · Tab Ringkasan sektor Ketenagalistrikan (Indonesia, 2025).</figcaption></figure>
 </section>
 
 <section>
-  <h2>2.2 Sektor Ketenagalistrikan</h2>
+  <h2>2.2 Sektor Ketenagalistrikan: Ringkasan, Pembangkitan, Jaringan</h2>
   <h3>Tab Ringkasan: kartu indikator</h3>
   <figure><img src="img/d_kpi.png"><figcaption>Gambar 2.3 · Kartu indikator untuk UID Aceh, 2025.</figcaption></figure>
   <ol class="callouts">
@@ -179,35 +197,50 @@
 </section>
 
 <section>
-  <h3>Tab Perbandingan: peringkat semua unit</h3>
-  <figure><img src="img/d_compare.png"><figcaption>Gambar 2.5 · Peringkat rasio elektrifikasi per unit, 2025.</figcaption></figure>
+  <h2>2.3 Tab Analisis: antar wilayah, antar tahun, dua indikator</h2>
+  <p>Tab <b>Analisis</b> punya tiga mode, dipilih dengan tombol di atasnya. Mode <b>Antar wilayah</b> menggantikan tab Perbandingan
+  pada versi sebelumnya (tautan lama otomatis diarahkan ke sini). Ketiga mode memakai pilihan <b>Cakupan</b>: <i>Unit Induk Distribusi/Wilayah</i>
+  (data PLN per unit) atau <i>Provinsi</i> (data PLN per provinsi ditambah data per provinsi lain, lihat 2.4).</p>
+  <h3>Antar wilayah: peringkat semua unit atau provinsi</h3>
+  <figure><img src="img/d_region.png"><figcaption>Gambar 2.5 · Analisis → Antar wilayah: peringkat rasio elektrifikasi per unit, 2025 (UID Aceh terpilih).</figcaption></figure>
   <ol class="callouts">
+    <li><b>Mode analisis</b>: Antar wilayah, Antar tahun, atau Dua indikator.</li>
     <li><b>Indikator</b> yang dibandingkan.</li>
+    <li><b>Indikator kedua (opsional)</b>: tampil sebagai batang kedua di samping batang pertama (lihat halaman berikut).</li>
     <li><b>Cakupan:</b> unit induk distribusi/wilayah, atau provinsi.</li>
-    <li><b>Grafik peringkat.</b> Hijau = lebih baik dari nasional, merah = lebih buruk, kuning = unit yang sedang dipilih. Garis putus-putus = nilai nasional. <b>Klik sebuah batang</b> untuk membuka profil unit tersebut.</li>
+    <li><b>Urutkan menurut</b> indikator pertama, indikator kedua, atau <b>kode BPS provinsi</b> (Cakupan Provinsi) / urutan Statistik PLN (Cakupan Unit).</li>
+    <li><b>Arah</b> urutan: terbesar atau terkecil dulu. Bawaannya mengikuti arah baik indikator (mis. SAIDI: terkecil dulu).</li>
+    <li><b>Unduh PNG</b>: gambar grafik beserta judul, cakupan, catatan, dan sumber.</li>
+    <li><b>Grafik peringkat.</b> Hijau = lebih baik dari nasional, merah = lebih buruk, kuning = unit terpilih. Garis putus-putus = nilai nasional. <b>Klik batang</b> untuk membuka profil unit.</li>
   </ol>
+</section>
+
+<section>
+  <h3>Antar wilayah dengan dua indikator</h3>
+  <figure><img src="img/d_region2.png"><figcaption>Gambar 2.6 · Jumlah desa (biru) dan desa dengan rumah tidak berlistrik (oranye) per provinsi, 2025, diurutkan menurut kode BPS.</figcaption></figure>
+  <ol class="callouts">
+    <li><b>Indikator kedua</b> dipilih: setiap provinsi kini punya dua batang.</li>
+    <li><b>Urutan</b> menurut kode BPS (Aceh = 11, Sumatera Utara = 12, …) memudahkan membaca provinsi dalam urutan baku.</li>
+    <li><b>Grafik</b>. Jika kedua indikator bersatuan sama (mis. desa), keduanya memakai satu sumbu. Jika satuannya berbeda
+      (mis. desa dan %), indikator kedua memakai <b>sumbu atas</b> dan legenda menyebut sumbunya.</li>
+  </ol>
+  <p>Dengan dua indikator, nilai Indonesia untuk keduanya tertulis di atas grafik, dan <b>Tabel angka</b> (klik untuk membuka) di bawah grafik
+  memuat kedua nilai per wilayah dalam urutan yang sama. Tampilan <b>komposisi 100%</b> (untuk data per provinsi dengan <i>komposisi = ya</i>)
+  hanya untuk satu kelompok data, sehingga indikator kedua tidak tersedia di tampilan itu.</p>
+  <div class="box tip"><b>Mengapa maksimal dua indikator?</b>
+    Grafik batang mendatar dengan 38 provinsi sudah memuat 76 batang untuk dua indikator. Indikator ketiga membuat batang terlalu tipis dan
+    memerlukan sumbu ketiga bila satuannya berbeda. Untuk membandingkan lebih banyak indikator, gunakan <b>Antar tahun</b> (hingga lima
+    indikator) atau unduh Excel data per provinsi (2.4). Untuk perbandingan yang adil antarprovinsi, pertimbangkan indikator persentase
+    (mis. <i>Desa dengan rumah tidak berlistrik (% dari Jumlah desa)</i>) daripada dua angka jumlah.</div>
   <div class="box tip"><b>Peta</b>
     Di bawah grafik terdapat tempat untuk peta. Peta akan diaktifkan setelah data batas wilayah (GeoJSON) tersedia.</div>
 </section>
 
 <section>
-  <h3>Tab Analisis: dua indikator</h3>
-  <figure><img src="img/d_scatter.png"><figcaption>Gambar 2.6 · Hubungan rasio elektrifikasi dan konsumsi rumah tangga, dengan pergerakan sejak 2016.</figcaption></figure>
-  <ol class="callouts">
-    <li><b>Mode analisis:</b> <i>Dua indikator</i> (gambar ini) atau <i>Antar tahun</i> (halaman berikut).</li>
-    <li><b>Sumbu X</b> (mendatar): indikator pertama.</li>
-    <li><b>Sumbu Y</b> (tegak): indikator kedua. Setiap titik = satu unit. Klik titik untuk membuka profil unit.</li>
-    <li><b>Pergerakan sejak:</b> pilih tahun lama untuk melihat panah dari posisi tahun itu ke tahun terpilih.</li>
-    <li><b>Pilihan tampilan:</b> garis tren dan skala logaritmik (berguna untuk angka yang sangat timpang, mis. kapasitas).</li>
-    <li><b>Korelasi (r)</b> beserta penjelasan kekuatannya. Korelasi bukan sebab-akibat; dengan sekitar 20 titik, gunakan sebagai petunjuk awal.</li>
-  </ol>
-</section>
-
-<section>
-  <h3>Tab Analisis: antar tahun</h3>
+  <h3>Antar tahun: tren dan perubahan</h3>
   <figure><img src="img/d_years.png"><figcaption>Gambar 2.7 · Tren rasio elektrifikasi UIW Nusa Tenggara Timur dan perubahan semua unit.</figcaption></figure>
   <ol class="callouts">
-    <li><b>Indikator</b> yang dianalisis.</li>
+    <li><b>Indikator utama</b> yang dianalisis.</li>
     <li><b>Dari tahun</b> dan</li>
     <li><b>Sampai tahun</b> untuk grafik perubahan.</li>
     <li><b>Tren</b> unit terpilih (garis biru) dibandingkan nasional (garis putus-putus) untuk semua tahun.</li>
@@ -221,8 +254,72 @@
 </section>
 
 <section>
+  <h3>Antar tahun dengan beberapa indikator dan sumbu kanan</h3>
+  <figure><img src="img/d_multi.png"><figcaption>Gambar 2.9 · Target dan realisasi SPKLU (sumbu kiri) dengan rasio elektrifikasi (sumbu kanan), Indonesia, 2014–2030.</figcaption></figure>
+  <ol class="callouts">
+    <li><b>Indikator di grafik tren</b>: label berwarna sesuai garisnya. Indikator pertama (utama) dipilih di menu Indikator; klik <b>×</b> untuk menghapus indikator tambahan.</li>
+    <li><b>Tambah indikator</b>: hingga <b>lima</b> indikator dalam satu grafik, dari data PLN maupun data per provinsi.</li>
+    <li><b>Sumbu kanan</b>: satu indikator dapat digambar terhadap sumbu kanan (garis putus-putus), berguna bila satuannya berbeda jauh (mis. unit dan %).</li>
+    <li><b>Grafik tren</b>. Sumbu waktu mencakup semua tahun dari indikator terpilih; indikator dengan satu tahun data tampil sebagai satu titik.</li>
+    <li><b>Unduh PNG</b> grafik.</li>
+  </ol>
+  <p>Semua garis mengikuti pilihan <b>Unit PLN / Wilayah</b> di atas (Indonesia, unit, atau provinsi yang memuat unit terpilih). Grafik perubahan
+  di bawahnya tetap untuk indikator utama saja. Jika sumbu kiri memuat satuan berbeda, dashboard menyarankan memindahkan salah satunya ke sumbu kanan.</p>
+</section>
+
+<section>
+  <h3>Dua indikator: hubungan antarindikator</h3>
+  <figure><img src="img/d_scatter.png"><figcaption>Gambar 2.10 · Hubungan rasio elektrifikasi dan konsumsi rumah tangga, dengan pergerakan sejak 2016.</figcaption></figure>
+  <ol class="callouts">
+    <li><b>Mode analisis.</b></li>
+    <li><b>Sumbu X</b> (mendatar): indikator pertama.</li>
+    <li><b>Sumbu Y</b> (tegak): indikator kedua. Setiap titik = satu unit (atau provinsi). Klik titik untuk membuka profil unit.</li>
+    <li><b>Pergerakan sejak:</b> pilih tahun lama untuk melihat panah dari posisi tahun itu ke tahun terpilih.</li>
+    <li><b>Pilihan tampilan:</b> garis tren dan skala logaritmik (berguna untuk angka yang sangat timpang, mis. kapasitas).</li>
+    <li><b>Korelasi (r)</b> beserta penjelasan kekuatannya. Korelasi bukan sebab-akibat; dengan sekitar 20 titik, gunakan sebagai petunjuk awal.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>2.4 Cakupan Provinsi dan unduhan</h2>
+  <p>Dengan <b>Cakupan: Provinsi</b>, data PLN memakai rincian provinsi dari Statistik PLN, dan <b>data per provinsi</b> yang ditambahkan staf
+  (Bab 5, mis. desa berlistrik, SPKLU) ikut muncul di pilihan indikator, di kelompok <i>Data per provinsi: (judul data)</i>.
+  Keduanya dapat dipasangkan, seperti contoh di bawah.</p>
+  <figure><img src="img/d_provxy.png"><figcaption>Gambar 2.11 · Dua indikator, Cakupan Provinsi: rasio elektrifikasi PLN (X) dan persentase desa dengan rumah tidak berlistrik (Y), 2025.</figcaption></figure>
+  <ol class="callouts">
+    <li><b>Indikator PLN.</b></li>
+    <li><b>Indikator data per provinsi</b> (di sini sebagai persentase terhadap <i>Jumlah desa</i>, karena file data mengisi <i>penyebut</i>).</li>
+    <li><b>Cakupan: Provinsi.</b></li>
+    <li><b>Catatan</b> otomatis: tahun yang dipakai, cara menghitung nilai Indonesia, provinsi gabungan, dan catatan wilayah layanan PLN.</li>
+  </ol>
+</section>
+
+<section>
+  <h3>Aturan Cakupan Provinsi</h3>
+  <table>
+    <tr><th style="width:30%">Hal</th><th>Aturan</th></tr>
+    <tr><td><b>Provinsi gabungan</b></td><td>Unit PLN yang mencakup beberapa provinsi tanpa rincian ditampilkan sebagai satu wilayah gabungan, mis.
+      <i>Kalimantan Timur + Kalimantan Utara</i>. Jika dua data berbeda rincian (mis. 34 dan 38 provinsi), dashboard menyamakannya otomatis
+      (mis. provinsi baru di Papua digabung).</td></tr>
+    <tr><td><b>Nilai Indonesia</b></td><td>Untuk data per provinsi berupa <b>jumlah</b> (desa, unit, …): <b>jumlah seluruh provinsi</b>
+      (dari bawah ke atas), walaupun sumber menulis angka nasional sendiri. Untuk <b>rasio/persen</b>: baris <i>Indonesia</i> di file, jika ada.</td></tr>
+    <tr><td><b>Tahun</b></td><td>Pilihan Tahun memuat semua tahun data per provinsi, termasuk target masa depan (mis. 2030). Indikator PLN pada
+      tahun yang belum ada datanya memakai tahun PLN terakhir, dan data per provinsi tanpa data tahun itu memakai tahun terakhir sebelumnya;
+      keduanya disebut di catatan bawah grafik. Di tab lain dan Cakupan Unit, pilihan tahun mengikuti data PLN.</td></tr>
+    <tr><td><b>Cakupan Unit</b></td><td>Data per provinsi tidak ditampilkan (muncul pesan untuk memilih Cakupan: Provinsi).</td></tr>
+  </table>
+  <h3>Mengunduh grafik dan data</h3>
+  <ul>
+    <li><b>Unduh PNG</b> (di atas setiap grafik Analisis): gambar resolusi tinggi dengan judul, keterangan, catatan, sumber, dan tanggal unduh; siap ditempel ke bahan paparan.</li>
+    <li><b>Unduh Excel: semua indikator per provinsi</b> (Analisis → Antar wilayah dengan Cakupan Provinsi, dan tab Data &amp; Unduh): satu file berisi
+      semua indikator PLN dan data per provinsi untuk semua tahun, dengan <b>kode dan nama provinsi baku BPS</b>.</li>
+  </ul>
+  <figure><img src="img/d_xlsx.png"><figcaption>Gambar 2.12 · Tombol unduh Excel data per provinsi di tab Data &amp; Unduh.</figcaption></figure>
+</section>
+
+<section>
   <h3>Tab Data &amp; Unduh</h3>
-  <figure><img src="img/d_data.png"><figcaption>Gambar 2.9 · Tabel data dan tombol unduh.</figcaption></figure>
+  <figure><img src="img/d_data.png"><figcaption>Gambar 2.13 · Tabel data dan tombol unduh.</figcaption></figure>
   <ol class="callouts">
     <li><b>Tabel</b> yang ditampilkan (T01–T30, sesuai nomor tabel Statistik PLN).</li>
     <li><b>Unduh CSV</b>: tabel yang sedang ditampilkan, untuk tahun terpilih.</li>
@@ -231,8 +328,8 @@
   <p>Teks kecil di bawah nama unit adalah nama unit sebagaimana tertulis di laporan tahun itu (nama unit PLN sering berganti).
   Tanda <b style="color:var(--bad)">*</b> menandai nilai yang dihitung, bukan dipublikasikan.</p>
 
-  <h2>2.3 Sektor Transmisi Gas</h2>
-  <figure><img src="img/g_summary.png"><figcaption>Gambar 2.10 · Ringkasan sektor Transmisi Gas, 2024.</figcaption></figure>
+  <h2>2.5 Sektor Transmisi Gas</h2>
+  <figure><img src="img/g_summary.png"><figcaption>Gambar 2.14 · Ringkasan sektor Transmisi Gas, 2024.</figcaption></figure>
 </section>
 
 <section>
@@ -245,12 +342,12 @@
     <tr><td><b>Data &amp; Unduh</b></td><td>Tabel G01–G10 (kategori × tahun), unduh CSV dan Excel, beserta catatan data.</td></tr>
   </table>
   <p>Label kuning <b>sementara</b> pada kartu menandakan angka yang masih bersifat sementara menurut BPS.</p>
-  <figure><img src="img/g_trend.png"><figcaption>Gambar 2.11 · Tab Tren &amp; Analisis: (1) pilihan deret data, (2) ringkasan pertumbuhan.</figcaption></figure>
+  <figure><img src="img/g_trend.png"><figcaption>Gambar 2.15 · Tab Tren &amp; Analisis: (1) pilihan deret data, (2) ringkasan pertumbuhan.</figcaption></figure>
 </section>
 
 <section>
-  <h2>2.4 Sektor Kedirgantaraan</h2>
-  <figure><img src="img/u_summary.png"><figcaption>Gambar 2.12 · Ringkasan sektor Kedirgantaraan (transportasi udara), 2024.</figcaption></figure>
+  <h2>2.6 Sektor Kedirgantaraan</h2>
+  <figure><img src="img/u_summary.png"><figcaption>Gambar 2.16 · Ringkasan sektor Kedirgantaraan (transportasi udara), 2024.</figcaption></figure>
   <table>
     <tr><th style="width:28%">Tab</th><th>Isi</th></tr>
     <tr><td><b>Ringkasan</b></td><td>Penumpang berangkat (domestik, internasional), pergerakan pesawat, kargo, faktor muatan, armada; grafik 2020–2024.</td></tr>
@@ -258,24 +355,25 @@
     <tr><td><b>Tren &amp; Analisis</b></td><td>Seperti sektor gas: pilih satu deret data.</td></tr>
     <tr><td><b>Data &amp; Unduh</b></td><td>Tabel A01–A06 sesuai sumber, unduh CSV dan Excel.</td></tr>
   </table>
-  <figure><img src="img/u_search.png"><figcaption>Gambar 2.13 · Daftar bandara: (1) kotak pencarian (contoh: "Bali"), (2) jumlah bandara yang ditemukan. Peringkat provinsi di atasnya dapat diubah ukurannya (penumpang, pergerakan pesawat, kargo).</figcaption></figure>
+  <figure><img src="img/u_search.png"><figcaption>Gambar 2.17 · Daftar bandara: (1) kotak pencarian (contoh: "Bali"), (2) jumlah bandara yang ditemukan. Peringkat provinsi di atasnya dapat diubah ukurannya (penumpang, pergerakan pesawat, kargo).</figcaption></figure>
 </section>
 
 <section>
-  <h2>2.5 Bahasa Inggris, tautan, ponsel, dan bagian bawah</h2>
+  <h2>2.7 Bahasa Inggris, tautan, ponsel, dan bagian bawah</h2>
   <div class="grid2">
-    <figure><img src="img/d_english.png"><figcaption>Gambar 2.14 · Tampilan bahasa Inggris (tombol EN).</figcaption></figure>
+    <figure><img src="img/d_english.png"><figcaption>Gambar 2.18 · Tampilan bahasa Inggris (tombol EN).</figcaption></figure>
     <figure class="avoid"><img src="img/d_phone.png" style="width:55%;margin:0 auto"><figcaption style="text-align:center">Gambar 2.15 · Tampilan di ponsel.</figcaption></figure>
   </div>
   <h3>Membagikan tampilan sebagai tautan</h3>
   <p>Alamat di browser selalu menyimpan tampilan yang sedang dibuka (sektor, tab, unit, tahun, bahasa). Salin alamat itu
-  untuk membagikan tampilan yang sama persis, misalnya:<br><code>case4id.github.io/dashboard-case/#tab=compare&amp;unit=uid_aceh&amp;year=2025</code></p>
+  untuk membagikan tampilan yang sama persis, misalnya:<br><code>case4id.github.io/dashboard-case/#tab=analysis&amp;amode=region&amp;unit=uid_aceh&amp;year=2025</code><br>
+  Pilihan analisis (indikator, indikator tambahan, sumbu kanan, urutan) ikut tersimpan di alamat.</p>
   <h3>Bagian bawah (footer)</h3>
-  <figure><img src="img/d_footer.png"><figcaption>Gambar 2.16 · Bagian bawah halaman.</figcaption></figure>
+  <figure><img src="img/d_footer.png"><figcaption>Gambar 2.19 · Bagian bawah halaman.</figcaption></figure>
   <ol class="callouts">
     <li><b>Sumber data</b> sektor yang sedang dibuka.</li>
     <li><b>Tahun data tersedia.</b></li>
-    <li><b>Tautan untuk staf:</b> panduan pembaruan data dan halaman Cek Data.</li>
+    <li><b>Tautan untuk staf:</b> buku panduan ini (PDF) dan halaman Cek Data. Halaman Cek Data punya tombol <b>← Kembali ke dashboard</b> di kanan atas.</li>
   </ol>
 </section>
 
@@ -293,7 +391,10 @@
     <tr><td><code>data/listrik/</code></td><td>Statistik PLN, <b>satu file per tahun</b>: <code>statistik-pln-2014.xlsx</code> … <code>statistik-pln-2025.xlsx</code></td><td>Petugas data</td></tr>
     <tr><td><code>data/gas/</code></td><td>Statistik Gas, <b>satu file berisi semua tahun</b>: <code>statistik-gas-2024.xlsx</code></td><td>Petugas data</td></tr>
     <tr><td><code>data/udara/</code></td><td>Statistik Transportasi Udara, satu file berisi semua tahun: <code>statistik-udara-2024.xlsx</code></td><td>Petugas data</td></tr>
-    <tr><td><code>PANDUAN-UPDATE-DATA.md</code></td><td>Panduan singkat pembaruan data (versi teks dari Bab 4)</td><td>Admin</td></tr>
+    <tr><td><code>data/provinsi/</code></td><td>Data per provinsi (satu file per kelompok data) dan <code>daftar-indikator.xlsx</code> (file yang ditampilkan)</td><td>Petugas data (Bab 5)</td></tr>
+    <tr><td><code>data/referensi/</code></td><td>Nama dan kode provinsi BPS, pemetaan unit PLN ke provinsi, templat data per provinsi</td><td>Admin (jarang)</td></tr>
+    <tr><td><code>docs/</code></td><td>Buku panduan ini (PDF) dan sumbernya</td><td>Pihak teknis</td></tr>
+    <tr><td><code>PANDUAN-UPDATE-DATA.md</code></td><td>Panduan singkat pembaruan data (versi teks dari Bab 4–5)</td><td>Admin</td></tr>
     <tr><td><code>assets/js/config.js</code></td><td>Pengaturan: indikator, teks sumber, kontak, daftar kolom</td><td>Admin (hati-hati)</td></tr>
     <tr><td><code>index.html</code>, <code>cek-data.html</code>, <code>assets/</code> lainnya</td><td>Kode tampilan</td><td>Pihak teknis</td></tr>
     <tr><td><code>README.md</code></td><td>Dokumentasi teknis (bahasa Inggris)</td><td>Pihak teknis</td></tr>
@@ -307,9 +408,9 @@
 
 <!-- ============================ BAB 4 ============================ -->
 <section class="chapter">
-  <h1><span class="num">4</span>Memperbarui Data</h1>
+  <h1><span class="num">4</span>Memperbarui Data Tahunan</h1>
   <p>Pembaruan dilakukan sekali setahun per sektor, setelah publikasi sumber terbit. Waktu yang dibutuhkan ±30–60 menit.
-  Yang diperlukan: Microsoft Excel, browser (Chrome/Edge), dan akun GitHub yang sudah diundang (Bab 5.4).
+  Yang diperlukan: Microsoft Excel, browser (Chrome/Edge), dan akun GitHub yang sudah diundang (Bab 6.4).
   <b>Tidak perlu kemampuan pemrograman.</b></p>
   <h2>4.1 Menyiapkan file Excel per sektor</h2>
   <p>Prinsip untuk semua sektor: <b>salin file terakhir, ganti namanya, lalu perbarui isinya.</b> File terakhir dapat diunduh dari dashboard
@@ -382,7 +483,7 @@
 
   <h2>4.4 Memeriksa hasil dan mengembalikan versi lama</h2>
   <ol class="steps">
-    <li>Tunggu 1–3 menit. Status penerbitan terlihat di tab <b>Actions</b> repositori (Bab 5.6): centang hijau = selesai.</li>
+    <li>Tunggu 1–3 menit. Status penerbitan terlihat di tab <b>Actions</b> repositori (Bab 6.6): centang hijau = selesai.</li>
     <li>Buka dashboard, pilih sektornya, tekan <b>Ctrl + F5</b>. Browser kadang menampilkan versi lama hingga ±10 menit; untuk memastikan,
     buka di jendela <b>incognito</b> (<b>Ctrl + Shift + N</b>).</li>
     <li>Pastikan tahun baru muncul di pilihan Tahun, lalu <b>bandingkan beberapa angka</b> (terutama angka nasional) dengan publikasi.</li>
@@ -417,19 +518,420 @@
 </section>
 
 <section>
-  <h2>4.6 Menambah data per provinsi</h2>
-  <p>Data sederhana per provinsi (mis. desa menurut status penerangan listrik) tampil di tab <b>Provinsi</b> sektor Ketenagalistrikan.
-  Langkahnya: susun empat kolom (Tahun, Provinsi, Indikator, Nilai) → Cek Data → <b>Unduh versi rapi</b> → lengkapi sheet info dan indikator →
-  unggah ke <code>data/provinsi/</code> → tambahkan satu baris di <code>daftar-indikator.xlsx</code>. Panduan lengkap bergambar:
-  <b>Panduan Menambah Data per Provinsi</b> (<code>docs/Panduan-Menambah-Data-Provinsi.pdf</code>).</p>
+  <h2>4.6 Menambah atau menghapus kolom &amp; indikator PLN</h2>
+  <p>Bagian ini untuk perubahan <b>isi</b> data Statistik PLN (bukan pembaruan tahunan biasa). Sebagian memerlukan pengeditan
+  <code>assets/js/config.js</code>; lakukan dengan hati-hati, atau minta bantuan teknis. Data per provinsi dari sumber lain <b>tidak</b>
+  memerlukan pengeditan kode; lihat Bab 5.</p>
+  <table>
+    <tr><th style="width:27%">Perubahan</th><th style="width:25%">Di Excel</th><th style="width:28%">Di <code>config.js</code></th><th>Hasil</th></tr>
+    <tr><td>Kolom baru, cukup tampil di tabel</td><td>Tambah kolom + baris di <code>data_dictionary</code></td><td>Tidak perlu</td><td>Tab Data &amp; Unduh</td></tr>
+    <tr><td>Kolom baru dijadikan indikator</td><td>Seperti di atas</td><td>Tambah entri di <code>INDICATORS</code> (contoh A)</td><td>Semua mode Analisis</td></tr>
+    <tr><td>Indikator hasil hitungan (rasio, porsi)</td><td>Tidak perlu jika kolomnya ada</td><td>Tambah entri dengan rumus (contoh B)</td><td>Semua mode Analisis</td></tr>
+    <tr><td>Indikator sebagai kartu di Ringkasan</td><td>—</td><td>Tambah <code>key</code>-nya di <code>SUMMARY_CARDS</code></td><td>Kartu di Ringkasan</td></tr>
+    <tr><td>Menghapus kolom</td><td>Hapus kolom (file tahun baru saja)</td><td>Hapus dari <code>DATA_SCHEMA</code>; jika dipakai indikator, hapus entrinya</td><td>Kolom hilang</td></tr>
+    <tr><td>Tabel (sheet) baru, mis. <code>t35</code></td><td>Tambah sheet + baris <code>data_dictionary</code></td><td>Tambah ke <code>sheets</code> dan <code>DATA_SCHEMA</code></td><td>Tab Data &amp; Unduh</td></tr>
+    <tr><td>Grafik atau tab baru</td><td>—</td><td colspan="2">Perlu bantuan teknis (<code>app.js</code>)</td></tr>
+  </table>
+  <p>Cek Data membantu: kolom baru muncul sebagai <i>catatan</i>; kolom yang hilang muncul sebagai <i>kesalahan</i> lengkap dengan nama indikator yang memakainya.</p>
+  <h3>Mengedit <code>config.js</code> di GitHub</h3>
+  <ol class="steps">
+    <li>Buka repositori → <b>assets</b> → <b>js</b> → <code>config.js</code> → ikon <b>pensil ✏️</b> (kanan atas).</li>
+    <li>Ubah teks sesuai contoh. <b>Perhatikan koma, tanda kutip, dan kurung</b>: satu tanda yang hilang dapat membuat dashboard kosong.</li>
+    <li><b>Commit changes…</b> → tulis keterangan → <b>Commit changes</b>. Tunggu 1–3 menit, buka dashboard (incognito), periksa semua tab.</li>
+    <li><b>Jika dashboard kosong/error</b>: <code>config.js</code> → <b>History</b> → buka versi sebelumnya → salin seluruh isinya → edit dengan pensil, tempel, <b>Commit changes</b>.</li>
+  </ol>
+</section>
+
+<section>
+  <h3>Contoh A · kolom dijadikan indikator</h3>
+  <p>Salin ke dalam daftar <code>window.INDICATORS = [ … ];</code>, tepat sebelum <code>];</code> penutupnya:</p>
+  <pre class="code">  {
+    key: "own_use_power_plant", table: "t02", column: "own_use_power_plant_pct",
+    id: "Pemakaian Sendiri Pembangkit", en: "Power Plant Own Use",
+    unit: "%", decimals: 2, better: "low",
+    note: { id: "Persentase energi yang dipakai sendiri oleh pembangkit.",
+            en: "Share of energy used by the power plants themselves." },
+  },</pre>
+  <table>
+    <tr><th style="width:26%">Isian</th><th>Arti</th></tr>
+    <tr><td><code>key</code></td><td>Kode unik, huruf kecil + garis bawah. Jangan diubah setelah dipakai (tautan yang dibagikan memakai kode ini).</td></tr>
+    <tr><td><code>table</code>, <code>column</code></td><td>Nama sheet dan judul kolom <b>persis</b> seperti di Excel.</td></tr>
+    <tr><td><code>id</code>, <code>en</code></td><td>Nama indikator (Indonesia, Inggris).</td></tr>
+    <tr><td><code>unit</code>, <code>decimals</code></td><td>Satuan (mis. <code>"%"</code>, <code>"MW"</code>) dan jumlah angka di belakang koma.</td></tr>
+    <tr><td><code>better</code></td><td><code>"high"</code> = makin tinggi makin baik, <code>"low"</code> = makin rendah makin baik, <code>null</code> = netral.</td></tr>
+    <tr><td><code>compareNational: false</code></td><td>Tambahkan jika nilai nasional tidak sebanding dengan unit (mis. total MW).</td></tr>
+  </table>
+  <h3>Contoh B · indikator hasil hitungan</h3>
+  <pre class="code">  {
+    key: "ipp_share", id: "Porsi IPP pada Kapasitas Terpasang", en: "IPP Share of Installed Capacity",
+    unit: "%", decimals: 1, better: null,
+    uses: ["t21.ipp_mw", "t21.total_mw"],
+    value: (db, u, y) => {
+      const r = db.row("t21", u, y);
+      if (!r || !r.total_mw) return null;
+      return ((r.ipp_mw || 0) / r.total_mw) * 100;
+    },
+  },</pre>
+  <p><code>uses</code> mencatat kolom yang dipakai rumus, agar Cek Data dapat menyebut indikator yang terdampak jika kolomnya hilang.</p>
+  <h3>Menghapus kolom atau indikator</h3>
+  <ol class="steps">
+    <li>Hapus kolom di file Excel tahun baru. File tahun lama <b>tidak perlu</b> diubah.</li>
+    <li>Di <code>config.js</code>, bagian <code>DATA_SCHEMA</code>: hapus nama kolom dari daftar sheet-nya.</li>
+    <li>Jika Cek Data menyebut kolom itu <i>dipakai indikator</i>, hapus juga blok indikatornya dari <code>INDICATORS</code> dan <code>key</code>-nya dari <code>SUMMARY_CARDS</code>.</li>
+    <li>Jika kolom dipakai grafik di tab Pembangkitan atau Jaringan &amp; Susut, bagian itu kosong untuk tahun baru; hubungi bantuan teknis bila perlu diganti.</li>
+  </ol>
+  <div class="box tip"><b>Definisi berubah antartahun</b>
+    Jika cara hitung atau cakupan indikator berubah, tambahkan keterangan di sheet <code>catatan</code> file Excel tahun itu agar pembaca tahu angkanya tidak sepenuhnya sebanding.</div>
 </section>
 
 <!-- ============================ BAB 5 ============================ -->
 <section class="chapter">
-  <h1><span class="num">5</span>GitHub untuk Akun Proyek</h1>
+  <h1><span class="num">5</span>Data per Provinsi: Menambah, Memperbarui, Menghapus</h1>
+  <p>Bab ini untuk petugas yang menambahkan data per provinsi dari sumber selain Statistik PLN (BPS, kementerian, dll.), misalnya desa menurut
+  sambungan listrik rumah tangga atau target dan realisasi SPKLU. Data ini <b>tidak memerlukan pengeditan kode</b>: cukup file Excel,
+  halaman Cek Data, dan GitHub.</p>
+  <h2>5.1 Sebelum mulai</h2>
+  <p>Panduan ini menuntun Anda menambahkan data baru per provinsi ke dashboard, dari file yang diunduh dari sumber (mis. BPS)
+  sampai tampil di dashboard (tab <b>Analisis</b>, Cakupan: Provinsi). Cara menyembunyikan atau menghapus data ada di <b>5.11</b>. Sebagai contoh dipakai data <b>jumlah desa menurut status penerangan listrik, 2024</b>.</p>
+  <h3>Yang Anda perlukan</h3>
+  <ul class="check">
+    <li>Microsoft Excel</li>
+    <li>Browser (Chrome atau Edge)</li>
+    <li>Akun GitHub yang sudah diundang ke organisasi CASE4id dengan akses <b>Write</b> (minta ke admin; lihat Bab 6.4)</li>
+    <li>File data dari sumbernya (mis. tabel Excel dari bps.go.id)</li>
+  </ul>
+  <h3>Gambaran alur</h3>
+  <div class="path"><div class="lbl">Delapan langkah</div>
+    <span class="k">1 Unduh data</span><span class="a">→</span><span class="k">2 Susun 4 kolom</span><span class="a">→</span><span class="k">3 Cek Data</span><span class="a">→</span><span class="k">4 Unduh versi rapi &amp; lengkapi</span><span class="a">→</span><span class="k">5 Cek ulang</span><span class="a">→</span><span class="k">6 Unggah file data</span><span class="a">→</span><span class="k">7 Daftarkan</span><span class="a">→</span><span class="k btn">8 Tampil di dashboard</span></div>
+  <h3>Istilah</h3>
+  <table>
+    <tr><th style="width:26%">Istilah</th><th>Arti</th></tr>
+    <tr><td><b>Indikator</b></td><td>Satu ukuran yang diamati, mis. "Desa berlistrik PLN". Satu file boleh berisi beberapa indikator.</td></tr>
+    <tr><td><b>Cek Data</b></td><td>Halaman untuk memeriksa file Excel sebelum diunggah: <code>case4id.github.io/dashboard-case/cek-data.html</code> (tautan <i>Cek Data</i> di bagian bawah dashboard). File tidak dikirim ke mana pun.</td></tr>
+    <tr><td><b>Versi rapi</b></td><td>File Excel siap pakai yang dibuat oleh Cek Data: sheet <code>info</code>, <code>indikator</code>, dan <code>data</code>.</td></tr>
+    <tr><td><b>Daftar data</b></td><td>File <code>data/provinsi/daftar-indikator.xlsx</code> berisi file mana saja yang ditampilkan di dashboard (tab Analisis, Cakupan: Provinsi).</td></tr>
+  </table>
+  <div class="box tip"><b>Aman dicoba</b>
+    Tidak ada yang tampil di dashboard sampai Langkah 7 (5.8) selesai, dan setiap file di GitHub menyimpan riwayatnya. Jika ada yang salah,
+    versi sebelumnya dapat dikembalikan (Bab 4.4).</div>
+</section>
+
+<!-- ============================ LANGKAH 1-2 ============================ -->
+<section>
+  <h2None>5.2 Langkah 1 · Unduh data dari sumbernya</h2>
+  <ol class="steps">
+    <li>Cari tabelnya di situs sumber, mis. <b>bps.go.id</b> → menu <b>Statistik</b> / <b>Tabel</b> → cari "desa listrik" → pilih tabel per provinsi.</li>
+    <li>Unduh dalam format <b>Excel</b> (.xlsx), bukan PDF.</li>
+    <li>Simpan file aslinya di folder kerja Anda <b>tanpa diubah</b>. Kerjakan langkah berikutnya pada <b>salinannya</b>.</li>
+  </ol>
+  <div class="box warn"><b>Pahami arti datanya dulu</b>
+    Baca judul tabel dan catatan kaki di file asli. Pada contoh ini, BPS mencatat desa menurut <i>keberadaan keluarga</i> pengguna listrik
+    PLN, non-PLN, dan bukan pengguna listrik. Satu desa dapat tercatat di lebih dari satu kategori. Hal ini penting di Langkah 4.</div>
+
+  <h2 style="margin-top:6mm">5.3 Langkah 2 · Susun data menjadi empat kolom</h2>
+  <p><b>Ini format standar untuk semua data per provinsi, dari sumber mana pun.</b> Tabel dari BPS, kementerian, atau PLN berbeda-beda
+  bentuknya, jadi selalu susun ulang ke empat kolom: <b>Tahun</b>, <b>Provinsi</b>, <b>Indikator</b>, <b>Nilai</b>.
+  Satu baris = satu tahun, satu provinsi, satu indikator. Contoh (awal file):</p>
+  <table class="xl">
+    <tr><th class="rn"></th><th>A</th><th>B</th><th>C</th><th>D</th></tr>
+    <tr><td class="rn">1</td><td><b>Tahun</b></td><td><b>Provinsi</b></td><td><b>Indikator</b></td><td><b>Nilai</b></td></tr>
+    <tr><td class="rn">2</td><td>2024</td><td>ACEH</td><td>Desa berlistrik PLN</td><td class="r">6508</td></tr>
+    <tr><td class="rn">3</td><td>2024</td><td>SUMATERA UTARA</td><td>Desa berlistrik PLN</td><td class="r">6000</td></tr>
+    <tr><td class="rn">40</td><td>2024</td><td>ACEH</td><td>Desa berlistrik Non-PLN</td><td class="r">171</td></tr>
+    <tr><td class="rn">115</td><td>2024</td><td>PAPUA PEGUNUNGAN</td><td>Desa tidak berlistrik</td><td class="r">2168</td></tr>
+  </table>
+  <table>
+    <tr><th style="width:50%">Tidak perlu khawatir ✓</th><th>Yang perlu diperhatikan ✗</th></tr>
+    <tr><td>Huruf besar/kecil dan penulisan provinsi (ACEH, "Kep. Riau", "DIY")</td><td>Jangan menggabungkan sel (merge cells)</td></tr>
+    <tr><td>Urutan baris</td><td>Kolom Nilai hanya berisi angka (kosongkan jika tidak ada data)</td></tr>
+    <tr><td>Baris INDONESIA (nasional) boleh ada</td><td>Nama indikator ditulis persis sama di setiap baris dan setiap tahun</td></tr>
+  </table>
+</section>
+
+<section class="chapter">
+  <h3>Dua cara menyusun ulang</h3>
+  <h3>Cara A · Salin-tempel (tabel kecil, mis. satu tahun, beberapa kategori)</h3>
+  <ol class="steps">
+    <li>Buat sheet baru dengan judul kolom <b>Tahun, Provinsi, Indikator, Nilai</b>.</li>
+    <li>Salin daftar 38 provinsi ke kolom B. Isi kolom A dengan tahunnya dan kolom C dengan nama indikator pertama (mis. "Desa berlistrik PLN").</li>
+    <li>Salin angka kategori pertama ke kolom D (<b>Paste Special → Values</b>, agar hanya angka yang tersalin).</li>
+    <li>Ulangi di bawahnya untuk kategori berikutnya: provinsi yang sama, nama indikator berikutnya, angkanya.</li>
+  </ol>
+  <h3>Cara B · Unpivot di Excel (tabel lebar: kategori atau tahun sebagai kolom)</h3>
+  <p>Excel dapat membalik tabel lebar menjadi daftar panjang secara otomatis dengan <b>Power Query</b> (Microsoft 365 / Excel 2016 ke atas).</p>
+  <table class="xl" style="width:70%">
+    <tr><th class="rn"></th><th>Provinsi</th><th>PLN</th><th>Non PLN</th><th>Tidak Ada</th></tr>
+    <tr><td class="rn">1</td><td>ACEH</td><td class="r">6508</td><td class="r">171</td><td class="r">562</td></tr>
+    <tr><td class="rn">2</td><td>SUMATERA UTARA</td><td class="r">6000</td><td class="r">715</td><td class="r">1790</td></tr>
+  </table>
+  <ol class="steps">
+    <li><b>Siapkan tabelnya:</b> hapus baris judul di atas tabel, sehingga baris pertama berisi judul kolom (Provinsi, lalu nama kategori atau tahun,
+      satu baris saja). Hapus baris catatan di bawah tabel. Jika ada sel yang digabung, pisahkan (<b>Merge &amp; Center → Unmerge</b>).</li>
+    <li>Klik salah satu sel tabel → menu <b>Data</b> → <b>From Table/Range</b> → centang <i>My table has headers</i> → <b>OK</b>. Jendela Power Query terbuka.</li>
+    <li>Klik judul kolom <b>Provinsi</b> → klik kanan → <b>Unpivot Other Columns</b>. Tabel berubah menjadi tiga kolom: Provinsi, <i>Attribute</i>, <i>Value</i>.</li>
+    <li>Ganti nama kolom (klik dua kali judulnya): <i>Attribute</i> → <b>Indikator</b> (atau <b>Tahun</b>, jika yang dibalik adalah kolom tahun), <i>Value</i> → <b>Nilai</b>.</li>
+    <li>Tambahkan kolom yang belum ada: <b>Add Column</b> → <b>Custom Column</b>, nama <b>Tahun</b>, isi rumus angka tahunnya, mis. <code>2024</code> (atau kolom <b>Indikator</b> berisi nama indikator, jika yang dibalik adalah tahun).</li>
+    <li><b>Home</b> → <b>Close &amp; Load</b>. Hasilnya muncul di sheet baru. Atur urutan kolom menjadi Tahun, Provinsi, Indikator, Nilai, lalu simpan.</li>
+  </ol>
+  <table class="xl" style="width:70%">
+    <tr><th class="rn"></th><th>Tahun</th><th>Provinsi</th><th>Indikator</th><th>Nilai</th></tr>
+    <tr><td class="rn">1</td><td>2024</td><td>ACEH</td><td>PLN</td><td class="r">6508</td></tr>
+    <tr><td class="rn">2</td><td>2024</td><td>ACEH</td><td>Non PLN</td><td class="r">171</td></tr>
+    <tr><td class="rn">3</td><td>2024</td><td>ACEH</td><td>Tidak Ada</td><td class="r">562</td></tr>
+  </table>
+  <div class="box tip"><b>Ganti nama indikator yang terlalu singkat</b>
+    Nama seperti "PLN" atau "Tidak Ada" kurang jelas di dashboard. Gunakan <b>Find &amp; Replace</b> (Ctrl + H) di kolom Indikator,
+    mis. "Tidak Ada" → "Desa dengan keluarga bukan pengguna listrik". Pakai nama yang sama untuk tahun-tahun berikutnya.</div>
+  <div class="box warn"><b>Cek Data juga dapat membaca beberapa tabel apa adanya, tetapi jangan diandalkan</b>
+    Untuk sebagian tabel BPS, Cek Data dapat membaca bentuk aslinya dan menyusunnya sendiri (versi rapi). Bentuk tabel dari sumber lain sangat beragam,
+    jadi format standar empat kolom tetap menjadi aturan. Jika Cek Data menyebut file "bukan susunan standar", periksa hasilnya dengan teliti
+    atau susun ulang dengan Cara A atau B.</div>
+</section>
+
+<!-- ============================ LANGKAH 3-4 ============================ -->
+<section class="chapter">
+  <h2None>5.4 Langkah 3 · Periksa di halaman Cek Data</h2>
+  <ol class="steps">
+    <li>Buka <b>Cek Data</b> (tautan di bagian bawah dashboard).</li>
+    <li>Seret file Anda ke kotak bergaris putus-putus, atau klik kotak itu lalu pilih file.</li>
+    <li>Baca hasilnya. Contoh untuk file desa berlistrik:</li>
+  </ol>
+  <figure><img src="img/p_c1_mentah.png"><figcaption>Gambar 5.1 · Hasil pemeriksaan file yang baru disusun. (1) Tombol <b>Unduh versi rapi</b>.</figcaption></figure>
+  <ul>
+    <li><b>✔ FORMAT DAPAT DIBACA</b>: file dapat diproses. Lanjut ke Langkah 4.</li>
+    <li><b>Catatan (kuning)</b>: hal untuk diperiksa, tidak menghalangi. Di sini: dua provinsi ditulis berbeda (otomatis diganti nama resmi),
+      sheet <code>info</code> belum ada, dan pertanyaan tentang <b>komposisi</b> (dijawab di Langkah 4).</li>
+    <li><b>✖ BELUM SIAP</b> (merah): perbaiki di Excel sesuai pesannya (sheet, baris, dan isi yang salah disebutkan), lalu periksa lagi.
+      Contoh pesan: provinsi "Jawa Barta" tidak dikenali, maksudnya <b>Jawa Barat</b>?</li>
+  </ul>
+
+  <h2 style="margin-top:8mm">5.5 Langkah 4 · Unduh versi rapi, lalu lengkapi</h2>
+  <ol class="steps">
+    <li>Klik <b>Unduh versi rapi</b> (gambar di 5.4, nomor 1). File baru tersimpan di folder Unduhan.</li>
+    <li>Ganti nama file menjadi nama pendek tanpa tahun, huruf kecil, dengan tanda hubung. Contoh: <code>desa-berlistrik.xlsx</code>.
+      Nama ini dipakai seterusnya; data tahun berikutnya ditambahkan ke file yang sama.</li>
+    <li>Buka file itu di Excel. Ada tiga sheet: <code>info</code>, <code>indikator</code>, <code>data</code>. Sheet <code>data</code> sudah rapi; <b>jangan diubah</b>.</li>
+    <li>Isi kolom <b>isian</b> di sheet <code>info</code> dan kolom kosong di sheet <code>indikator</code>, seperti contoh di halaman berikut. Simpan.</li>
+  </ol>
+</section>
+
+<section class="chapter">
+  <h3>Sheet <code>info</code> (contoh terisi)</h3>
+  <table class="xl">
+    <tr><th class="rn"></th><th style="width:18%">A · kunci</th><th>B · isian</th></tr>
+    <tr><td class="rn">2</td><td>judul_id</td><td class="isi">Desa menurut status penerangan listrik</td></tr>
+    <tr><td class="rn">3</td><td>judul_en</td><td class="isi">Villages by electricity status</td></tr>
+    <tr><td class="rn">4</td><td>sumber</td><td class="isi">BPS, Statistik Potensi Desa (Podes) 2024</td></tr>
+    <tr><td class="rn">5</td><td>satuan</td><td class="isi">desa</td></tr>
+    <tr><td class="rn">6</td><td>komposisi</td><td class="isi">tidak</td></tr>
+    <tr><td class="rn">7</td><td>penyebut</td><td class="isi" style="color:var(--muted)"><i>(dikosongkan; lihat kotak "penyebut" di bawah)</i></td></tr>
+    <tr><td class="rn">8</td><td>catatan</td><td class="isi">Satu desa dapat masuk lebih dari satu kategori (mis. ada keluarga pengguna listrik PLN dan non-PLN), sehingga jumlah ketiga kategori lebih besar daripada jumlah desa.</td></tr>
+  </table>
+  <h3>Sheet <code>indikator</code> (contoh terisi)</h3>
+  <table class="xl">
+    <tr><th class="rn"></th><th style="width:30%">A · indikator</th><th style="width:34%">B · nama_en</th><th style="width:10%">C · satuan</th><th>D · makin_tinggi_makin_baik</th></tr>
+    <tr><td class="rn">2</td><td>Desa berlistrik PLN</td><td class="isi">Villages with PLN electricity</td><td class="isi"></td><td class="isi">ya</td></tr>
+    <tr><td class="rn">3</td><td>Desa berlistrik Non-PLN</td><td class="isi">Villages with non-PLN electricity</td><td class="isi"></td><td class="isi">netral</td></tr>
+    <tr><td class="rn">4</td><td>Desa tidak berlistrik</td><td class="isi">Villages without electricity</td><td class="isi"></td><td class="isi">tidak</td></tr>
+  </table>
+  <p style="font-size:9pt;color:var(--muted)">Sel berwarna = yang Anda isi. <b>satuan</b> per indikator boleh kosong jika sama dengan satuan di sheet info.</p>
+  <table>
+    <tr><th style="width:24%">Isian</th><th>Cara mengisi</th></tr>
+    <tr><td><b>satuan</b></td><td>Satuan nilai, mis. <i>desa</i>, <i>MW</i>. Untuk rasio: <b>fraksi</b> jika nilainya 0–1 (0,99 → tampil 99%), <b>persen</b> jika 0–100.</td></tr>
+    <tr><td><b>makin_tinggi_<br>makin_baik</b></td><td><b>ya</b> (peringkat dari yang tertinggi), <b>tidak</b> (peringkat dari yang terendah, mis. desa tidak berlistrik), atau <b>netral</b>.</td></tr>
+    <tr><td><b>komposisi</b></td><td>Lihat kotak kuning di bawah.</td></tr>
+    <tr><td><b>penyebut</b></td><td><b>Opsional.</b> Nama indikator yang menjadi <b>keseluruhan</b> (mis. <i>Jumlah desa</i>), ditulis persis sama
+      dengan namanya di sheet <code>data</code>. Kosongkan jika file tidak memuat indikator keseluruhan. Lihat kotak biru di bawah.</td></tr>
+  </table>
+  <div class="box warn"><b>Memilih komposisi: ya atau tidak?</b>
+    Pilih <b>ya</b> hanya jika setiap unsur (mis. setiap desa) masuk tepat <b>satu</b> indikator, sehingga jumlah semua indikator sama dengan
+    keseluruhannya. Dashboard lalu dapat menampilkan persentase (100% per provinsi).<br>
+    Pada contoh ini jumlah ketiga indikator <b>108.505</b> (disebutkan di Cek Data), padahal jumlah desa/kelurahan di Indonesia sekitar <b>84 ribu</b>.
+    Artinya kategorinya tumpang tindih, jadi pilih <b>tidak</b> dan jelaskan di <i>catatan</i>. Jika ragu, pilih <b>tidak</b>.</div>
+  <div class="box tip"><b>Mengisi penyebut (opsional): agar indikator juga tampil sebagai persentase</b>
+    Jumlah desa saja sulit dibandingkan antarprovinsi, karena provinsi besar punya lebih banyak desa. Dengan penyebut, dashboard menambah pilihan
+    seperti <i>Desa tidak berlistrik (% dari Jumlah desa)</i>, yang cocok untuk tab Analisis. Caranya:
+    <ol style="margin:4px 0 0 18px;padding:0">
+      <li>Pastikan indikator keseluruhannya ada di sheet <code>data</code> untuk setiap provinsi dan tahun, mis. baris <i>Jumlah desa</i>
+        (dari tabel BPS jumlah desa/kelurahan). Jika belum ada, tambahkan barisnya (contoh di bawah).</li>
+      <li>Tambahkan juga namanya di sheet <code>indikator</code> (isi <i>nama_en</i>, dan <i>makin_tinggi_makin_baik</i> = <b>netral</b>).</li>
+      <li>Di sheet <code>info</code>, baris <b>penyebut</b>, kolom <b>isian</b>: tulis <i>Jumlah desa</i>, <b>persis sama</b> dengan di kolom
+        Indikator, termasuk huruf besar-kecil dan spasi. Cara paling aman: salin (Ctrl+C) nama dari sel sheet <code>data</code>, lalu tempel.</li>
+      <li>Periksa di Cek Data. Jika nama tidak cocok, muncul pesan merah "penyebut … tidak ada di daftar indikator".</li>
+    </ol>
+    Satuan penyebut harus sama dengan indikator lain (sama-sama <i>desa</i>); jangan isi penyebut dengan indikator rasio atau persen.
+    Jika file sudah punya indikator <i>Total …</i> (mis. Cek Data mendeteksi "indikator total"), isian penyebut biasanya sudah disarankan di versi rapi; cukup periksa.</div>
+  <table class="xl">
+    <tr><th class="rn"></th><th style="width:12%">A · Tahun</th><th style="width:14%">B · Kode BPS</th><th style="width:22%">C · Provinsi</th><th>D · Indikator</th><th style="width:14%">E · Nilai</th></tr>
+    <tr><td class="rn">…</td><td>2024</td><td>11</td><td>Aceh</td><td>Desa tidak berlistrik</td><td>12</td></tr>
+    <tr><td class="rn">…</td><td>2024</td><td>11</td><td>Aceh</td><td class="isi">Jumlah desa</td><td class="isi">6.500</td></tr>
+  </table>
+  <p style="font-size:9pt;color:var(--muted);margin-top:2px">Contoh baris penyebut di sheet <code>data</code> (angka hanya ilustrasi). Lalu di sheet <code>info</code>: <b>penyebut</b> = <i>Jumlah desa</i>.</p>
+
+  <h2 style="margin-top:8mm">5.6 Langkah 5 · Periksa ulang</h2>
+  <p>Seret file yang sudah dilengkapi (<code>desa-berlistrik.xlsx</code>) ke Cek Data sekali lagi. Hasil yang diharapkan: hijau tanpa catatan.</p>
+  <figure><img src="img/p_c2_rapi.png"><figcaption>Gambar 5.2 · File versi rapi yang sudah dilengkapi: siap diunggah.</figcaption></figure>
+</section>
+
+<!-- ============================ LANGKAH 6-7 ============================ -->
+<section class="chapter">
+  <h2None>5.7 Langkah 6 · Unggah file data ke GitHub</h2>
+  <ol class="steps">
+    <li>Masuk ke <b>github.com</b>, buka repositori <code>CASE4id/dashboard-case</code>.</li>
+    <li>Klik folder <b>data</b> → <b>provinsi</b>.</li>
+    <li>Klik <b>Add file</b> → <b>Upload files</b>, seret <code>desa-berlistrik.xlsx</code>.</li>
+    <li>Di <b>Commit changes</b>, tulis keterangan, mis. <i>Tambah data desa berlistrik 2024</i>. Pilih <b>Commit directly to the main branch</b> → <b>Commit changes</b>.</li>
+  </ol>
+  <div class="path"><div class="lbl">Jalur klik (ilustrasi)</div>
+    <span class="k">CASE4id/dashboard-case</span><span class="a">→</span><span class="k">data</span><span class="a">→</span><span class="k">provinsi</span><span class="a">→</span><span class="k">Add file ▾</span><span class="a">→</span><span class="k">Upload files</span><span class="a">→</span><span class="k">desa-berlistrik.xlsx</span><span class="a">→</span><span class="k btn">Commit changes</span></div>
+  <p>File ini belum tampil di dashboard sampai didaftarkan (Langkah 7).</p>
+
+  <h2 style="margin-top:8mm">5.8 Langkah 7 · Daftarkan di daftar data</h2>
+  <ol class="steps">
+    <li>Di folder <b>data/provinsi</b> GitHub, klik <code>daftar-indikator.xlsx</code> → tombol <b>Download raw file</b> (ikon unduh, kanan atas).</li>
+    <li>Buka di Excel, sheet <code>daftar</code>. Tambahkan satu baris:
+      <table class="xl" style="margin-top:2mm">
+        <tr><th class="rn"></th><th>A · file</th><th>B · tampilkan</th><th>C · urutan</th></tr>
+        <tr><td class="rn">2</td><td class="isi">desa-berlistrik.xlsx</td><td class="isi">ya</td><td class="isi">1</td></tr>
+      </table>
+      <span style="font-size:9pt;color:var(--muted)">Nama file harus <b>persis sama</b> dengan yang diunggah di Langkah 6. <i>urutan</i> menentukan urutan di pilihan data.</span></li>
+    <li>Simpan, lalu periksa <code>daftar-indikator.xlsx</code> di Cek Data. Cek Data memastikan setiap file yang terdaftar sudah ada di situs:</li>
+  </ol>
+  <figure><img src="img/p_c4_daftar_ok.png"><figcaption>Gambar 5.3 · Daftar siap diunggah: file data ditemukan di situs.</figcaption></figure>
+  <div class="box warn"><b>Jika muncul "belum ada di situs"</b>
+    Artinya Langkah 6 belum dilakukan, atau situs belum selesai diperbarui (tunggu 1–3 menit, lalu periksa lagi). Jangan unggah daftar sebelum pesan ini hilang.</div>
+  <figure><img src="img/p_c3_daftar_belum.png"><figcaption>Gambar 5.4 · Contoh: daftar diperiksa sebelum file datanya diunggah.</figcaption></figure>
+  <ol class="steps" start="4" style="counter-reset: s 3">
+    <li>Unggah <code>daftar-indikator.xlsx</code> ke folder <b>data/provinsi</b> (cara sama dengan Langkah 6). GitHub menggantikan file lama.</li>
+  </ol>
+</section>
+
+<!-- ============================ LANGKAH 8 ============================ -->
+<section class="chapter">
+  <h2None>5.9 Langkah 8 · Lihat hasilnya di dashboard</h2>
+  <ol class="steps">
+    <li>Tunggu 1–3 menit, buka dashboard di jendela <b>incognito</b> (Ctrl + Shift + N).</li>
+    <li>Di sektor <b>Ketenagalistrikan</b>, buka tab <b>Analisis</b> → <b>Antar wilayah</b>, lalu pilih <b>Cakupan: Provinsi</b>.</li>
+    <li>Di pilihan <b>Indikator</b>, data baru ada di kelompok <i>Data per provinsi: (judul data)</i>, di bawah indikator Statistik PLN.
+      Jika <i>penyebut</i> diisi, ada juga pilihan <i>(% dari …)</i>.</li>
+    <li>Periksa beberapa angka terhadap file sumber. Tabel lengkap dan tombol unduh ada di bawah grafik.</li>
+  </ol>
+  <figure><img src="img/d_region2.png"><figcaption>Gambar 5.5 · Data per provinsi di Analisis → Antar wilayah (Cakupan: Provinsi), dengan indikator kedua dan urutan kode BPS.
+    Peringkat bawaan mengikuti isian <i>makin_tinggi_makin_baik</i>. Jika data tahun terpilih belum ada, dipakai tahun terakhir sebelumnya (disebut di bawah grafik).</figcaption></figure>
+  <p>Data yang sama dapat dipasangkan dengan indikator PLN di mode <b>Dua indikator</b> (lihat gambar di 2.4) dan digambar bersama indikator lain
+  di mode <b>Antar tahun</b>. Data PLN memakai rincian provinsi dari Statistik PLN; unit PLN yang mencakup beberapa provinsi tanpa rincian
+  (mis. Kalimantan Timur + Kalimantan Utara) menjadi satu wilayah gabungan. Untuk wilayah gabungan, angka jumlah dijumlahkan; rasio/persen tidak
+  dapat dijumlahkan sehingga wilayah itu dilewati. Aturan lengkap ada di 2.4.</p>
+  <div class="box tip"><b>Nilai Indonesia dan tahun masa depan</b>
+    Untuk data berupa jumlah, nilai Indonesia = jumlah seluruh provinsi; baris <i>Indonesia</i> di file tidak wajib (Cek Data memberi catatan
+    bila angkanya berbeda). Data dengan tahun di luar data PLN (mis. target 2030) otomatis menambah pilihan Tahun di tab Analisis (Cakupan: Provinsi).</div>
+</section>
+
+<!-- ============================ SETELAH ITU ============================ -->
+<section class="chapter">
+  <h2>5.10 Setelah itu</h2>
+  <h3>Menambah data tahun berikutnya</h3>
+  <ol class="steps">
+    <li>Unduh <code>desa-berlistrik.xlsx</code> dari dashboard (Analisis → Antar wilayah, Cakupan: Provinsi → <b>Unduh Excel</b>) atau dari GitHub.</li>
+    <li>Di sheet <code>data</code>, tambahkan baris tahun baru di bawahnya (kolom Kode BPS boleh dikosongkan). <b>Jangan hapus</b> tahun lama.</li>
+    <li>Periksa di Cek Data. Jika ada catatan penulisan provinsi, unduh versi rapi lagi (sheet info dan indikator tetap terbawa).</li>
+    <li>Unggah dengan <b>nama yang sama</b> ke <code>data/provinsi</code>. Daftar tidak perlu diubah. Grafik tren otomatis muncul.</li>
+  </ol>
+  <h3>Mengganti data</h3>
+  <ul>
+    <li><b>Menyembunyikan atau menghapus</b>: lihat <b>5.11</b> di bawah.</li>
+    <li><b>Memperbaiki angka</b>: perbaiki file, periksa di Cek Data, unggah ulang dengan nama sama.</li>
+    <li><b>Data baru lainnya</b>: ulangi Langkah 1–7 dengan file baru dan tambahkan satu baris lagi di daftar.</li>
+    <li><b>Penulisan provinsi yang benar tetapi tidak dikenali</b>: tambahkan ke kolom <i>alternatif</i> di <code>data/referensi/provinsi.xlsx</code>, unggah ulang file itu.</li>
+  </ul>
+  <h3>Masalah umum</h3>
+  <table>
+    <tr><th style="width:32%">Gejala</th><th>Penyebab dan solusi</th></tr>
+    <tr><td>Cek Data: "provinsi tidak dikenali"</td><td>Salah ketik. Ikuti saran nama di pesan, atau tambahkan penulisan alternatif (lihat di atas).</td></tr>
+    <tr><td>Cek Data: "bukan angka"</td><td>Ada teks di kolom nilai (mis. "n/a", "…"). Kosongkan sel atau isi angka.</td></tr>
+    <tr><td>Cek Data: "muncul dua kali"</td><td>Baris ganda untuk provinsi, indikator, dan tahun yang sama. Hapus salah satunya.</td></tr>
+    <tr><td>Cek Data: nilai fraksi di luar 0–1</td><td>Sebagian nilai ditulis dalam persen (98,5) dan sebagian fraksi (0,985). Seragamkan.</td></tr>
+    <tr><td>Data tidak ada di pilihan Indikator (Cakupan: Provinsi)</td><td>Daftar belum diunggah, <i>tampilkan</i> bukan "ya", atau situs belum diperbarui. Periksa daftar di Cek Data; buka dashboard di jendela incognito.</td></tr>
+    <tr><td>Dashboard: kotak kuning "Sebagian data tidak terbaca"</td><td>File yang terdaftar tidak ditemukan atau rusak. Klik kotak untuk rinciannya; periksa nama file di daftar.</td></tr>
+  </table>
+</section>
+<!-- ============================ MENGHAPUS DATA ============================ -->
+<section class="chapter">
+  <h2>5.11 Menghapus atau menyembunyikan data</h2>
+  <p>Pilih cara sesuai yang ingin dihilangkan. Cara A paling aman dan dapat dibatalkan kapan saja; mulailah dari situ jika ragu.</p>
+  <table>
+    <tr><th style="width:34%">Yang ingin dihilangkan</th><th style="width:16%">Cara</th><th>File yang diubah</th></tr>
+    <tr><td>Satu file data (semua indikatornya), <b>sementara</b></td><td><b>A</b> · sembunyikan</td><td><code>daftar-indikator.xlsx</code> saja</td></tr>
+    <tr><td>Satu file data, <b>permanen</b></td><td><b>B</b> · hapus file</td><td><code>daftar-indikator.xlsx</code>, lalu file datanya</td></tr>
+    <tr><td>Satu indikator di dalam file (mis. <i>Kendaraan khusus listrik</i>)</td><td><b>C</b> · hapus baris</td><td>File data itu saja</td></tr>
+    <tr><td>Satu tahun, atau baris yang salah</td><td><b>D</b> · hapus baris</td><td>File data itu saja</td></tr>
+  </table>
+  <div class="box tip"><b>Tidak ada yang benar-benar hilang</b>
+    GitHub menyimpan setiap versi file. Data yang terhapus dapat dikembalikan dari riwayat file (<b>History</b>) atau dengan
+    membatalkan perubahan (Bab 4.4). Simpan juga salinan file sebelum mengubahnya.</div>
+
+  <h3>A · Menyembunyikan satu file data</h3>
+  <ol class="steps">
+    <li>Di GitHub, buka <b>data/provinsi</b> → <code>daftar-indikator.xlsx</code> → <b>Download raw file</b>.</li>
+    <li>Di sheet <code>daftar</code>, ubah kolom <b>tampilkan</b> pada baris file itu dari <b>ya</b> menjadi <b>tidak</b>. Jangan hapus barisnya.</li>
+    <li>Periksa <code>daftar-indikator.xlsx</code> di Cek Data (harus ✔), lalu unggah ke <b>data/provinsi</b> dengan nama sama → <b>Commit changes</b>.</li>
+    <li>Setelah 1–3 menit (jendela incognito), data itu tidak lagi ada di pilihan Indikator. Untuk menampilkannya lagi: ubah kembali menjadi <b>ya</b>.</li>
+  </ol>
+  <table class="xl">
+    <tr><th class="rn"></th><th>A · file</th><th>B · tampilkan</th><th>C · urutan</th></tr>
+    <tr><td class="rn">2</td><td>desa-berlistrik.xlsx</td><td>ya</td><td>1</td></tr>
+    <tr><td class="rn">3</td><td>ranmor-listrik.xlsx</td><td class="isi">tidak</td><td>2</td></tr>
+  </table>
+
+  <h3>B · Menghapus satu file data secara permanen</h3>
+  <p><b>Urutannya penting:</b> keluarkan dulu dari daftar, baru hapus filenya. Jika file dihapus lebih dulu, dashboard menampilkan kotak kuning
+  "file tidak ditemukan" sampai daftarnya diperbaiki.</p>
+  <ol class="steps">
+    <li>Unduh <code>daftar-indikator.xlsx</code>, <b>hapus seluruh baris</b> file itu di sheet <code>daftar</code> (klik kanan nomor baris → <b>Delete</b>),
+      periksa di Cek Data, lalu unggah dengan nama sama.</li>
+    <li>Tunggu 1–3 menit dan pastikan dashboard tidak lagi menampilkan data itu.</li>
+    <li>Di GitHub, buka <b>data/provinsi</b> → klik nama file data (mis. <code>ranmor-listrik.xlsx</code>).</li>
+    <li>Klik tombol <b>⋯</b> (kanan atas, di sebelah tombol unduh) → <b>Delete file</b>.</li>
+    <li>Tulis keterangan, mis. <i>Hapus data ranmor listrik</i>, pilih <b>Commit directly to the main branch</b> → <b>Commit changes</b>.</li>
+  </ol>
+  <div class="path"><div class="lbl">Jalur klik (ilustrasi)</div>
+    <span class="k">data</span><span class="a">→</span><span class="k">provinsi</span><span class="a">→</span><span class="k">ranmor-listrik.xlsx</span><span class="a">→</span><span class="k">⋯</span><span class="a">→</span><span class="k">Delete file</span><span class="a">→</span><span class="k btn">Commit changes</span></div>
+  <div class="box warn"><b>Jangan hapus file lain di folder ini</b>
+    <code>daftar-indikator.xlsx</code> harus tetap ada (boleh tanpa baris data). File di <code>data/referensi</code> dipakai oleh semua data per provinsi
+    dan data PLN; jangan dihapus.</div>
+
+  <h3>C · Menghapus satu indikator di dalam file</h3>
+  <p>Contoh: membuang <i>Kendaraan khusus listrik</i> dari file kendaraan listrik, indikator lainnya tetap.</p>
+  <ol class="steps">
+    <li>Unduh file data itu dari GitHub (<b>data/provinsi</b> → nama file → <b>Download raw file</b>).</li>
+    <li>Sheet <code>data</code>: klik judul kolom <b>Indikator</b> → <b>Data</b> → <b>Filter</b>, pilih hanya indikator yang akan dihapus,
+      blok semua baris yang tampil (nomor barisnya), klik kanan → <b>Delete Row</b>. Matikan filter lagi.</li>
+    <li>Sheet <code>indikator</code>: hapus baris indikator itu.</li>
+    <li>Sheet <code>info</code>: jika indikator itu tertulis sebagai <b>penyebut</b>, kosongkan isian penyebut (atau ganti dengan indikator lain).
+      Jika <b>komposisi = ya</b>, pertimbangkan apakah sisa indikatornya masih membentuk satu keseluruhan.</li>
+    <li>Periksa di Cek Data. Hasil yang diharapkan ✔ tanpa catatan "sheet indikator memuat indikator yang tidak ada di data".</li>
+    <li>Unggah ke <b>data/provinsi</b> dengan <b>nama yang sama</b>. Daftar tidak perlu diubah.</li>
+  </ol>
+  <div class="box warn"><b>Perhatikan indikator total</b>
+    Jika file memiliki indikator total (mis. <i>Total kendaraan bermotor listrik</i>), menghapus salah satu bagiannya membuat total tidak lagi sama
+    dengan jumlah bagian yang tersisa. Cek Data akan menyebutkan provinsinya. Biarkan total sesuai sumber dan jelaskan di <i>catatan</i>,
+    atau hapus juga totalnya.</div>
+
+  <h3>D · Menghapus satu tahun atau baris yang salah</h3>
+  <ol class="steps">
+    <li>Unduh file datanya, lalu di sheet <code>data</code> filter kolom <b>Tahun</b> (atau Provinsi), hapus baris yang tidak diinginkan.</li>
+    <li>Periksa di Cek Data, unggah dengan nama sama.</li>
+  </ol>
+  <p style="font-size:9.5pt;color:var(--muted)">Indikator Statistik PLN (Rasio Elektrifikasi, SAIDI, dll.) tidak dihapus lewat cara ini; lihat
+  PANDUAN-UPDATE-DATA, bagian "Menambah atau menghapus kolom &amp; indikator".</p>
+</section>
+
+<!-- ============================ BAB 6 ============================ -->
+<section class="chapter">
+  <h1><span class="num">6</span>GitHub untuk Akun Proyek</h1>
   <p>Bab ini untuk <b>admin</b> yang memegang akun proyek. Akun proyek adalah akun GitHub milik direktorat (bukan milik pribadi),
   sehingga pengelolaan dashboard tidak bergantung pada satu orang.</p>
-  <h2>5.1 Istilah penting</h2>
+  <h2>6.1 Istilah penting</h2>
   <table>
     <tr><th style="width:24%">Istilah</th><th>Arti dalam proyek ini</th></tr>
     <tr><td><b>Akun (account)</b></td><td>Identitas login di GitHub: akun pribadi tiap staf, dan satu akun proyek milik direktorat.</td></tr>
@@ -443,7 +945,7 @@
     <tr><td><b>Actions</b></td><td>Proses otomatis GitHub; di sini menjalankan penerbitan situs ("pages build and deployment") setiap ada perubahan.</td></tr>
   </table>
 
-  <h2>5.2 Membuat akun proyek dan mengamankannya</h2>
+  <h2>6.2 Membuat akun proyek dan mengamankannya</h2>
   <ol class="steps">
     <li>Buka <b>github.com/signup</b>. Gunakan <b>email instansi yang dapat diakses bersama/diwariskan</b> (mis. email direktorat), bukan email pribadi.</li>
     <li>Pilih nama pengguna yang jelas, mis. <code>tkka-bappenas</code>. Simpan kata sandi di pengelola kata sandi kantor.</li>
@@ -456,7 +958,7 @@
 </section>
 
 <section>
-  <h2>5.3 Menjadikan akun proyek pemilik (Owner) organisasi</h2>
+  <h2>6.3 Menjadikan akun proyek pemilik (Owner) organisasi</h2>
   <p>Langkah ini dilakukan oleh <b>Owner saat ini</b> (pemilik akun yang membangun dashboard).</p>
   <ol class="steps">
     <li>Buka <code>github.com/CASE4id</code> → tab <b>People</b> → tombol <b>Invite member</b>.</li>
@@ -470,7 +972,7 @@
     Pertahankan sedikitnya dua Owner (mis. akun proyek dan satu admin), agar organisasi tidak terkunci jika satu akun hilang.
     Organisasi juga dapat mewajibkan 2FA bagi semua anggota: <b>Settings</b> organisasi → <b>Authentication security</b>.</div>
 
-  <h2>5.4 Mengundang dan mengeluarkan staf</h2>
+  <h2>6.4 Mengundang dan mengeluarkan staf</h2>
   <p>Petugas pembaruan data cukup menjadi <b>Member</b> dengan akses <b>Write</b> ke repositori (dapat mengunggah file, tetapi tidak dapat mengubah pengaturan).</p>
   <ol class="steps">
     <li>Staf membuat akun GitHub pribadi (gratis) dan memberi tahu nama penggunanya.</li>
@@ -491,7 +993,7 @@
 </section>
 
 <section>
-  <h2>5.5 Pengaturan GitHub Pages</h2>
+  <h2>6.5 Pengaturan GitHub Pages</h2>
   <p>Pengaturan ini sudah aktif dan biasanya tidak perlu diubah. Periksa bila situs tidak tampil sama sekali.</p>
   <div class="path"><div class="lbl">Jalur klik (ilustrasi)</div>
     <span class="k">CASE4id/dashboard-case</span><span class="a">→</span><span class="k">Settings</span><span class="a">→</span><span class="k">Pages</span><span class="a">→</span><span class="k">Source: Deploy from a branch</span><span class="a">→</span><span class="k">Branch: main · / (root)</span><span class="a">→</span><span class="k btn">Save</span></div>
@@ -505,7 +1007,7 @@
     <span class="k">CASE4id/dashboard-case</span><span class="a">→</span><span class="k">Settings</span><span class="a">→</span><span class="k">Actions</span><span class="a">→</span><span class="k">General</span><span class="a">→</span><span class="k">Workflow permissions: Read and write permissions</span><span class="a">→</span><span class="k">✓ Allow GitHub Actions to create and approve pull requests</span><span class="a">→</span><span class="k btn">Save</span></div>
   <p>Jika pilihan itu tidak bisa diubah (abu-abu), pengaturannya dikunci di tingkat organisasi: <code>github.com/CASE4id</code> → <b>Settings</b> → <b>Actions</b> → <b>General</b>, ubah hal yang sama di sana.</p>
 
-  <h2>5.6 Memantau publikasi (tab Actions)</h2>
+  <h2>6.6 Memantau publikasi (tab Actions)</h2>
   <p>Setiap perubahan pada <code>main</code> memicu proses <b>pages build and deployment</b> di tab <b>Actions</b> repositori.</p>
   <table>
     <tr><th style="width:24%">Tanda</th><th>Arti</th><th style="width:40%">Tindakan</th></tr>
@@ -515,7 +1017,7 @@
     <tr><td>● kuning &gt; 15 menit</td><td>Antrean GitHub macet; run tidak dapat dibatalkan</td><td>Tunggu, atau buat perubahan kecil apa pun (setiap perubahan memulai run baru)</td></tr>
   </table>
 
-  <h2>5.7 Menerima perubahan dari pihak teknis (pull request)</h2>
+  <h2>6.7 Menerima perubahan dari pihak teknis (pull request)</h2>
   <p>Perubahan kode (fitur baru, perbaikan) diajukan pihak teknis sebagai pull request. Admin meninjau lalu menggabungkannya.</p>
   <ol class="steps">
     <li>Buka repositori. Jika ada pita kuning "<i>… had recent pushes</i>", klik <b>Compare &amp; pull request</b>; atau buka tab <b>Pull requests</b>.</li>
@@ -529,28 +1031,31 @@
     Situs kembali ke keadaan sebelumnya.</div>
 </section>
 
-<!-- ============================ BAB 6 ============================ -->
+<!-- ============================ BAB 7 ============================ -->
 <section class="chapter">
-  <h1><span class="num">6</span>Pemecahan Masalah</h1>
+  <h1><span class="num">7</span>Pemecahan Masalah</h1>
   <table>
     <tr><th style="width:28%">Gejala</th><th style="width:30%">Penyebab umum</th><th>Solusi</th></tr>
     <tr><td>Tahun baru tidak muncul</td><td>Nama file salah (mis. <code>Statistik PLN 2026.xlsx</code>) atau salah folder</td><td>Ubah nama sesuai format (Bab 4.1), unggah ke folder sektornya</td></tr>
     <tr><td>Perubahan belum terlihat</td><td>Penerbitan belum selesai, atau browser menyimpan versi lama</td><td>Cek tab Actions; buka di jendela incognito; tunggu hingga ±10 menit</td></tr>
     <tr><td>Kartu "Data tidak tersedia"</td><td>Sel kosong atau baris unit tidak ada</td><td>Periksa sheet terkait; jalankan Cek Data</td></tr>
     <tr><td>Kotak kuning "Sebagian data tidak terbaca"</td><td>Teks di kolom angka atau sheet hilang</td><td>Klik kotak untuk rincian; perbaiki; unggah ulang</td></tr>
-    <tr><td>Situs kosong / pesan merah</td><td>File rusak atau situs sedang diperbarui</td><td>Tunggu 3 menit; jika tetap, kembalikan versi sebelumnya (4.4) atau Revert pull request terakhir (5.7)</td></tr>
-    <tr><td>✗ merah di Actions</td><td>Gangguan server GitHub</td><td>Re-run all jobs (5.6)</td></tr>
-    <tr><td>Tidak bisa mengunggah (tombol Add file tidak ada)</td><td>Akun belum diberi akses Write atau belum menerima undangan</td><td>Minta admin memeriksa 5.4</td></tr>
-    <tr><td>Lupa kata sandi akun proyek</td><td>—</td><td>Reset lewat email instansi; jika 2FA hilang, gunakan recovery codes (5.2)</td></tr>
+    <tr><td>Situs kosong / pesan merah</td><td>File rusak atau situs sedang diperbarui</td><td>Tunggu 3 menit; jika tetap, kembalikan versi sebelumnya (4.4) atau Revert pull request terakhir (6.7)</td></tr>
+    <tr><td>✗ merah di Actions</td><td>Gangguan server GitHub</td><td>Re-run all jobs (6.6)</td></tr>
+    <tr><td>Tidak bisa mengunggah (tombol Add file tidak ada)</td><td>Akun belum diberi akses Write atau belum menerima undangan</td><td>Minta admin memeriksa 6.4</td></tr>
+    <tr><td>Data per provinsi tidak ada di pilihan Indikator</td><td>Cakupan masih Unit PLN; daftar belum diunggah; <i>tampilkan</i> bukan "ya"</td><td>Pilih Cakupan: Provinsi; periksa <code>daftar-indikator.xlsx</code> di Cek Data (5.8)</td></tr>
+    <tr><td>Cek Data: provinsi tidak dikenali / nama file tidak boleh</td><td>Salah ketik nama provinsi; nama file memuat spasi, huruf besar, atau garis bawah</td><td>Ikuti saran di pesan (5.4, 5.8)</td></tr>
+    <tr><td>Indikator jumlah terbaca sebagai persen</td><td>Isian <i>satuan</i> salah (mis. "fraksi"), atau browser memakai versi lama Cek Data</td><td>Periksa sheet info dan indikator; tekan Ctrl + F5</td></tr>
+    <tr><td>Lupa kata sandi akun proyek</td><td>—</td><td>Reset lewat email instansi; jika 2FA hilang, gunakan recovery codes (6.2)</td></tr>
   </table>
   <div class="box warn"><b>Kapan memanggil bantuan teknis</b>
     Menambah grafik, tab, atau sektor baru; publikasi sumber berubah format; menambah peta; memindahkan situs ke server Bappenas (mis. bacadata).
     Dokumentasi teknis ada di <code>README.md</code>. Menambah atau menghapus indikator sederhana dijelaskan di <code>PANDUAN-UPDATE-DATA.md</code>.</div>
 </section>
 
-<!-- ============================ BAB 7 ============================ -->
+<!-- ============================ BAB 8 ============================ -->
 <section class="chapter">
-  <h1><span class="num">7</span>Serah Terima</h1>
+  <h1><span class="num">8</span>Serah Terima</h1>
   <h2>Daftar periksa</h2>
   <ul class="check">
     <li>Akun proyek dibuat dengan email instansi; 2FA aktif; recovery codes disimpan di tempat aman</li>
@@ -582,9 +1087,41 @@
   </table>
 </section>
 
+<section class="chapter">
+  <h1>Lampiran A: Lembar Ringkas</h1>
+  <p>Cetak halaman ini dan centang setiap langkah.</p>
+  <h2>Pembaruan data tahunan (Bab 4)</h2>
+  <ul class="check tight">
+    <li>Salin file terakhir, ganti nama (mis. <code>statistik-pln-2026.xlsx</code>), perbarui angka</li>
+    <li>Cek Data: ✔ SIAP DIUNGGAH</li>
+    <li>Unggah ke <code>data/listrik</code>, <code>data/gas</code>, atau <code>data/udara</code> → Commit changes</li>
+    <li>Tunggu 1–3 menit, buka dashboard (incognito), cocokkan angka nasional dengan publikasi</li>
+  </ul>
+  <h2>Menambah data per provinsi (Bab 5)</h2>
+  <ul class="check tight">
+    <li>File sumber disimpan, dikerjakan pada salinannya</li>
+    <li>Empat kolom: Tahun · Provinsi · Indikator · Nilai</li>
+    <li>Cek Data ✔ → Unduh versi rapi → ganti nama (mis. <code>desa-berlistrik.xlsx</code>)</li>
+    <li>Isi sheet info (judul, sumber, satuan, komposisi, penyebut jika ada) dan indikator (nama_en, makin_tinggi_makin_baik)</li>
+    <li>Cek Data ulang: hijau tanpa catatan</li>
+    <li>Unggah ke <code>data/provinsi</code></li>
+    <li>Tambah baris di <code>daftar-indikator.xlsx</code>, cek, unggah</li>
+    <li>Periksa Analisis → Antar wilayah, Cakupan: Provinsi (incognito) dan beberapa angka</li>
+  </ul>
+  <h2>Menghapus data per provinsi</h2>
+  <ul class="check tight">
+    <li>Salinan file disimpan sebelum diubah</li>
+    <li>Sembunyikan: tampilkan = tidak di <code>daftar-indikator.xlsx</code></li>
+    <li>Hapus permanen: keluarkan dari daftar dulu, baru hapus file data (⋯ → Delete file)</li>
+    <li>Hapus satu indikator: baris di sheet data dan indikator, cek penyebut</li>
+    <li>Cek Data ✔, unggah dengan nama sama, periksa dashboard (incognito)</li>
+  </ul>
+</section>
+
+
 <!-- ============================ LAMPIRAN ============================ -->
 <section class="chapter">
-  <h1>Lampiran: Glosarium</h1>
+  <h1>Lampiran B: Glosarium</h1>
   <table>
     <tr><th style="width:26%">Istilah</th><th>Arti</th></tr>
     <tr><td>EBT</td><td>Energi baru terbarukan (PLTA, PLTM, PLTMH, PLTP, PLTS, PLTB, PLTBm).</td></tr>
@@ -601,8 +1138,15 @@
     <tr><td>Poin persentase</td><td>Selisih dua persentase (mis. 95% → 97% = +2 poin).</td></tr>
     <tr><td>Incognito</td><td>Jendela browser tanpa riwayat/cache; menampilkan versi situs terbaru.</td></tr>
     <tr><td>CSV</td><td>Format tabel teks sederhana yang dapat dibuka di Excel.</td></tr>
+    <tr><td>PNG</td><td>Format gambar; dipakai untuk unduhan grafik.</td></tr>
+    <tr><td>Cakupan</td><td>Tingkat wilayah yang dibandingkan di tab Analisis: unit PLN atau provinsi.</td></tr>
+    <tr><td>Kode BPS</td><td>Kode wilayah provinsi baku BPS (mis. 11 = Aceh, 94 = Papua).</td></tr>
+    <tr><td>Versi rapi</td><td>File data per provinsi siap pakai buatan Cek Data (sheet info, indikator, data).</td></tr>
+    <tr><td>Penyebut</td><td>Indikator keseluruhan (mis. Jumlah desa) agar indikator lain tampil sebagai persentase terhadapnya.</td></tr>
+    <tr><td>Komposisi</td><td>Indikator yang bersama-sama membentuk 100% per provinsi tanpa tumpang tindih.</td></tr>
+    <tr><td>Sumbu kanan</td><td>Skala kedua di grafik tren untuk indikator dengan satuan berbeda.</td></tr>
   </table>
-  <p style="margin-top:10mm;color:var(--muted);font-size:9pt">Tangkapan layar dashboard dibuat dari versi November 2026. Kotak "jalur klik" untuk GitHub adalah ilustrasi
+  <p style="margin-top:10mm;color:var(--muted);font-size:9pt">Tangkapan layar dashboard dibuat dari versi Desember 2026. Kotak "jalur klik" untuk GitHub adalah ilustrasi
   urutan tombol; tampilan situs GitHub dapat sedikit berbeda dari waktu ke waktu, tetapi nama tombolnya umumnya tetap.</p>
 </section>
 

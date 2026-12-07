@@ -57,28 +57,44 @@ async function shotEl(p, sel, file, extra = 0) {
   await mark(p, []);
   await shotEl(p, '.banner.warn', 'd_localnote.png');
 
-  // 3. Perbandingan
-  await open(p, '#tab=compare&indicator=electrification_ratio&lang=id', 1400);
-  await mark(p, [['#indSelect', 1], ['#scopeSelect', 2], ['#cRank', 3, { pad: -2 }]]);
-  await p.screenshot({ path: `${OUT}/d_compare.png`, clip: { x: 0, y: 260, width: 1300, height: 760 } });
+  // 3. Analisis: antar wilayah (dulu tab Perbandingan)
+  await open(p, '#tab=analysis&amode=region&scope=units&indicator=electrification_ratio&unit=uid_aceh&lang=id', 1400);
+  await mark(p, [['.seg', 1], ['#indSelect', 2], ['#ind2Select', 3], ['#scopeSelect', 4], ['#sortSelect', 5], ['#dirSelect', 6], ['[data-png=cRank]', 7, { side: 'right' }], ['#cRank', 8, { pad: -2 }]]);
+  await p.screenshot({ path: `${OUT}/d_region.png`, clip: { x: 0, y: 260, width: 1300, height: 900 } });
+  const DESA = 'p:2018-2025-jumlah-desa-berlistrik-ready.xlsx|';
+  const desaTidak = await p.evaluate(() => [...document.querySelectorAll('#indSelect option')].map((o) => o.value).find((v) => /^p:.*desa.*\|Desa.*tidak berlistrik$/.test(v)) || '');
+  await open(p, `#tab=analysis&amode=region&scope=provinces&year=2025&rsort=code&indicator=${encodeURIComponent(DESA + 'Jumlah desa')}&ind2=${encodeURIComponent(desaTidak)}&lang=id`, 2300);
+  await mark(p, [['#ind2Select', 1], ['#sortSelect', 2], ['.chart-box', 3, { pad: -2 }]]);
+  await p.screenshot({ path: `${OUT}/d_region2.png`, clip: { x: 0, y: 260, width: 1300, height: 1150 } });
 
   // 4. Analisis: dua indikator
   await open(p, '#tab=analysis&amode=xy&unit=uid_aceh&abase=2016&lang=id', 1500);
   await mark(p, [['.seg', 1], ['#axSelect', 2], ['#aySelect', 3], ['#baseSelect', 4], ['.toolbar.checks', 5], ['.stat', 6]]);
   await p.screenshot({ path: `${OUT}/d_scatter.png`, clip: { x: 0, y: 260, width: 1300, height: 1060 } });
 
-  // 5. Analisis: antar tahun
+  // 5. Analisis: antar tahun (beberapa indikator, sumbu kanan)
   await open(p, '#tab=analysis&amode=years&indicator=electrification_ratio&unit=uiw_nusa_tenggara_timur&lang=id', 1900);
   await mark(p, [['#indSelect', 1], ['#y1Select', 2], ['#y2Select', 3], ['#cTrend', 4, { pad: -2 }], ['#cChange', 5, { pad: -2 }]]);
   await p.screenshot({ path: `${OUT}/d_years.png`, clip: { x: 0, y: 260, width: 1300, height: 1250 } });
   await mark(p, []);
   await p.evaluate(() => { const d = document.querySelector('details.quality'); if (d) d.open = true; });
   if (await p.$('details.quality')) await shotEl(p, 'details.quality', 'd_quality.png');
+  await open(p, `#tab=analysis&amode=years&scope=provinces&indicator=${encodeURIComponent('p:spklu-roadmap-2030-ready.xlsx|Target Jumlah SPKLU')}&aextra=${encodeURIComponent('p:realisasi-spklu-2026-ready.xlsx|Realisasi SPKLU~electrification_ratio')}&aright=electrification_ratio&lang=id`, 1300);
+  await mark(p, [['.multi-ind .chips', 1], ['#addInd', 2], ['#rightSel', 3, { side: 'right' }], ['#cTrend', 4, { pad: -2 }], ['[data-png=cTrend]', 5, { side: 'right' }]]);
+  await p.screenshot({ path: `${OUT}/d_multi.png`, clip: { x: 0, y: 260, width: 1300, height: 760 } });
+
+  // 5b. Data per provinsi dengan indikator PLN (dua indikator, cakupan provinsi)
+  await open(p, `#tab=analysis&amode=xy&scope=provinces&year=2025&ax=electrification_ratio&ay=${encodeURIComponent(desaTidak.replace(/^p:/, 'ps:'))}&lang=id`, 1400);
+  await mark(p, [['#axSelect', 1], ['#aySelect', 2], ['#scopeSelect', 3], ['.foot-list', 4]]);
+  await p.screenshot({ path: `${OUT}/d_provxy.png`, clip: { x: 0, y: 260, width: 1300, height: 1100 } });
 
   // 6. Data & Unduh
   await open(p, '#tab=data&table=t19&year=2025&lang=id', 1100);
   await mark(p, [['#tableSelect', 1], ['#csvBtn', 2], ['#csvBtn + a', 3]]);
   await p.screenshot({ path: `${OUT}/d_data.png`, clip: { x: 0, y: 260, width: 1300, height: 640 } });
+  await mark(p, [['#provXlsx', 1]]);
+  const xb = await p.$('#provXlsx');
+  if (xb) await shotEl(p, 'section.card.mt:has(#provXlsx)', 'd_xlsx.png', 30);
 
   // 7. Footer
   await open(p, '#tab=summary&lang=id', 900);
@@ -107,9 +123,10 @@ async function shotEl(p, sel, file, extra = 0) {
   // 10. Cek Data
   await p.setViewportSize({ width: 1300, height: 900 });
   await p.goto(BASE + 'cek-data.html'); await p.waitForTimeout(600);
-  await mark(p, [['#drop', 1]]);
+  await mark(p, [['#drop', 1], ['.back-btn', 2]]);
   await p.screenshot({ path: `${OUT}/c_empty.png`, clip: { x: 0, y: 0, width: 1300, height: 640 } });
   await mark(p, []);
+  if (OKFILE && BROKEN) {
   await p.setInputFiles('#file', OKFILE); await p.waitForSelector('.verdict');
   await p.waitForTimeout(300);
   await shotEl(p, '#result', 'c_ok.png');
@@ -119,6 +136,7 @@ async function shotEl(p, sel, file, extra = 0) {
   const h = await p.evaluate(() => document.querySelector('#result').getBoundingClientRect().height);
   await p.setViewportSize({ width: 1300, height: Math.ceil(h) + 900 });
   await shotEl(p, '#result', 'c_err.png');
+  }
 
   // 11. Phone
   const ctx = await b.newContext({ ...devices['iPhone 13'] });

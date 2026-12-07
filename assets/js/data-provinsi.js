@@ -1,4 +1,4 @@
-/* Data per provinsi (sektor Ketenagalistrikan), ditampilkan di tab Perbandingan dan Analisis dengan Cakupan = Provinsi.
+/* Data per provinsi (sektor Ketenagalistrikan), ditampilkan di tab Analisis (Antar wilayah, Antar tahun, Dua indikator) dengan Cakupan = Provinsi.
  * Sumber:
  *  - data/provinsi/daftar-indikator.xlsx (sheet "daftar": file | tampilkan | urutan) dan file yang tercantum di sana.
  *    Setiap file berbentuk "versi rapi" dari halaman Cek Data: sheet info, indikator, data (Tahun, Kode BPS, Provinsi, Indikator, Nilai).
@@ -7,7 +7,7 @@
  * Indikator dari file provinsi menjadi pilihan "metrik" dengan kunci:
  *   p:FILE|INDIKATOR   nilai apa adanya (jumlah, fraksi, persen)
  *   ps:FILE|INDIKATOR  persentase terhadap penyebut (info: penyebut) atau terhadap jumlah semua indikator (info: komposisi = ya)
- *   pk:FILE            tampilan komposisi 100% (khusus tab Perbandingan) */
+ *   pk:FILE            tampilan komposisi 100% (khusus Analisis → Antar wilayah) */
 (function () {
   const PK = window.PK, S = window.PKS;
   const { T, esc, fmt, COLORS } = PK;
@@ -186,7 +186,7 @@
     }).join("");
   }
 
-  /* Komposisi 100% per provinsi (tab Perbandingan). */
+  /* Komposisi 100% per provinsi (Analisis → Antar wilayah). */
   function komposisi(ds, year, isSel, canvasId) {
     const codes = ds.codes(year);
     const val = (k, i) => ds.get(year, k, i);

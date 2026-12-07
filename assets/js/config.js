@@ -32,7 +32,7 @@ window.DASHBOARD_CONFIG = {
 
   /* Tautan kecil di footer untuk staf yang memperbarui data. */
   staffLinks: {
-    guide: "https://github.com/CASE4id/dashboard-case/blob/main/PANDUAN-UPDATE-DATA.md",
+    guide: "docs/Buku-Panduan-Dashboard-PraKTIk.pdf",   // buku panduan umum + teknis (PDF)
     checker: "cek-data.html",
   },
 
@@ -61,7 +61,7 @@ window.PLANT_TYPES = [
 ];
 
 /* ---------------------------------------------------------------------
- * Indikator utama (kartu KPI & tab Perbandingan).
+ * Indikator utama (kartu KPI & Analisis).
  * better: "high" = makin tinggi makin baik, "low" = makin rendah makin baik,
  *         null = netral (tidak diberi warna baik/buruk).
  * value(db, unitId, year) mengembalikan angka atau null.
