@@ -79,7 +79,7 @@ Jika cara otomatis tidak dapat dipakai, gunakan cara manual berikut.
 
 ### 1D. Data per provinsi (mis. desa berlistrik, rasio desa berlistrik)
 
-Data per provinsi tampil di tab **Perbandingan** dan **Analisis** (sektor Ketenagalistrikan) dengan **Cakupan: Provinsi**, dan dapat dipasangkan dengan indikator PLN. Panduan lengkap dengan gambar:
+Data per provinsi tampil di tab **Analisis** (Antar wilayah, Antar tahun, Dua indikator; sektor Ketenagalistrikan) dengan **Cakupan: Provinsi**, dan dapat dipasangkan dengan indikator PLN. Panduan lengkap dengan gambar:
 **`docs/Panduan-Menambah-Data-Provinsi.pdf`**. Ringkasnya:
 
 1. Susun data menjadi empat kolom: **Tahun | Provinsi | Indikator | Nilai**. Ini **aturan baku untuk semua sumber**
@@ -103,7 +103,7 @@ Data per provinsi tampil di tab **Perbandingan** dan **Analisis** (sektor Ketena
 (pendekatan dari bawah ke atas). Baris *Indonesia* di file tidak wajib; jika ada dan angkanya berbeda, Cek Data memberi catatan dan
 baris itu tidak dipakai. Untuk rasio/persen, nilai nasional tidak dapat dijumlahkan, jadi isi baris *Indonesia* jika ingin garis nasional.
 
-**Tahun di luar data PLN** (mis. target sampai 2030, realisasi 2026): pilihan **Tahun** di tab Perbandingan dan Analisis dengan
+**Tahun di luar data PLN** (mis. target sampai 2030, realisasi 2026): pilihan **Tahun** di tab Analisis dengan
 **Cakupan: Provinsi** otomatis memuat semua tahun yang ada di data per provinsi. Indikator PLN pada tahun itu memakai tahun PLN terakhir,
 dengan catatan di bawah grafik. Di tab lain (dan Cakupan: Unit PLN) pilihan tahun tetap mengikuti data PLN.
 
@@ -226,7 +226,7 @@ Untuk sektor Gas dan Kedirgantaraan, kategori baru cukup ditambahkan sebagai bar
 | Perubahan | Di Excel | Di `assets/js/config.js` | Hasil di dashboard |
 |---|---|---|---|
 | Kolom baru, cukup tampil di tabel | Tambah kolom + baris di `data_dictionary` | Tidak perlu | Muncul di tab **Data & Unduh** |
-| Kolom baru dijadikan indikator | Seperti di atas | Tambah entri di `INDICATORS` (A) | Muncul di **Perbandingan** dan **Analisis** |
+| Kolom baru dijadikan indikator | Seperti di atas | Tambah entri di `INDICATORS` (A) | Muncul di **Analisis** |
 | Indikator hasil hitungan (rasio dsb.) | Tidak perlu (jika kolomnya sudah ada) | Tambah entri dengan rumus (B) | Sama seperti di atas |
 | Tampilkan indikator sebagai kartu di Ringkasan | — | Tambah `key`-nya di `SUMMARY_CARDS` | Kartu baru di tab **Ringkasan** |
 | Menghapus kolom | Hapus kolom | Hapus dari `DATA_SCHEMA`; jika dipakai indikator, hapus juga entrinya (C) | Kolom hilang dari tabel/indikator |

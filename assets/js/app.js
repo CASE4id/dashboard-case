@@ -16,11 +16,11 @@
   };
 
   const state = { sector: "listrik", lang: "id", year: null, unit: NATIONAL, tab: "summary", indicator: "electrification_ratio", scope: "units", table: "t01",
-    amode: "xy", ax: "electrification_ratio", ay: "avg_sold_household", alog: "", atrend: "1", abase: "", y1: null, y2: null, params: {} };
+    amode: "region", ind2: "", rsort: "", rdir: "", ax: "electrification_ratio", ay: "avg_sold_household", alog: "", atrend: "1", abase: "", y1: null, y2: null, params: {} };
   const SECTORS = window.SECTORS;
   const MODULES = {}; // sektor lain (gas, udara) mendaftar lewat PK.registerSector
   const sectorCfg = () => SECTORS.find((x) => x.key === state.sector) || SECTORS[0];
-  const ELEC_TABS = [["summary", "tab_summary"], ["generation", "tab_generation"], ["network", "tab_network"], ["compare", "tab_compare"], ["analysis", "tab_analysis"], ["data", "tab_data"]];
+  const ELEC_TABS = [["summary", "tab_summary"], ["generation", "tab_generation"], ["network", "tab_network"], ["analysis", "tab_analysis"], ["data", "tab_data"]];
   let db = null;
   const charts = [];
 
@@ -57,15 +57,16 @@
   /* ---------- URL state ---------- */
   function readHash() {
     const p = new URLSearchParams(location.hash.slice(1));
-    for (const k of ["sector", "lang", "unit", "tab", "indicator", "scope", "table", "amode", "ax", "ay", "alog", "atrend", "abase", "y1", "y2", "aextra", "aright"]) if (p.get(k)) state[k] = p.get(k);
+    for (const k of ["sector", "lang", "unit", "tab", "indicator", "scope", "table", "amode", "ax", "ay", "alog", "atrend", "abase", "y1", "y2", "aextra", "aright", "ind2", "rsort", "rdir"]) if (p.get(k)) state[k] = p.get(k);
     if (p.get("year")) state.year = Number(p.get("year"));
     if (!SECTORS.some((x) => x.key === state.sector)) state.sector = "listrik";
     state.params = Object.fromEntries(p.entries());
-    if (state.tab === "provinces") {   // tautan lama ke tab Provinsi (sekarang bagian dari Perbandingan)
+    if (state.tab === "provinces") {   // tautan lama ke tab Provinsi (sekarang Analisis → Antar wilayah)
       const P = state.params;
       state.tab = "compare"; state.scope = "provinces";
       if (P.pds) state.indicator = !P.pind || P.pind === "__komposisi" ? "pk:" + P.pds : `p:${P.pds}|${P.pind}`;
     }
+    if (state.tab === "compare") { state.tab = "analysis"; state.amode = "region"; }   // tautan lama ke tab Perbandingan
   }
   function writeHash() {
     if (state.sector !== "listrik") {
@@ -78,11 +79,11 @@
     const p = new URLSearchParams({ tab: state.tab, unit: state.unit, year: state.year, lang: state.lang });
     const extra = ELEC_EXTRA.find((x) => x.key === state.tab);
     if (extra && extra.hash) for (const [k, v] of Object.entries(extra.hash() || {})) if (v != null && v !== "") p.set(k, v);
-    if (state.tab === "compare") { p.set("indicator", state.indicator); p.set("scope", state.scope); }
     if (state.tab === "data") p.set("table", state.table);
     if (state.tab === "analysis") {
       p.set("amode", state.amode);
-      if (state.amode === "xy") { p.set("ax", state.ax); p.set("ay", state.ay); p.set("scope", state.scope); if (state.alog) p.set("alog", state.alog); if (state.atrend === "0") p.set("atrend", "0"); if (state.abase) p.set("abase", state.abase); }
+      if (state.amode === "region") { p.set("indicator", state.indicator); p.set("scope", state.scope); for (const k of ["ind2", "rsort", "rdir"]) if (state[k]) p.set(k, state[k]); }
+      else if (state.amode === "xy") { p.set("ax", state.ax); p.set("ay", state.ay); p.set("scope", state.scope); if (state.alog) p.set("alog", state.alog); if (state.atrend === "0") p.set("atrend", "0"); if (state.abase) p.set("abase", state.abase); }
       else { p.set("indicator", state.indicator); p.set("scope", state.scope); if (state.y1) { p.set("y1", state.y1); p.set("y2", state.y2); } if (state.aextra) p.set("aextra", state.aextra); if (state.aright) p.set("aright", state.aright); }
     }
     history.replaceState(null, "", "#" + p.toString());
@@ -129,10 +130,10 @@
     }
     return presentCache.get(y);
   }
-  /* Tahun yang dapat dipilih. Di Perbandingan/Analisis dengan Cakupan Provinsi, tahun data per provinsi (mis. target sampai 2030)
+  /* Tahun yang dapat dipilih. Di Analisis dengan Cakupan Provinsi, tahun data per provinsi (mis. target sampai 2030)
      ikut ditawarkan walaupun data PLN belum ada untuk tahun itu. */
   const provYears = () => (window.PKP && window.PKP.datasets ? window.PKP.datasets.flatMap((d) => d.years) : []);
-  const extendedYears = () => state.sector === "listrik" && ["compare", "analysis"].includes(state.tab) && state.scope === "provinces";
+  const extendedYears = () => state.sector === "listrik" && state.tab === "analysis" && state.scope === "provinces";
   const sectorYears = () => {
     if (state.sector !== "listrik") return MODULES[state.sector] && MODULES[state.sector].data ? MODULES[state.sector].years() : [];
     if (!db) return [];
@@ -208,7 +209,8 @@
         chart.getDatasetMeta(i).data.forEach((bar, j) => {
           const v = ds.data[j];
           if (v == null) return;
-          const txt = (opts.signed && v > 0 ? "+" : "") + (opts.decimals != null ? fmt(v, opts.decimals) : fmtAuto(v)) + (opts.suffix || "");
+          const dec = ds.valueDecimals != null ? ds.valueDecimals : opts.decimals;
+          const txt = (opts.signed && v > 0 ? "+" : "") + (dec != null ? fmt(v, dec) : fmtAuto(v)) + (opts.suffix || "");
           const w = ctx.measureText(txt).width;
           let inside, x;
           if (v >= 0) {
@@ -769,49 +771,94 @@
     },
   };
 
-  function renderCompare() {
+  /* ======================= ANALISIS: ANTAR WILAYAH (dulu tab Perbandingan) ======================= */
+  const REGION_COLORS = [["#1557b0", COLORS.yellow], ["#c9992f", "#e8590c"]];
+  function renderRegion() {
     const P = PKP();
     const kds = state.indicator.startsWith("pk:") ? P.dataset(state.indicator.slice(3)) : null;
     const ind = kds ? null : metric(state.indicator) || IND.electrification_ratio;
     if (ind) state.indicator = ind.key;
+    let ind2 = !kds && state.ind2 ? metric(state.ind2) : null;
+    if (ind2 && ind2.key === ind.key) ind2 = null;
+    if (!kds) state.ind2 = ind2 ? ind2.key : "";
+    const ms = ind ? [ind, ind2].filter(Boolean) : [];
+    const dual = ms.length === 2;
     const ds = kds || (ind.prov ? ind.ds : null);
-    const yr = ds ? ds.yearFor(state.year) : plnYear(state.year);
-    const scopeOK = !ds || provScope();
-    const tgs = scopeOK && ind && yr != null ? targets([ind], [yr]) : [];
-    const rows = tgs.map((tg) => ({ tg, v: mval(ind, tg, yr) })).filter((d) => d.v != null);
-    if (ind) rows.sort((a, b) => (ind.better === "low" ? a.v - b.v : b.v - a.v));
-    const nat = ind && ind.compareNational !== false ? mnat(ind, yr) : null;
+    const yrOf = (m) => myear(m, state.year);
+    const yr = kds ? kds.yearFor(state.year) : yrOf(ind);
+    const scopeOK = kds ? provScope() : ms.every((m) => !m.prov || provScope());
+    const tgs = scopeOK && (kds || yr != null || dual) ? targets(ms, [state.year]) : [];
+    let rows = kds ? [] : tgs.map((tg, i) => ({ tg, i, v: mval(ind, tg, yrOf(ind)), v2: ind2 ? mval(ind2, tg, yrOf(ind2)) : null }))
+      .filter((d) => d.v != null || d.v2 != null);
+    /* Urutan: nilai indikator 1 atau 2, atau kode BPS (Cakupan Provinsi) / urutan Statistik PLN (Cakupan Unit). */
+    if (!["v1", "v2", "code"].includes(state.rsort) || (state.rsort === "v2" && !dual)) state.rsort = "v1";
+    const sortInd = state.rsort === "v2" ? ind2 : ind;
+    const autoDir = state.rsort === "code" ? "asc" : sortInd && sortInd.better === "low" ? "asc" : "desc";
+    if (!["asc", "desc"].includes(state.rdir)) state.rdir = "";
+    const dir = state.rdir || autoDir;
+    const codeOf = (d) => (provScope() ? Math.min(...d.tg.codes) : d.i);
+    const key = (d) => (state.rsort === "code" ? codeOf(d) : state.rsort === "v2" ? d.v2 : d.v);
+    rows.sort((a, b) => {
+      const ka = key(a), kb = key(b);
+      if (ka == null || kb == null) return ka == null && kb == null ? codeOf(a) - codeOf(b) : ka == null ? 1 : -1;
+      return dir === "asc" ? ka - kb : kb - ka;
+    });
+    const nat = ind && !dual && ind.compareNational !== false ? mnat(ind, yrOf(ind)) : null;
     const clickable = rows.some((d) => d.tg.unit);
+    const sameUnit = dual && L(ind.unit) === L(ind2.unit);
 
-    let html = `<div class="context-line"><h2>${esc(T("compare_title"))}</h2><span class="chip">${yr ?? state.year}</span></div>`;
-    html += `<section class="card"><p class="sub">${esc(T(provScope() ? "compare_sub_prov" : "compare_sub"))}</p>
+    const sortOpts = [["v1", ind ? L(ind) : T("indicator")], ...(dual ? [["v2", L(ind2)]] : []), ["code", T(provScope() ? "sort_code_prov" : "sort_code_units")]];
+    let html = `<section class="card"><p class="sub">${esc(T(provScope() ? "compare_sub_prov" : "compare_sub"))}</p>
       <div class="toolbar">
         <label>${esc(T("indicator"))}<select id="indSelect">${metricOptions(true)}</select></label>
+        <label>${esc(T("ind2_label"))}<select id="ind2Select"${kds ? " disabled" : ""}><option value="">${esc(T("none"))}</option>${metricOptions(false)}</select></label>
         ${scopeSelectHtml()}
-      </div>`;
+        ${kds ? "" : `<label>${esc(T("sort_by"))}<select id="sortSelect">${sortOpts.map(([k, l]) => `<option value="${k}">${esc(l)}</option>`).join("")}</select></label>
+        <label>${esc(T("sort_dir"))}<select id="dirSelect"><option value="desc">${esc(T(state.rsort === "code" ? "sort_desc_code" : "sort_desc"))}</option><option value="asc">${esc(T(state.rsort === "code" ? "sort_asc_code" : "sort_asc"))}</option></select></label>`}
+      </div>
+      ${kds ? `<p class="sub">ℹ ${esc(T("ind2_komposisi_off"))}</p>` : ""}`;
     let draw = null;
+    const natLine = dual ? ms.map((m) => { const v = m.compareNational === false && !m.sumNational ? null : mnat(m, yrOf(m)); return v == null ? null : `${L(m)}: ${fmt(v, m.decimals)} ${L(m.unit)}`; }).filter(Boolean) : [];
     if (!scopeOK) html += empty(T("prov_only"));
-    else if (yr == null) html += empty(T("prov_no_year").replace("{title}", L(ds.title)).replace("{year}", state.year));
+    else if (kds && yr == null) html += empty(T("prov_no_year").replace("{title}", L(ds.title)).replace("{year}", state.year));
     else if (kds) { const k = P.komposisi(kds, yr, (codes) => isSelected({ codes, unit: null }), "cRank"); html += `<div class="chart-head right">${pngBtn("cRank")}</div>` + k.html; draw = k.draw; }
-    else html += rows.length ? `<div class="chart-head right">${pngBtn("cRank")}</div><div class="chart-box" style="height:${Math.max(320, rows.length * 26 + 60)}px"><canvas id="cRank"></canvas></div>` : empty();
-    if (ind && ind.note && scopeOK) html += `<p class="foot">${esc(L(ind.note))}</p>`;
-    if (scopeOK) html += provFoot(ind ? [ind] : [{ prov: true, group: kds.title, yearFor: kds.yearFor }], tgs, [state.year]);
+    else if (rows.length) {
+      if (natLine.length) html += `<p class="sub">${esc(unitName(NATIONAL))} · ${esc(natLine.join(" · "))}</p>`;
+      html += `<div class="chart-head right">${pngBtn("cRank")}</div><div class="chart-box" style="height:${Math.max(320, rows.length * (dual ? 40 : 26) + (dual ? 110 : 60))}px"><canvas id="cRank"></canvas></div>`;
+    } else html += empty();
+    for (const m of ms) if (m.note && scopeOK) html += `<p class="foot">${dual ? `<b>${esc(L(m))}</b>: ` : ""}${esc(L(m.note))}</p>`;
+    if (scopeOK) html += provFoot(ind ? ms : [{ prov: true, group: kds.title, yearFor: kds.yearFor }], tgs, [state.year]);
+    if (dual && rows.length) {
+      const cell = (v, m) => `<td class="num">${v == null ? "–" : fmt(v, m.decimals)}</td>`;
+      html += `<details class="mt"><summary>${esc(T("table_values"))}</summary><div class="table-wrap"><table class="data"><thead><tr><th>${esc(T(provScope() ? "col_region" : "unit_name"))}</th>${provScope() ? `<th>${esc(T("col_bps"))}</th>` : ""}
+        <th>${esc(L(ind))}<small>${esc(L(ind.unit))} · ${yrOf(ind) ?? "–"}</small></th><th>${esc(L(ind2))}<small>${esc(L(ind2.unit))} · ${yrOf(ind2) ?? "–"}</small></th></tr></thead><tbody>
+        ${rows.map((d) => `<tr${isSelected(d.tg) ? ' class="selected"' : ""}><td>${esc(d.tg.name)}</td>${provScope() ? `<td>${esc(d.tg.codes.join(", "))}</td>` : ""}${cell(d.v, ind)}${cell(d.v2, ind2)}</tr>`).join("")}
+        </tbody></table></div></details>`;
+    }
     if (provScope()) html += `<div class="toolbar mt">${provXlsxButton()}</div>`;
     html += `</section>`;
-    const tbl = ds && provScope() && yr != null ? P.table(ds, yr, (codes) => isSelected({ codes, unit: null })) : null;
+    const tbl = ds && !dual && provScope() && yr != null ? P.table(ds, yr, (codes) => isSelected({ codes, unit: null })) : null;
     if (tbl) html += tbl.html;
     html += `<section class="map-placeholder mt"><h3>🗺 ${esc(T("map_title"))}</h3><p>${esc(T("map_body"))}</p></section>`;
-    $("#view").innerHTML = html;
+    $("#analysisBody").innerHTML = html;
     $("#indSelect").value = state.indicator;
+    $("#ind2Select").value = kds ? "" : state.ind2;
     $("#scopeSelect").value = state.scope;
     $("#indSelect").onchange = (e) => { state.indicator = e.target.value; render(); };
+    $("#ind2Select").onchange = (e) => { state.ind2 = e.target.value; if (!state.ind2 && state.rsort === "v2") state.rsort = "v1"; render(); };
     $("#scopeSelect").onchange = (e) => { state.scope = e.target.value; render(); };
+    if ($("#sortSelect")) {
+      $("#sortSelect").value = state.rsort; $("#dirSelect").value = dir;
+      $("#sortSelect").onchange = (e) => { state.rsort = e.target.value; state.rdir = ""; render(); };
+      $("#dirSelect").onchange = (e) => { state.rdir = e.target.value === autoDir ? "" : e.target.value; render(); };
+    }
     if (tbl) tbl.bind();
     bindProvXlsx();
+    const yrTxt = dual && yrOf(ind) !== yrOf(ind2) ? `${yrOf(ind) ?? "–"} / ${yrOf(ind2) ?? "–"}` : yr ?? state.year;
     bindPng({ cRank: {
-      title: `${kds ? L(kds.title) : L(ind)}${ind && L(ind.unit) ? ` (${L(ind.unit)})` : ""}, ${yr ?? state.year}`,
-      sub: [T(provScope() ? "compare_rank_prov" : "compare_rank_units"), scopeText()].join(" · "),
-      notes: [ind && ind.note ? L(ind.note) : "", ...[...document.querySelectorAll("#view .foot-list li")].map((li) => li.textContent.trim()), pngSources(ind ? [ind] : [{ prov: true, ds: kds }])],
+      title: `${kds ? L(kds.title) : ms.map((m) => `${L(m)}${L(m.unit) ? ` (${L(m.unit)})` : ""}`).join(" & ")}, ${yrTxt}`,
+      sub: [T(provScope() ? "compare_rank_prov" : "compare_rank_units"), scopeText(), kds ? "" : `${T("sort_by")}: ${(sortOpts.find((o) => o[0] === state.rsort) || [])[1]}`, natLine.length ? `${unitName(NATIONAL)}: ${natLine.join("; ")}` : ""].filter(Boolean).join(" · "),
+      notes: [...ms.filter((m) => m.note).map((m) => L(m.note)), ...[...document.querySelectorAll("#analysisBody .foot-list li")].map((li) => li.textContent.trim()), pngSources(ind ? ms : [{ prov: true, ds: kds }])],
     } });
     if (draw) return draw();
     if (!rows.length) return;
@@ -821,18 +868,27 @@
       const better = ind.better === "high" ? d.v >= nat : d.v <= nat;
       return better ? COLORS.good : COLORS.bad;
     };
+    const labelOf = (m) => `${L(m)}${L(m.unit) ? ` (${L(m.unit)})` : ""}`;
+    const datasets = dual
+      ? ms.map((m, k) => ({ label: labelOf(m), ind: m, data: rows.map((d) => (k ? d.v2 : d.v)), valueDecimals: m.decimals, xAxisID: k && !sameUnit ? "x2" : "x",
+          backgroundColor: rows.map((d) => REGION_COLORS[k][isSelected(d.tg) ? 1 : 0]), borderRadius: 3, barPercentage: 0.9, categoryPercentage: 0.8 }))
+      : [{ label: labelOf(ind), ind, data: rows.map((d) => d.v), backgroundColor: rows.map(color), borderRadius: 4 }];
+    const scales = { x: { ticks: numTicks, title: { display: dual, text: sameUnit ? L(ind.unit) : labelOf(ind), color: REGION_COLORS[0][0] } }, y: { grid: { display: false }, ticks: { autoSkip: false } } };
+    if (dual && !sameUnit) scales.x2 = { position: "top", ticks: numTicks, grid: { drawOnChartArea: false }, title: { display: true, text: labelOf(ind2), color: "#9a6f12" } };
     makeChart("cRank", {
       type: "bar",
       plugins: [nationalLinePlugin],
-      data: {
-        labels: rows.map((d) => d.tg.name),
-        datasets: [{ label: `${L(ind)}${L(ind.unit) ? ` (${L(ind.unit)})` : ""}`, data: rows.map((d) => d.v), backgroundColor: rows.map(color), borderRadius: 4 }],
-      },
+      data: { labels: rows.map((d) => d.tg.name), datasets },
       options: {
         indexAxis: "y",
-        layout: { padding: { top: 18 } },
-        plugins: { legend: { display: false }, nationalLine: { value: nat, label: T("national_line"), decimals: ind.decimals }, barValues: { enabled: true, decimals: ind.decimals } },
-        scales: { x: { ticks: numTicks }, y: { grid: { display: false }, ticks: { autoSkip: false } } },
+        layout: { padding: { top: dual ? 4 : 18 } },
+        plugins: {
+          legend: { display: dual, position: "bottom", labels: { usePointStyle: true, generateLabels: (ch) => ch.data.datasets.map((d, i) => ({ text: d.label + (dual && !sameUnit ? ` · ${T(i ? "axis_top" : "axis_bottom")}` : ""), fillStyle: REGION_COLORS[i][0], strokeStyle: REGION_COLORS[i][0], pointStyle: "rectRounded", datasetIndex: i })) } },
+          nationalLine: { value: nat, label: T("national_line"), decimals: ind.decimals },
+          barValues: { enabled: true, decimals: ind.decimals },
+          tooltip: { callbacks: { label: (c) => (c.raw == null ? null : ` ${c.dataset.label}: ${fmt(c.raw, c.dataset.ind.decimals)}`) } },
+        },
+        scales,
         onClick: (_e, els) => { if (els.length && rows[els[0].index].tg.unit) goUnit(rows[els[0].index].tg.unit, "summary"); },
         onHover: (e, els) => (e.native.target.style.cursor = clickable && els.length && rows[els[0].index].tg.unit ? "pointer" : "default"),
       },
@@ -924,7 +980,7 @@
   function pngSources(ms) {
     const out = [L(sectorCfg().source || CFG.source)];
     ms.forEach((m) => { if (m && m.prov && m.ds && m.ds.source && !out.includes(m.ds.source)) out.push(m.ds.source); });
-    return `${T("source_label")}: ${out.filter(Boolean).join("; ")}`;
+    return `${T("source_label")}: ${out.filter(Boolean).map((x) => String(x).replace(/\.\s*$/, "")).join("; ")}.`;
   }
   function bindPng(meta) {
     document.querySelectorAll("[data-png]").forEach((b) => (b.onclick = () => exportPng(b.dataset.png, meta[b.dataset.png] || {})));
@@ -977,16 +1033,16 @@
 
   function renderAnalysis() {
     const multi = sectorYears().length > 1;
-    if (state.amode !== "years") state.amode = "xy";
-    let html = `<div class="context-line"><h2>${esc(T("analysis_title"))}</h2><span class="chip">${state.amode === "xy" ? state.year : esc(T("mode_years"))}</span></div>`;
+    if (!["region", "years", "xy"].includes(state.amode)) state.amode = "region";
+    let html = `<div class="context-line"><h2>${esc(T("analysis_title"))}</h2><span class="chip">${state.amode === "years" ? esc(T("mode_years")) : state.year}</span></div>`;
     html += `<div class="seg" role="group" aria-label="${esc(T("analysis_title"))}">
-      <button type="button" data-mode="xy" aria-pressed="${state.amode === "xy"}">${esc(T("mode_xy"))}</button>
-      <button type="button" data-mode="years" aria-pressed="${state.amode === "years"}">${esc(T("mode_years"))}</button>
+      ${[["region", "mode_region"], ["years", "mode_years"], ["xy", "mode_xy"]].map(([k, l]) => `<button type="button" data-mode="${k}" aria-pressed="${state.amode === k}">${esc(T(l))}</button>`).join("")}
     </div>`;
     html += `<div id="analysisBody"></div>`;
     $("#view").innerHTML = html;
     document.querySelectorAll(".seg button").forEach((b) => (b.onclick = () => { state.amode = b.dataset.mode; render(); }));
-    if (state.amode === "xy") renderScatter(multi);
+    if (state.amode === "region") renderRegion();
+    else if (state.amode === "xy") renderScatter(multi);
     else renderYears();
   }
 
@@ -1317,7 +1373,7 @@
   }
 
   /* ---------- Main render ---------- */
-  const RENDER = { summary: renderSummary, generation: renderGeneration, network: renderNetwork, compare: renderCompare, analysis: renderAnalysis, data: renderData };
+  const RENDER = { summary: renderSummary, generation: renderGeneration, network: renderNetwork, analysis: renderAnalysis, data: renderData };
   /* Tab tambahan sektor Ketenagalistrikan (PK.registerElecTab): tampil hanya jika available(). Saat ini tidak dipakai. */
   const ELEC_EXTRA = [];
   const elecTabs = () => {

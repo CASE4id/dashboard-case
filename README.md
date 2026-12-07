@@ -30,7 +30,7 @@ data/referensi/            provinsi.xlsx (38 provinces, BPS codes, accepted alte
 data/provinsi/             province-level datasets + daftar-indikator.xlsx (shown with Scope: Provinces)
 ```
 
-- A sector's data are loaded only when it is opened. The URL hash keeps the view (`#sector=gas&tab=trend&series=g04.total`, or for electricity `#tab=compare&unit=uid_aceh&year=2025&lang=en`), so a view can be shared as a link.
+- A sector's data are loaded only when it is opened. The URL hash keeps the view (`#sector=gas&tab=trend&series=g04.total`, or for electricity `#tab=analysis&amode=region&unit=uid_aceh&year=2025&lang=en`), so a view can be shared as a link.
 - **Electricity:** the site looks for `data/listrik/statistik-pln-{year}.xlsx` for years `firstYear` to `lastYear`; missing years produce harmless 404s. The year always comes from the **file name**. Sheets read: `t01 t02 t08 t16 t19 t21 t23 t28 t29 t30 units data_dictionary`, plus optional `catatan` (notes on KPI cards) and `kualitas_data` (data-quality notes, shown in Analisis → Antar tahun and the Data tab). The unit list shows the units that have data in the selected year; `unit_name_reported` keeps the name printed in that year's report.
 - **Gas / air transport:** only the file with the highest year in its name is read (older editions can stay as an archive). Gas sheets `g01`–`g10` are wide (one row per category, one column per year); air sheets `a01`–`a06` are long (one row per year/category). Both have `tabel` (titles), `catatan` (notes) and, for air, `kamus` (column labels).
 - Indicators with a known break in the series have `trendFrom` in `config.js`; the between-years analysis starts there by default.
@@ -49,15 +49,15 @@ Details: `tools/ekstraksi/README.md`, section 0.
 Simple province data (e.g. villages by electricity status) live in `data/provinsi/`, one tidy workbook per dataset
 (sheets `info`, `indikator`, `data` = Tahun | Kode BPS | Provinsi | Indikator | Nilai). `data/provinsi/daftar-indikator.xlsx`
 (sheet `daftar`: file | tampilkan | urutan) lists what is shown. `assets/js/data-provinsi.js` loads them; they appear in the
-**Perbandingan** and **Analisis** tabs when Scope = Provinces (indicator keys `p:FILE|INDIKATOR`; `ps:…` = share of the `penyebut`
-indicator or, with `komposisi = ya`, of the sum of all indicators; `pk:FILE` = 100 % composition view in Perbandingan).
+**Analisis** tab (all three modes) when Scope = Provinces (indicator keys `p:FILE|INDIKATOR`; `ps:…` = share of the `penyebut`
+indicator or, with `komposisi = ya`, of the sum of all indicators; `pk:FILE` = 100 % composition view in Analisis → Antar wilayah).
 
 With Scope = Provinces, PLN indicators are also shown by province: `data/referensi/pln-provinsi.xlsx` maps each PLN unit to BPS
 province codes. Per table and year `app.js` uses PLN's own province rows where they exist, otherwise the unit as one combined area
 (e.g. Kalimantan Timur + Kalimantan Utara); when two indicators (or two years) split areas differently, areas are merged to the
 finest common level. Counts are summed for combined areas; fractions/percentages are not (those areas are skipped).
-Old links `#tab=provinces…` are redirected to Perbandingan.
-The Data & Unduh tab (and Perbandingan with Scope = Provinces) offers one Excel download with every PLN indicator for all
+Old links `#tab=provinces…` and `#tab=compare…` are redirected to Analisis → Antar wilayah (the former Perbandingan tab).
+The Data & Unduh tab (and Analisis → Antar wilayah with Scope = Provinces) offers one Excel download with every PLN indicator for all
 years by province (BPS code and BPS spelling from the `nama_bps` column of `data/referensi/provinsi.xlsx`; combined areas as e.g.
 `64;65`), plus the province datasets.
 
@@ -96,7 +96,7 @@ Add an entry to `INDICATORS` in `config.js`. There are two kinds:
 - **A column from a table:** set `table` and `column`.
 - **A computed value:** set a `value(db, unitId, year)` function.
 
-An indicator added this way appears automatically in the **Perbandingan** (Compare) ranking and both **Analisis** modes. To also show it as a summary card, add its key to `SUMMARY_CARDS`.
+An indicator added this way appears automatically in all three **Analisis** modes (Antar wilayah ranking, Antar tahun, Dua indikator). To also show it as a summary card, add its key to `SUMMARY_CARDS`.
 For a computed indicator, also list the columns it reads in `uses` (e.g. `["t01.peak_load_mw"]`, wildcards like `"t21.*_mw"` allowed) so Cek Data can name the affected indicator when a column disappears.
 
 `DATA_SCHEMA` in `config.js` lists the columns that Cek Data requires per sheet (the columns read by the charts and indicators). It is the single place to update when a column is intentionally dropped. New columns need not be listed: Cek Data reports them as notes and they appear in the Data tab.
@@ -107,7 +107,7 @@ The staff-facing version of this, with copy-paste templates, is in PANDUAN-UPDAT
 The map was removed because no spatial data is available yet. To add it:
 1. Add a province boundary GeoJSON to `data/geo/`, preferably the official boundaries from BIG.
 2. Map each feature to a `prov_*` `unit_id`, either through a property on the feature or a small lookup table.
-3. Add Leaflet to `assets/vendor/` and render a choropleth on the *Perbandingan* tab, using the indicator already selected there. A placeholder card for this is already in that tab.
+3. Add Leaflet to `assets/vendor/` and render a choropleth in *Analisis → Antar wilayah*, using the indicator already selected there. A placeholder card for this is already in that view.
 4. Set `mapEnabled: true` in `config.js`.
 
 Note that most indicators are reported per PLN unit (UID/UIW), which can span several provinces. Province-level values exist mainly in tables t01, t08, t19 and t21.

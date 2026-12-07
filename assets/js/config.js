@@ -61,7 +61,7 @@ window.PLANT_TYPES = [
 ];
 
 /* ---------------------------------------------------------------------
- * Indikator utama (kartu KPI & tab Perbandingan).
+ * Indikator utama (kartu KPI & Analisis).
  * better: "high" = makin tinggi makin baik, "low" = makin rendah makin baik,
  *         null = netral (tidak diberi warna baik/buruk).
  * value(db, unitId, year) mengembalikan angka atau null.
