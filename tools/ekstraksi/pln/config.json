@@ -1580,5 +1580,145 @@
     50
    ]
   }
+ },
+ "2026": {
+  "t01": {
+   "pages": [
+    17
+   ]
+  },
+  "t02": {
+   "pages": [
+    18,
+    19
+   ],
+   "keys": [
+    "purchased_gwh",
+    "project_gwh",
+    "received_other_unit_gwh",
+    "own_production_gwh",
+    "leased_gwh",
+    "own_use_power_plant_gwh",
+    "own_use_power_plant_pct",
+    "net_production_gwh",
+    "own_use_substation_gwh",
+    "own_use_substation_pct",
+    "transmission_losses_gwh",
+    "transmission_losses_pct",
+    "transfer_other_unit_gwh",
+    "transfer_distribution_gwh",
+    "own_use_distr_substation_gwh",
+    "own_use_distr_substation_pct",
+    "distribution_losses_gwh",
+    "distribution_losses_pct",
+    "energy_losses_gwh",
+    "energy_losses_pct",
+    "energy_losses_own_use_gwh",
+    "energy_losses_own_use_pct",
+    "energy_consumption_gwh",
+    "energy_consumption_pct"
+   ],
+   "split": 10
+  },
+  "t08": {
+   "pages": [
+    25
+   ],
+   "keys": [
+    "households_kwh",
+    "industry_kwh",
+    "business_kwh",
+    "social_kwh",
+    "gov_office_kwh",
+    "street_lighting_kwh",
+    "total_kwh"
+   ]
+  },
+  "t16": {
+   "pages": [
+    34
+   ]
+  },
+  "t19": {
+   "pages": [
+    37
+   ],
+   "keys": [
+    "households_thousand",
+    "household_customers",
+    "electrification_ratio_pct"
+   ]
+  },
+  "t21": {
+   "pages": [
+    39
+   ],
+   "keys": [
+    "hydro_mw",
+    "mini_hydro_mw",
+    "micro_hydro_mw",
+    "steam_mw",
+    "gas_mw",
+    "combined_cycle_mw",
+    "geothermal_mw",
+    "diesel_mw",
+    "gas_engine_mw",
+    "solar_mw",
+    "wind_mw",
+    "biomass_mw",
+    "pln_owned_subtotal_mw",
+    "leased_mw",
+    "ipp_mw",
+    "total_mw",
+    "total_share_pct"
+   ]
+  },
+  "t23": {
+   "pages": [
+    42,
+    43
+   ],
+   "keys": [
+    "own_hydro_gwh",
+    "own_mini_hydro_gwh",
+    "own_micro_hydro_gwh",
+    "own_steam_gwh",
+    "own_gas_gwh",
+    "own_combined_cycle_gwh",
+    "own_geothermal_gwh",
+    "own_diesel_gwh",
+    "own_gas_engine_gwh",
+    "own_solar_gwh",
+    "own_wind_gwh",
+    "own_biomass_gwh",
+    "leased_diesel_gwh",
+    "leased_gas_engine_gwh",
+    "leased_gas_gwh",
+    "leased_combined_cycle_gwh",
+    "leased_steam_gwh",
+    "leased_hydro_gwh",
+    "leased_solar_gwh",
+    "own_and_leased_subtotal_gwh",
+    "purchased_and_project_gwh",
+    "total_gwh",
+    "total_share_pct"
+   ],
+   "split": 10
+  },
+  "t28": {
+   "pages": [
+    48
+   ]
+  },
+  "t29": {
+   "pages": [
+    49
+   ]
+  },
+  "t30": {
+   "pages": [
+    50
+   ]
+  }
  }
 }
