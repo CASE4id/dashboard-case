@@ -396,6 +396,7 @@
     <tr><td><code>data/gas/</code></td><td>Statistik Gas, <b>satu file berisi semua tahun</b>: <code>statistik-gas-2024.xlsx</code></td><td>Petugas data</td></tr>
     <tr><td><code>data/udara/</code></td><td>Statistik Transportasi Udara, satu file berisi semua tahun: <code>statistik-udara-2024.xlsx</code></td><td>Petugas data</td></tr>
     <tr><td><code>data/provinsi/</code></td><td>Data per provinsi (satu file per kelompok data) dan <code>daftar-indikator.xlsx</code> (file yang ditampilkan)</td><td>Petugas data (Bab 5)</td></tr>
+    <tr><td><code>sumber/pln/</code></td><td>PDF Statistik PLN (<code>statistik-pln-TAHUN.pdf</code>); mengunggah PDF ke sini menjalankan ekstraksi otomatis (4.5)</td><td>Petugas data</td></tr>
     <tr><td><code>data/referensi/</code></td><td>Nama dan kode provinsi BPS, pemetaan unit PLN ke provinsi, templat data per provinsi</td><td>Admin (jarang)</td></tr>
     <tr><td><code>docs/</code></td><td>Buku panduan ini (PDF) dan sumbernya</td><td>Pihak teknis</td></tr>
     <tr><td><code>PANDUAN-UPDATE-DATA.md</code></td><td>Panduan singkat pembaruan data (versi teks dari Bab 4–5)</td><td>Admin</td></tr>
@@ -483,7 +484,7 @@
   <div class="box tip"><b>Memperbaiki file yang sudah diunggah</b>
     Unggah ulang file dengan <b>nama yang sama persis</b> ke folder yang sama. GitHub menggantikan file lama; versi lama tetap tersimpan di riwayat.</div>
   <div class="box danger"><b>Batas ukuran</b>
-    Unggah lewat situs GitHub dibatasi 25 MB per file. File data dashboard hanya ±20–80 KB, jadi tidak masalah. Jangan mengunggah PDF publikasi ke repositori.</div>
+    Unggah lewat situs GitHub dibatasi 25 MB per file. File data dashboard hanya ±20–80 KB, jadi tidak masalah. PDF publikasi tidak diunggah ke folder <code>data</code>; PDF Statistik PLN diunggah ke <code>sumber/pln</code> (4.5).</div>
 
   <h2 id="s4-4">4.4 Memeriksa hasil dan mengembalikan versi lama</h2>
   <ol class="steps">
@@ -502,14 +503,19 @@
   <h2 id="s4-5">4.5 Cara otomatis dari PDF (Ketenagalistrikan)</h2>
   <p>File Statistik PLN dapat dibuat otomatis dari PDF-nya. GitHub membaca PDF, memeriksa hasilnya, lalu membuat <b>pull request</b>
   berisi file data dan laporan peninjauan. Tidak ada yang tampil di dashboard sebelum pull request di-<i>merge</i> oleh orang.</p>
+  <h3>Cara A · Unggah PDF (disarankan)</h3>
   <ol class="steps">
-    <li>Siapkan <b>tautan langsung ke file PDF</b> Statistik PLN (tautan yang langsung mengunduh file <code>.pdf</code>), atau tautan Google Drive (lihat kotak di bawah).</li>
-    <li>Di repositori, buka tab <b>Actions</b> → pilih <b>Tambah data PLN dari PDF</b> di kiri → klik <b>Run workflow</b> di kanan.</li>
-    <li>Isi <b>tahun data</b> (mis. 2026) dan <b>tautan PDF</b>, lalu klik tombol hijau <b>Run workflow</b>. Tunggu ±3 menit.</li>
+    <li>Unduh PDF Statistik PLN dari situs PLN ke komputer Anda. Ganti namanya menjadi <code>statistik-pln-2026.pdf</code> (tahun data).</li>
+    <li>Di repositori, buka folder <code>sumber</code> → <code>pln</code> → <b>Add file</b> → <b>Upload files</b> → seret PDF → <b>Commit changes</b>.</li>
+    <li>Workflow <b>Tambah data PLN dari PDF</b> berjalan sendiri (lihat tab <b>Actions</b>). Tunggu ±3 menit.</li>
     <li>Buka tab <b>Pull requests</b> → <i>Data Statistik PLN 2026 (otomatis dari PDF)</i> dan baca laporannya.</li>
   </ol>
   <div class="path"><div class="lbl">Jalur klik (ilustrasi)</div>
-    <span class="k">Actions</span><span class="a">→</span><span class="k">Tambah data PLN dari PDF</span><span class="a">→</span><span class="k">Run workflow ▾</span><span class="a">→</span><span class="k">tahun + tautan PDF</span><span class="a">→</span><span class="k btn">Run workflow</span><span class="a">→</span><span class="k">Pull requests</span></div>
+    <span class="k">sumber</span><span class="a">→</span><span class="k">pln</span><span class="a">→</span><span class="k">Add file ▾</span><span class="a">→</span><span class="k">Upload files</span><span class="a">→</span><span class="k btn">Commit changes</span><span class="a">→</span><span class="k">Actions</span><span class="a">→</span><span class="k">Pull requests</span></div>
+  <h3>Cara B · Tautan PDF (untuk PDF di atas 25 MB)</h3>
+  <p>Browser GitHub hanya menerima file hingga <b>25 MB</b>. Untuk PDF yang lebih besar: tab <b>Actions</b> → <b>Tambah data PLN dari PDF</b> →
+  <b>Run workflow</b> → isi <b>tahun</b> dan <b>tautan langsung ke PDF</b> → <b>Run workflow</b>. Kolom tautan boleh dikosongkan jika PDF tahun itu
+  sudah ada di <code>sumber/pln</code> (mis. untuk menjalankan ulang).</p>
   <table>
     <tr><th style="width:30%">Laporan menyatakan</th><th>Arti</th><th style="width:34%">Tindakan</th></tr>
     <tr><td>✅ <b>Siap ditinjau</b></td><td>Semua tabel lolos pemeriksaan otomatis</td><td>Cocokkan angka nasional (bagian 1) dan daftar perubahan besar (bagian 4) dengan PDF, lalu <b>Merge</b></td></tr>
@@ -519,11 +525,10 @@
     Pemeriksaan otomatis menangkap salah baca angka, jumlah yang tidak cocok, dan label baris yang tertukar, tetapi tidak semua
     kesalahan di PDF. Selalu cocokkan angka nasional dan beberapa sel acak dengan PDF sebelum <i>merge</i>. Uji coba pada laporan
     2014–2025: pada sebagian besar tahun, PLN mengubah susunan kolom satu atau dua tabel, sehingga bantuan teknis singkat masih sering diperlukan.</div>
-  <div class="box tip"><b>Jika unduhan PDF gagal (✗ merah di langkah "Ekstraksi PDF", pesan "PDF tidak dapat diunduh")</b>
-    Server GitHub berada di luar Indonesia, dan situs PLN kadang memutus unduhan dari luar negeri. Unduhan sudah diulang otomatis hingga
-    6 kali. Jika tetap gagal: (1) unduh PDF di browser Anda, (2) unggah ke <b>Google Drive</b>, (3) klik <b>Share</b> → <i>General access</i> =
-    <b>Anyone with the link</b> → <b>Copy link</b>, (4) jalankan ulang workflow dengan tautan Drive itu sebagai tautan PDF. PDF tidak disimpan di repositori;
-    setelah selesai, berbagi di Drive boleh dimatikan lagi.</div>
+  <div class="box tip"><b>Jika unduhan dari tautan gagal ("PDF tidak dapat diunduh")</b>
+    Server GitHub berada di luar Indonesia, dan situs PLN kadang memutus unduhan dari luar negeri; unduhan sudah diulang otomatis hingga 6 kali.
+    Jika tetap gagal, pakai Cara A, atau unggah PDF ke <b>Google Drive</b> → <b>Share</b> → <i>General access</i> = <b>Anyone with the link</b> →
+    <b>Copy link</b>, lalu jalankan ulang dengan tautan Drive itu.</div>
 </section>
 
 <section>

@@ -51,11 +51,11 @@ Nama file: huruf kecil semua, tanpa spasi, pakai tanda hubung `-`.
 
 File Statistik PLN dapat dibuat otomatis dari PDF-nya, tanpa mengetik angka:
 
-1. Siapkan **tautan langsung ke file PDF** Statistik PLN (tautan yang langsung mengunduh file `.pdf`, bukan halaman web).
-   Jika unduhan dari situs PLN gagal ("PDF tidak dapat diunduh"), unduh PDF di browser, unggah ke Google Drive,
-   atur **Share → Anyone with the link**, lalu pakai tautan Drive itu.
-2. Di repositori GitHub, buka tab **Actions** → pilih **Tambah data PLN dari PDF** (kiri) → klik **Run workflow** (kanan).
-3. Isi **Tahun data** (mis. `2026`) dan **tautan PDF** → klik tombol hijau **Run workflow**. Tunggu ±3 menit.
+1. Unduh PDF Statistik PLN ke komputer, ganti namanya menjadi **`statistik-pln-2026.pdf`** (tahun data).
+2. Di repositori GitHub, buka folder **`sumber/pln`** → **Add file → Upload files** → seret PDF → **Commit changes**.
+3. Workflow **Tambah data PLN dari PDF** berjalan sendiri (tab **Actions**). Tunggu ±3 menit.
+   PDF di atas 25 MB tidak bisa diunggah lewat browser: tab **Actions** → **Tambah data PLN dari PDF** → **Run workflow**,
+   isi tahun dan tautan langsung ke PDF (atau tautan Google Drive dengan **Anyone with the link** jika situs PLN memutus unduhan).
 4. Buka tab **Pull requests** → pull request **Data Statistik PLN 2026 (otomatis dari PDF)**. Isinya berupa laporan:
    - **✅ Siap ditinjau**: cocokkan angka nasional dan daftar perubahan besar dengan PDF, lalu **Merge pull request** → **Confirm merge**.
    - **⚠️ Perlu bantuan teknis** (pull request berstatus *Draft*): biasanya PLN mengubah susunan kolom tabel. Minta bantuan teknis

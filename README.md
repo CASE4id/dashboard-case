@@ -23,6 +23,7 @@ assets/js/sektor-umum.js   Shared helpers for national-level sectors (KPI cards,
 assets/js/sektor-gas.js    Gas transmission tabs
 assets/js/sektor-udara.js  Air transport tabs
 assets/vendor/             Bundled libraries, with no CDN dependency
+sumber/pln/                Statistik PLN PDFs; pushing one runs the extraction workflow
 tools/ekstraksi/           PDF extraction toolkit (Statistik PLN, BPS gas/air) + automation; see its README
 .github/workflows/         tambah-data-pln.yml: "Tambah data PLN dari PDF" (PDF → data file → pull request)
 docs/                      Buku Panduan (PDF guidebook) and its source
