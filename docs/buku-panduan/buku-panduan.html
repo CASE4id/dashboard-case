@@ -104,6 +104,7 @@
   <h1>Daftar Isi</h1>
   <ul class="toc">
     <li><a href="#bab1"><span class="t">1. Mengenal Dashboard PraKTIk</span><span class="pg" data-for="bab1"></span></a></li>
+    <li class="s"><a href="#s1-1"><span class="t">1.1 Indikator dan sumber data per sektor</span><span class="pg" data-for="s1-1"></span></a></li>
     <li><a href="#bab2"><span class="t">2. Menggunakan Dashboard</span><span class="pg" data-for="bab2"></span></a></li>
     <li class="s"><a href="#s2-1"><span class="t">2.1 Bagian atas: sektor, bahasa, filter, tab</span><span class="pg" data-for="s2-1"></span></a></li>
     <li class="s"><a href="#s2-2"><span class="t">2.2 Sektor Ketenagalistrikan: Ringkasan, Pembangkitan, Jaringan</span><span class="pg" data-for="s2-2"></span></a></li>
@@ -165,6 +166,89 @@
     Data ketenagalistrikan disajikan <b>per unit PLN</b>, bukan per provinsi. Untuk unit distribusi/wilayah, kapasitas pembangkit
     hanya mencakup pembangkit yang dikelola unit tersebut (umumnya sistem terisolasi), bukan seluruh sistem interkoneksi.
     Dashboard menampilkan catatan ini secara otomatis.</div>
+
+  <h2 id="s1-1">1.1 Indikator dan sumber data per sektor</h2>
+  <p>Daftar berikut sesuai isi dashboard saat buku ini disusun (Desember 2026). Setiap grafik dan tabel di dashboard juga mencantumkan sumbernya
+  di bagian bawah. Data yang ditambahkan kemudian (Bab 4 dan 5) tidak otomatis masuk ke daftar ini.</p>
+
+  <h3>Ketenagalistrikan · indikator utama (kartu Ringkasan dan Analisis)</h3>
+  <div class="keep">
+  <p style="font-size:9.5pt;color:var(--muted)">Sumber: PT PLN (Persero), <b>Statistik PLN</b> 2014–2025, diolah Direktorat TKKA. Tersedia per unit PLN dan nasional; sebagian juga per provinsi.</p>
+  <table>
+    <tr><th style="width:36%">Indikator</th><th style="width:17%">Satuan</th><th style="width:20%">Tabel Statistik PLN</th><th>Keterangan</th></tr>
+    <tr><td>Rasio Elektrifikasi</td><td>%</td><td>T19</td><td>Pelanggan rumah tangga PLN ÷ rumah tangga; tanpa pelanggan non-PLN</td></tr>
+    <tr><td>SAIDI</td><td>jam/pelanggan</td><td>T16</td><td>Rata-rata lama padam per pelanggan per tahun</td></tr>
+    <tr><td>SAIFI</td><td>kali/pelanggan</td><td>T16</td><td>Rata-rata frekuensi padam per pelanggan per tahun</td></tr>
+    <tr><td>Susut Distribusi</td><td>%</td><td>T02</td><td>Energi yang hilang di jaringan distribusi</td></tr>
+    <tr><td>Susut Energi Total</td><td>%</td><td>T02</td><td>Susut trafo, transmisi, dan distribusi</td></tr>
+    <tr><td>Konsumsi per Pelanggan Rumah Tangga</td><td>kWh/pelanggan</td><td>T08</td><td>Energi terjual rata-rata per pelanggan rumah tangga</td></tr>
+    <tr><td>Konsumsi per Pelanggan (Semua Golongan)</td><td>kWh/pelanggan</td><td>T08</td><td>Energi terjual rata-rata per pelanggan</td></tr>
+    <tr><td>Kapasitas Terpasang</td><td>MW</td><td>T01</td><td>Pembangkit milik PLN, sewa, dan IPP</td></tr>
+    <tr><td>Beban Puncak</td><td>MW</td><td>T01</td><td>—</td></tr>
+    <tr><td>Cadangan Daya (Reserve Margin)</td><td>%</td><td>T01 (dihitung)</td><td>(Daya mampu − beban puncak) ÷ beban puncak</td></tr>
+    <tr><td>Porsi EBT pada Pembangkit Milik PLN</td><td>%</td><td>T21 (dihitung)</td><td>Hanya pembangkit milik PLN</td></tr>
+  </table>
+  </div>
+  <div class="keep">
+  <p><b>Data lain Ketenagalistrikan</b> (tab Pembangkitan, Jaringan &amp; Susut, dan Data &amp; Unduh), juga dari Statistik PLN:</p>
+  <table>
+    <tr><th style="width:12%">Tabel</th><th style="width:40%">Judul</th><th>Isi utama</th></tr>
+    <tr><td>T01</td><td>Neraca Daya</td><td>Kapasitas terpasang, daya mampu, beban puncak</td></tr>
+    <tr><td>T02</td><td>Neraca Energi</td><td>Energi dibeli, diproduksi, disalurkan; pemakaian sendiri dan susut per tahap</td></tr>
+    <tr><td>T08</td><td>Energi Terjual Rata-rata per Jenis Pelanggan</td><td>Rumah tangga, industri, bisnis, sosial, kantor pemerintah, penerangan jalan</td></tr>
+    <tr><td>T16</td><td>SAIDI dan SAIFI</td><td>Lama dan frekuensi padam</td></tr>
+    <tr><td>T19</td><td>Rasio Elektrifikasi</td><td>Penduduk, rumah tangga, pelanggan rumah tangga, kWh terjual per kapita</td></tr>
+    <tr><td>T21</td><td>Kapasitas Terpasang</td><td>Per jenis pembangkit (PLTA, PLTU, PLTG, PLTGU, PLTP, PLTD, PLTMG, PLTS, PLTB, PLTBm, …), sewa, IPP</td></tr>
+    <tr><td>T23</td><td>Energi yang Diproduksi per Jenis Pembangkit</td><td>Produksi sendiri, sewa, dan pembelian per jenis pembangkit</td></tr>
+    <tr><td>T28</td><td>Panjang Jaringan Transmisi</td><td>Per tegangan (25–30, 70, 150, 275, 500 kV)</td></tr>
+    <tr><td>T29</td><td>Panjang Jaringan Distribusi</td><td>Tegangan menengah dan tegangan rendah</td></tr>
+    <tr><td>T30</td><td>Jumlah dan Daya Terpasang Trafo Gardu Induk</td><td>Jumlah unit dan MVA per tegangan</td></tr>
+  </table>
+  </div>
+
+  <h3>Ketenagalistrikan · data per provinsi (Cakupan: Provinsi)</h3>
+  <table>
+    <tr><th style="width:34%">Data</th><th style="width:38%">Indikator</th><th style="width:12%">Tahun</th><th>Sumber</th></tr>
+    <tr><td>Jumlah Desa Menurut Sambungan Listrik Rumah Tangga</td><td>Jumlah desa; desa dengan rumah berlistrik PLN; berlistrik non-PLN; tidak berlistrik
+      (desa, dan % dari jumlah desa)</td><td>2018–2025</td><td>BPS (Potensi Desa dan data tahunan); sebagian tahun hasil interpolasi, lihat catatan di dashboard</td></tr>
+    <tr><td>Target Pengembangan SPKLU 2024–2030</td><td>Target jumlah SPKLU (unit)</td><td>2023–2030</td><td>Kepmen ESDM No. 24/2025</td></tr>
+    <tr><td>Realisasi Pengembangan SPKLU</td><td>Realisasi SPKLU (unit)</td><td>2026</td><td>petaspklu.id</td></tr>
+  </table>
+  <p style="font-size:9.5pt;color:var(--muted)">Untuk data jumlah (desa, unit), angka Indonesia = jumlah seluruh provinsi (Bab 2.4).</p>
+
+  <h3>Transmisi Gas</h3>
+  <div class="keep">
+  <p style="font-size:9.5pt;color:var(--muted)">Sumber: BPS, <b>Statistik Gas</b> 2020–2024 (Survei Tahunan Perusahaan Gas). Angka nasional.</p>
+  <table>
+    <tr><th style="width:12%">Tabel</th><th style="width:52%">Judul</th><th>Satuan</th></tr>
+    <tr><td>G01</td><td>Banyaknya pekerja menurut tingkat pendidikan</td><td>orang</td></tr>
+    <tr><td>G02</td><td>Nilai balas jasa pekerja menurut jenis balas jasa</td><td>juta Rp</td></tr>
+    <tr><td>G03</td><td>Banyaknya pelanggan menurut jenis pelanggan</td><td>pelanggan</td></tr>
+    <tr><td>G04</td><td>Volume penjualan gas menurut jenis pelanggan</td><td>MMSCF</td></tr>
+    <tr><td>G05</td><td>Nilai penjualan gas menurut jenis pelanggan</td><td>juta Rp</td></tr>
+    <tr><td>G06</td><td>Rata-rata harga penjualan gas per MSCF menurut jenis pelanggan</td><td>Rp/MSCF</td></tr>
+    <tr><td>G07</td><td>Banyaknya pemakaian bahan bakar dan pelumas</td><td>sesuai jenis (kiloliter, dll.)</td></tr>
+    <tr><td>G08</td><td>Nilai pemakaian bahan bakar dan pelumas</td><td>juta Rp</td></tr>
+    <tr><td>G09</td><td>Nilai pemakaian bahan dan jasa</td><td>juta Rp</td></tr>
+    <tr><td>G10</td><td>Nilai output dan biaya antara (termasuk nilai tambah bruto)</td><td>juta Rp</td></tr>
+  </table>
+  </div>
+  <p style="font-size:9.5pt">Kartu Ringkasan: pelanggan, volume penjualan, nilai penjualan, harga rata-rata, nilai tambah bruto, dan pekerja.</p>
+
+  <h3>Kedirgantaraan</h3>
+  <div class="keep">
+  <p style="font-size:9.5pt;color:var(--muted)">Sumber: BPS, <b>Statistik Transportasi Udara</b> 2020–2024. Nasional; per bandara dan per provinsi untuk 2024.</p>
+  <table>
+    <tr><th style="width:12%">Tabel</th><th style="width:52%">Judul</th><th>Tabel sumber</th></tr>
+    <tr><td>A01</td><td>Lalu lintas angkutan udara nasional: pesawat, penumpang, kargo, bagasi, pos (domestik/internasional, datang/berangkat)</td><td>Tabel 3.1–3.4</td></tr>
+    <tr><td>A02</td><td>Keberangkatan pesawat dan penumpang di lima bandara tersibuk</td><td>Tabel 3.5–3.6</td></tr>
+    <tr><td>A03</td><td>Produksi angkutan udara niaga berjadwal (termasuk faktor muatan)</td><td>Tabel 3.7–3.8</td></tr>
+    <tr><td>A04</td><td>Pesawat udara sipil terdaftar menurut sertifikat operator</td><td>Tabel 3.9</td></tr>
+    <tr><td>A05</td><td>Lalu lintas angkutan udara per bandara (238 bandara)</td><td>Lampiran 6, 7, 9, 11, 12, 14</td></tr>
+    <tr><td>A06</td><td>Lalu lintas angkutan udara per provinsi</td><td>Lampiran (subtotal provinsi)</td></tr>
+  </table>
+  </div>
+  <p style="font-size:9.5pt">Kartu Ringkasan: penumpang domestik dan internasional berangkat, pergerakan pesawat, kargo, faktor muatan penumpang domestik, dan pesawat sipil terdaftar.</p>
 </section>
 
 <!-- ============================ BAB 2 ============================ -->
